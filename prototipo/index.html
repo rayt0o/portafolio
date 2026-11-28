@@ -434,7 +434,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
     { id: 'satanae', name: 'Satanæ', obj: 'Peluche de Baphomet', fig: '03', box: [570, 460, 210, 180], tipo: 'Animación · Empaque', anio: '2025', rol: 'Animación 3D y 2D',
       desc: 'Satanæ Iconoclast: animación y caja ataúd, con Camilo Restrepo y Juliana Vecino.', inter: 'Giras el peluche.' },
     { id: 'jpan', name: 'JPAN 2027', sub: 'Bogotá 2027 · Capi', obj: 'Medalla', fig: '05', box: [1030, 420, 220, 250], tipo: 'Mascota · Juegos Panamericanos', anio: '2023', rol: 'Proyecto completo, individual',
-      desc: 'Capi, la mascota para los Juegos Panamericanos Bogotá 2027. En la manta va como una medalla con la orquídea del logo de los juegos.', inter: 'Levantas la medalla y brilla al girar.', supInter: true },
+      desc: 'Capi, la mascota para los Juegos Panamericanos Bogotá 2027. En la manta va como una medalla con la orquídea del logo de los juegos.', inter: 'Levantas la medalla y brilla al girar.', supInter: true, supDesc: true },
     { id: 'cd', name: 'Proyecto CD', obj: 'Caja de CD', box: [1280, 340, 400, 180], tipo: 'Ilustración · Portadas', rol: 'Portadas rehechas',
       desc: 'Portadas rehechas de mis álbumes favoritos.', inter: 'Pones el CD a girar.', sup: true },
     { id: 'personajes', name: 'Personajes', obj: 'Libreta', box: [1340, 620, 420, 190], tipo: 'Hojas de personaje', rol: 'Ray · Chester · Guepardo · Lumy · Chimoc',
@@ -464,7 +464,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
     const filas = [['Tipo', p.tipo], ['Año', p.anio], ['Rol', p.rol]].filter(f => f[1]);
     if (p.sup && !p.anio) filas.push(['Año', '<span class="sup">[COMPLETAR]</span>']);
     $('fichaDl').innerHTML = filas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
-    $('fichaD').innerHTML = p.sup ? `<span class="sup" title="Supuesto por confirmar">${p.desc}</span>` : p.desc;
+    $('fichaD').innerHTML = (p.sup || p.supDesc) ? `<span class="sup" title="Supuesto por confirmar">${p.desc}</span>` : p.desc;
     $('fichaI').innerHTML = `<b>Al abrir:</b> ${p.supInter ? `<span class="sup" title="Supuesto por confirmar">${p.inter}</span>` : p.inter}`;
     ficha.classList.add('on'); ficha.setAttribute('aria-hidden', 'false');
     Object.values(spots).forEach(s => s.classList.toggle('on', s === spots[p.id]));
