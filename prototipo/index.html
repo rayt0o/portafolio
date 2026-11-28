@@ -1,4 +1,5 @@
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Recorrido rayt0o</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
@@ -50,16 +51,35 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 @keyframes nudge { 50% { transform: translateX(8px); } }
 .intro { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); bottom: 30px; max-width: 330px; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
 
-/* ---------- 1 · ojos (boceto provisional del personaje) ---------- */
-.p-eyes { background: var(--paper); }
-#face { position: absolute; left: 50%; top: 50%; width: min(70vh, 86vw); aspect-ratio: 1; transform-origin: var(--ox) var(--oy); }
-#face svg { width: 100%; height: 100%; display: block; }
-.eyes-note { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); bottom: 28px; margin: 0; color: var(--soft); font-size: 13px; max-width: 300px; line-height: 1.5; }
+/* ---------- 1 · ojos: la ilustración de Nico (ray3D, portada v1); el cielo de la portada es el reflejo del ojo izquierdo ---------- */
+.p-eyes { background: #fff; }
+/* el dibujo es 1920 × 1080; los ojos quedan en (612, 488) y (1265, 492) */
+#face { position: absolute; left: 50%; top: 50%; width: max(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; translate: -50% -50%; transform-origin: 31.88% 45.19%; }
+#face > * { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#face img { mix-blend-mode: multiply; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+@media (orientation: portrait) { #face { width: 178vw; translate: -48.9% -50%; } }
+.eyes-note { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); bottom: 28px; margin: 0; color: var(--soft); font-size: 13px; max-width: 320px; line-height: 1.5; opacity: var(--rv, 0); transition: opacity .6s .2s; }
+/* el cielo se encoge dentro del ojo: recorte en elipse + sombra de globo ocular (ojo de pez) */
+#sky { clip-path: ellipse(var(--erx, 200vmax) var(--ery, 200vmax) at var(--ecx, 50%) var(--ecy, 50%)); transform-origin: var(--ecx, 50%) var(--ecy, 50%); }
+#sky.sky-bg { background: none; }
+/* el cielo llena toda la elipse (más grande que la pantalla), con el mismo degradé de la portada donde se ve la pantalla */
+#sky::before, #sky::after { content: ""; position: absolute; pointer-events: none; left: calc(var(--ecx, 50%) - var(--erx, 200vmax)); top: calc(var(--ecy, 50%) - var(--ery, 200vmax)); width: calc(var(--erx, 200vmax) * 2); height: calc(var(--ery, 200vmax) * 2); }
+#sky::before { z-index: -1; background: var(--skyg, linear-gradient(180deg, var(--deep), var(--sky))); }
+#sky::after { z-index: 1; background: radial-gradient(closest-side, transparent 64%, rgba(15,42,82,.3) 100%); }
+#sky { isolation: isolate; }
+#sky .cover { z-index: 2; }
 .eyes-title { opacity: var(--rv, 0); transition: opacity .4s; position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); top: 28px; margin: 0; font-family: var(--f-title); font-style: italic; font-weight: 400; color: var(--ink); font-size: clamp(34px, 5vw, 64px); line-height: 1; }
 
-/* ---------- 2 · planicie: la manta sobre el pasto, vista desde arriba ---------- */
-.p-inv { background: linear-gradient(180deg, #40be82 0%, #40be82 55%, #2fa468 100%); color: var(--ink); overflow: hidden; }
-.field { position: absolute; left: 50%; top: 50%; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; transform: translate(-50%, -50%); }
+/* ---------- 3 · proyectos: al llegar, la mirada baja del horizonte (fondo de Nico) a la manta (picado, como sentado) ---------- */
+.p-inv { background: #1c5758; color: var(--ink); overflow: hidden; }
+.tilt { position: absolute; left: 0; top: 0; width: 100%; height: 200%; transform: translateY(calc(var(--t, 0) * -50%)); will-change: transform; }
+.horizonte { position: absolute; left: 0; top: 0; width: 100%; height: 50%; overflow: hidden; }
+.horizonte img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; display: block; }
+.manta { position: absolute; left: 0; top: 50%; width: 100%; height: 50%; overflow: hidden;
+  background: linear-gradient(180deg, #1c5758 0%, #2c8a6a 9%, #40be82 22%, #40be82 60%, #2fa468 100%); }
+.inv-title { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); top: 22px; margin: 0; z-index: 3; font-family: var(--f-title); font-style: italic; font-weight: 400; font-size: clamp(30px, 4.4vw, 58px); line-height: 1; color: var(--paper); text-shadow: 0 2px 0 rgba(15,42,82,.25); }
+.inv-title small { display: block; margin-top: 6px; font-family: var(--f-text); font-style: normal; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; opacity: .85; }
+.field { position: absolute; left: 50%; top: 50%; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; transform: translate(-50%, -50%) perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .6s cubic-bezier(.2,.8,.2,1); }
 .field > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none;
   -webkit-mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent); -webkit-mask-composite: source-in;
   mask: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 91%, transparent); mask-composite: intersect; }
@@ -68,9 +88,42 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   -webkit-mask: radial-gradient(closest-side, #000 72%, transparent); mask: radial-gradient(closest-side, #000 72%, transparent);
   transition: transform .35s cubic-bezier(.2,.8,.2,1), opacity .2s, filter .35s; }
 .spot::before { content: ""; position: absolute; left: 14%; right: 14%; bottom: 4%; height: 18%; border-radius: 50%; background: rgba(15,42,82,.0); filter: blur(6px); transition: background .35s; }
-.spot:hover .lift, .spot:focus-visible .lift { opacity: 1; transform: translateY(-9%) scale(1.07); filter: drop-shadow(0 10px 8px rgba(15,42,82,.22)); }
-.spot:hover::before, .spot:focus-visible::before { background: rgba(15,42,82,.16); }
-.spot:focus-visible { outline: none; }
+.spot:hover .lift, .spot:focus-visible .lift, .spot.on .lift { opacity: 1; transform: translateY(-9%) scale(1.07); filter: drop-shadow(0 10px 8px rgba(15,42,82,.22)); }
+.spot:hover::before, .spot:focus-visible::before, .spot.on::before { background: rgba(15,42,82,.16); }
+.spot:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; border-radius: 18px; }
+/* etiqueta al pasar: número de capítulo + tipo */
+.spot .tag { position: absolute; left: 50%; bottom: 100%; translate: -50% 6px; opacity: 0; pointer-events: none; white-space: nowrap; padding: 5px 10px 5px 8px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; transition: opacity .2s, translate .3s cubic-bezier(.2,.8,.2,1); z-index: 2; }
+.spot .tag b { font-family: var(--f-script); font-weight: 400; font-size: 17px; letter-spacing: 0; text-transform: none; margin-right: 6px; color: #8fe3ff; }
+.spot:hover .tag, .spot:focus-visible .tag, .spot.on .tag { opacity: 1; translate: -50% -4px; }
+/* JPAN 2027: la medalla (logo = orquídea) mientras se modela en ray3D */
+.medalla { position: absolute; pointer-events: none; transform-origin: 50% 0; animation: medalla 3.6s ease-in-out infinite alternate; filter: drop-shadow(0 8px 6px rgba(15,42,82,.25)); }
+.medalla svg { width: 100%; height: auto; display: block; overflow: visible; }
+.medalla small { position: absolute; left: 50%; top: 100%; translate: -50% 4px; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); background: rgba(15,42,82,.55); padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+@keyframes medalla { from { rotate: -4deg; } to { rotate: 4deg; } }
+/* índice: los mismos proyectos en lista, para teclado y celular */
+.proj-index { position: absolute; left: 50%; bottom: 18px; translate: -50% 0; z-index: 3; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: min(1100px, calc(100% - 32px)); }
+.proj-index button { border: 0; cursor: pointer; display: flex; align-items: baseline; gap: 7px; padding: 8px 14px; border-radius: 99px; background: rgba(251,250,246,.92); color: var(--ink); font: 500 13px var(--f-text); box-shadow: 0 6px 14px rgba(15,42,82,.16); transition: transform .25s cubic-bezier(.2,.8,.2,1), background .2s; }
+.proj-index button i { font-style: normal; font-size: 10px; letter-spacing: .12em; color: var(--soft); }
+.proj-index button:hover, .proj-index button:focus-visible { transform: translateY(-3px); background: #fff; outline: none; }
+.proj-index button:focus-visible { box-shadow: 0 0 0 2px var(--ink), 0 6px 14px rgba(15,42,82,.16); }
+/* ficha del proyecto: panel a la derecha (computador) u hoja desde abajo (celular) */
+.ficha { position: absolute; z-index: 7; top: 16px; right: 16px; bottom: 16px; width: min(380px, calc(100% - 32px)); overflow: auto; padding: 22px 24px 26px; border-radius: 22px; background: var(--paper); color: var(--ink);
+  box-shadow: 0 24px 60px rgba(15,42,82,.3); transform: translateX(calc(100% + 24px)); transition: transform .45s cubic-bezier(.2,.8,.2,1); visibility: hidden; touch-action: pan-y; -webkit-user-select: text; user-select: text; }
+.ficha.on { transform: none; visibility: visible; }
+.ficha-x { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: #eef3fa; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; }
+.ficha-x:hover, .ficha-x:focus-visible { background: var(--ink); color: var(--paper); outline: none; }
+.ficha-obj { height: 170px; margin: 6px 0 14px; border-radius: 16px; background-color: #e9f6ef; background-repeat: no-repeat; display: flex; align-items: center; justify-content: center; }
+.ficha-obj svg { height: 150px; width: auto; }
+.ficha-n { margin: 0; font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--soft); }
+.ficha h3 { margin: 4px 0 10px; font-family: var(--f-title); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1; }
+.ficha h3 small { display: block; margin-top: 4px; font-family: var(--f-script); font-style: normal; font-size: 24px; color: #2f6fd0; }
+.ficha dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin: 0 0 14px; font-size: 13px; }
+.ficha dt { color: var(--soft); text-transform: uppercase; font-size: 10.5px; letter-spacing: .14em; padding-top: 2px; }
+.ficha dd { margin: 0; }
+.ficha-d { margin: 0 0 12px; font-size: 15px; line-height: 1.5; }
+.ficha-i { margin: 0 0 18px; padding: 10px 12px; border-radius: 12px; background: #eef3fa; font-size: 13px; line-height: 1.45; }
+.ficha-i b { font-family: var(--f-script); font-weight: 400; font-size: 19px; margin-right: 4px; }
+.ficha-go { display: inline-flex; gap: 8px; align-items: center; padding: 11px 18px; border-radius: 99px; border: 1.5px dashed var(--soft); color: var(--soft); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
 /* vida en la planicie: hojas que caen y pasto que se mece */
 .leaf { position: absolute; top: -6%; width: 14px; height: 26px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #7fdc6a, #2f9a3e); opacity: .85; pointer-events: none; animation: fall linear infinite; }
 @keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(40px, 55vh) rotate(160deg); } 100% { transform: translate(-20px, 112vh) rotate(320deg); } }
@@ -81,7 +134,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 .toast { position: fixed; left: 50%; bottom: 26px; transform: translate(-50%, 20px); background: var(--paper); color: var(--ink); padding: 12px 18px; border-radius: 12px; font-size: 14px; box-shadow: 0 12px 30px rgba(15,42,82,.2); opacity: 0; transition: .35s; z-index: 6; max-width: 86vw; text-align: center; }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
 .toast b { font-family: var(--f-script); font-weight: 400; font-size: 22px; margin-right: 6px; }
-@media (prefers-reduced-motion: reduce) { .leaf, .tuft { animation: none; } .leaf { display: none; } }
+@media (prefers-reduced-motion: reduce) { .leaf, .tuft, .medalla { animation: none; } .leaf { display: none; } .ficha, .field, .spot .lift { transition: none; } }
 
 /* ---------- 2 · contacto: pradera bajo el cielo, personaje + dos recibos + mis cosas ---------- */
 .p-end { background: linear-gradient(180deg, #1d56b8 0%, #2f6fd0 38%, #6aa6e6 62%, #cfe5f7 72%); color: var(--ink); }
@@ -150,6 +203,12 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   .intro { font-size: 14px; max-width: 64%; bottom: 74px; }
   .hint { bottom: 32px; left: max(28px, env(safe-area-inset-left, 0px)); right: auto; }
   .eyes-title { top: 28px; }
+  .inv-title { top: 18px; }
+  .field { top: 38%; width: 124vw; } .medalla small { display: none; }
+  .proj-index { bottom: max(16px, env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: 1fr 1fr; }
+  .proj-index button { padding: 10px 12px; font-size: 12.5px; min-height: 44px; align-items: center; }
+  .ficha { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: 78%; border-radius: 22px 22px 18px 18px; transform: translateY(calc(100% + 24px)); }
+  .ficha-obj { height: 130px; } .ficha-obj svg { height: 116px; }
   .hero3d { width: 46%; top: 6%; bottom: 46%; }
   .whisper { font-size: 20px; }
   .s-grande { right: 1%; top: 5%; width: 34vw; } .s-mediano { right: 36%; top: 22%; width: 22vw; } .s-chico { left: auto; right: 40%; top: 4%; width: 15vw; transform: none; }
@@ -160,6 +219,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   .grass-front { height: 18%; }
 }
 @media (max-height: 520px) and (orientation: landscape) {
+  .proj-index { display: none; } .inv-title small { display: none; }
   .recs { top: 3%; bottom: 2%; }
   .receipt { font-size: 7.4px; line-height: 1.35; padding: 10px 10px 14px; width: 46%; }
   .receipt .brand { font-size: 16px; } .receipt h4 { font-size: 17px; } .receipt .ico { width: 20px; } .barcode { height: 22px; }
@@ -177,25 +237,34 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 
 <div id="world">
   <div id="track">
-    <!-- 1 · ojos: el cielo era el reflejo -->
+    <!-- 1 · ojos: el cielo era el reflejo (ilustración de Nico, ray3D portada v1) -->
     <section class="panel p-eyes" aria-label="El cielo era el reflejo en sus ojos">
-      <div id="face" style="--ox:37.5%;--oy:46%">
-        <svg viewBox="0 0 400 400" role="img" aria-label="Boceto provisional del personaje mirando hacia arriba">
-          <!-- boceto: cabeza mirando hacia arriba (lo reemplaza tu ilustración) -->
-          <path d="M70 250 C60 150 120 70 210 66 C300 62 352 140 340 240 C330 320 270 372 200 372 C130 372 78 330 70 250Z" fill="#f4efe6" stroke="#0f2a52" stroke-width="3" stroke-linecap="round"/>
-          <path d="M80 190 C90 110 150 40 230 46 C300 52 350 110 346 180 C320 140 270 120 220 122 C170 124 120 150 80 190Z" fill="#0f2a52" opacity=".9"/>
-          <g>
-            <ellipse cx="150" cy="184" rx="40" ry="26" fill="url(#skyg)" stroke="#0f2a52" stroke-width="3"/>
-            <ellipse cx="262" cy="182" rx="40" ry="26" fill="url(#skyg)" stroke="#0f2a52" stroke-width="3"/>
-            <ellipse cx="146" cy="190" rx="18" ry="6" fill="#fff" opacity=".85"/><ellipse cx="270" cy="188" rx="16" ry="5" fill="#fff" opacity=".85"/>
-            <circle cx="160" cy="172" r="5" fill="#fff"/><circle cx="272" cy="170" r="5" fill="#fff"/>
+      <div id="face">
+        <!-- el reflejo del cielo dentro de cada ojo, debajo de las líneas del dibujo -->
+        <svg viewBox="0 0 1920 1080" aria-hidden="true">
+          <defs>
+            <clipPath id="eyeL"><ellipse cx="612" cy="488" rx="186" ry="176"/></clipPath>
+            <clipPath id="eyeR"><ellipse cx="1265" cy="492" rx="184" ry="171"/></clipPath>
+            <linearGradient id="eyeSkyL" x1="0" y1="312" x2="0" y2="664" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f4fa8"/><stop offset=".4" stop-color="#3d78c9"/><stop offset=".6" stop-color="#4f8fd9"/><stop offset="1" stop-color="#a9d6f5"/></linearGradient>
+            <linearGradient id="eyeSkyR" x1="0" y1="321" x2="0" y2="663" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#1f4fa8"/><stop offset=".4" stop-color="#3d78c9"/><stop offset=".6" stop-color="#4f8fd9"/><stop offset="1" stop-color="#a9d6f5"/></linearGradient>
+            <radialGradient id="eyeBall" cx=".5" cy=".5" r=".5"><stop offset=".62" stop-color="#0f2a52" stop-opacity="0"/><stop offset="1" stop-color="#0f2a52" stop-opacity=".3"/></radialGradient>
+            <filter id="eyeFluff" x="-30%" y="-30%" width="160%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.4"/></filter>
+          </defs>
+          <g clip-path="url(#eyeL)">
+            <rect x="420" y="300" width="390" height="380" fill="url(#eyeSkyL)"/>
+            <g fill="#fff" filter="url(#eyeFluff)"><ellipse cx="510" cy="650" rx="120" ry="40"/><ellipse cx="490" cy="612" rx="44" ry="40"/><ellipse cx="560" cy="622" rx="36" ry="32"/><ellipse cx="740" cy="636" rx="80" ry="30"/><ellipse cx="722" cy="610" rx="30" ry="28"/><ellipse cx="672" cy="420" rx="36" ry="10" opacity=".7"/></g>
+            <ellipse cx="612" cy="488" rx="186" ry="176" fill="url(#eyeBall)"/>
           </g>
-          <path d="M196 238 C200 252 210 254 214 246" fill="none" stroke="#0f2a52" stroke-width="3" stroke-linecap="round"/>
-          <path d="M176 296 C196 306 226 304 242 292" fill="none" stroke="#0f2a52" stroke-width="3" stroke-linecap="round"/>
+          <g clip-path="url(#eyeR)">
+            <rect x="1075" y="310" width="380" height="370" fill="url(#eyeSkyR)"/>
+            <g fill="#fff" filter="url(#eyeFluff)"><ellipse cx="1170" cy="652" rx="116" ry="38"/><ellipse cx="1150" cy="616" rx="42" ry="38"/><ellipse cx="1216" cy="626" rx="34" ry="30"/><ellipse cx="1390" cy="640" rx="78" ry="28"/><ellipse cx="1374" cy="614" rx="28" ry="26"/><ellipse cx="1322" cy="428" rx="34" ry="10" opacity=".7"/></g>
+            <ellipse cx="1265" cy="492" rx="184" ry="171" fill="url(#eyeBall)"/>
+          </g>
         </svg>
+        <img src="portada/portada-ojos_1920.webp" srcset="portada/portada-ojos_1280.webp 1280w, portada/portada-ojos_1920.webp 1920w" sizes="(orientation: portrait) 178vw, max(100vw, 178vh)" alt="Ilustración: el personaje mirando hacia arriba, de cerca, con el cielo reflejado en los ojos." draggable="false">
       </div>
       <h2 class="eyes-title">Era un reflejo.</h2>
-      <p class="eyes-note">Boceto provisional. Aquí va tu ilustración del personaje mirando hacia arriba, con el cielo en los ojos.</p>
+      <p class="eyes-note"><span class="sup" title="Supuesto por confirmar">Ilustración v1 de la portada. El cielo dentro de los ojos es provisional</span> hasta que lo pintes sobre la guía cenital de 24 mm.</p>
     </section>
 
     <!-- 2 · contacto: personaje + recibos + mis cosas, en la pradera -->
@@ -256,9 +325,26 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
       <svg class="grass-front" id="grassFront" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
     </section>
 
-    <!-- 3 · planicie de proyectos (boceto provisional de Nico) -->
+    <!-- 3 · proyectos: horizonte (fondo de Nico, ray3D) -> la mirada baja a la manta (boceto de disposición de Nico) -->
     <section class="panel p-inv" aria-label="Proyectos">
-      <div class="field" id="field"><img src="boceto-proyectos.webp" alt="Una manta clara sobre el pasto con los proyectos encima, dibujados a mano." draggable="false"></div>
+      <div class="tilt" id="tilt">
+        <div class="horizonte" aria-hidden="true"><img src="proyectos/horizonte_1920.webp" srcset="proyectos/horizonte_1024.webp 1024w, proyectos/horizonte_1920.webp 1920w" sizes="100vw" alt="" draggable="false"></div>
+        <div class="manta" id="manta">
+          <h2 class="inv-title">Proyectos<small>Toca un objeto de la manta</small></h2>
+          <div class="field" id="field"><img src="boceto-proyectos.webp" alt="Una manta clara sobre el pasto con los proyectos encima, dibujados a mano." draggable="false"></div>
+          <nav class="proj-index" id="projIndex" aria-label="Lista de proyectos"></nav>
+        </div>
+      </div>
+      <aside class="ficha" id="ficha" role="dialog" aria-labelledby="fichaT" aria-hidden="true">
+        <button type="button" class="ficha-x" id="fichaX" aria-label="Cerrar la ficha">&times;</button>
+        <div class="ficha-obj" id="fichaObj" aria-hidden="true"></div>
+        <p class="ficha-n" id="fichaN"></p>
+        <h3 id="fichaT"></h3>
+        <dl id="fichaDl"></dl>
+        <p class="ficha-d" id="fichaD"></p>
+        <p class="ficha-i" id="fichaI"></p>
+        <span class="ficha-go">Abrir proyecto · pronto</span>
+      </aside>
     </section>
 
   </div>
@@ -285,6 +371,24 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
    P va de 0 a 4: 0→1 la cámara se aleja del cielo hasta los ojos; luego cada unidad es una parada hacia la derecha. */
 (function () {
   const MAX = 3, track = document.getElementById('track'), sky = document.getElementById('sky'), face = document.getElementById('face');
+  const cover = sky.querySelector('.cover'), eyesPanel = document.querySelector('.p-eyes');
+  // el ojo izquierdo del dibujo (1920 × 1080): centro y radios. K = cuánto hay que agrandarlo para que tape toda la pantalla.
+  const EYE = { x: 612 / 1920, y: 488 / 1080, rx: 186 / 1920, ry: 176 / 1080 };
+  let K = 20;
+  function medir() {
+    const prev = face.style.transform; face.style.transform = 'none';
+    const r = face.getBoundingClientRect(), pr = eyesPanel.getBoundingClientRect();
+    face.style.transform = prev;
+    const cx = r.left - pr.left + EYE.x * r.width, cy = r.top - pr.top + EYE.y * r.height, rx = EYE.rx * r.width, ry = EYE.ry * r.height;
+    const dx = Math.max(cx, innerWidth - cx), dy = Math.max(cy, innerHeight - cy);
+    K = Math.hypot(dx / rx, dy / ry) * 1.04;
+    sky.style.setProperty('--ecx', cx + 'px'); sky.style.setProperty('--ecy', cy + 'px');
+    sky.style.setProperty('--erx', rx * K + 'px'); sky.style.setProperty('--ery', ry * K + 'px');
+    const A = ry * K - cy, Hh = innerHeight, pos = v => (A + v * Hh).toFixed(1) + 'px';  // A = cuánto sobra la elipse por encima de la pantalla
+    sky.style.setProperty('--skyg', `linear-gradient(180deg, var(--deep) 0, var(--deep) ${pos(0)}, #3d78c9 ${pos(.4)}, var(--mid) ${pos(.6)}, var(--sky) ${pos(1)}, var(--sky) 100%)`);
+  }
+  medir(); addEventListener('resize', medir);
+  face.querySelector('img').addEventListener('load', medir);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let P = 0, T = 0, idle = 0;
   const clamp = v => Math.max(0, Math.min(MAX, v));
@@ -304,13 +408,14 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
     if (idle > 24 && sx === null) T += (Math.round(T) - T) * .08; // se asienta en la parada más cercana
     P += (T - P) * (reduce ? 1 : .09);
     const z = Math.min(1, P), slide = Math.max(0, P - 1);
-    // acercamiento: el cielo se desvanece mientras la cara se aleja desde el ojo izquierdo
-    sky.style.opacity = String(Math.max(0, 1 - z * 2.4));
-    sky.style.transform = `scale(${1 + z * .25})`;
-    sky.style.pointerEvents = z > .4 ? 'none' : 'auto';
-    document.querySelector('.p-eyes').style.setProperty('--rv', z > .85 ? 1 : 0);
-    const s = 1 + Math.pow(1 - z, 2.2) * 22;
-    face.style.transform = `translate(-50%, -50%) scale(${s})`;
+    // alejamiento: la cara sale desde el ojo izquierdo y el cielo de la portada se encoge con él, hasta quedar como su reflejo
+    const s = Math.pow(K, Math.pow(1 - z, 1.5));
+    face.style.transform = `scale(${s})`;
+    sky.style.transform = `scale(${s / K})`;
+    sky.style.opacity = String(z < .72 ? 1 : Math.max(0, 1 - (z - .72) / .26));
+    cover.style.opacity = String(Math.max(0, 1 - z * 3.2));
+    sky.style.pointerEvents = z > .3 ? 'none' : 'auto';
+    eyesPanel.style.setProperty('--rv', z > .85 ? 1 : 0);
     track.style.transform = `translateX(${-slide * innerWidth}px)`;
     window.dispatchEvent(new CustomEvent('stop', { detail: P }));
     requestAnimationFrame(frame);
@@ -318,43 +423,103 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   frame();
 })();
 
-/* ---------- planicie: cada objeto del boceto se levanta al pasar y se abre al tocar ---------- */
+/* ---------- proyectos: la mirada baja a la manta; cada objeto se levanta al pasar y abre su ficha ---------- */
 (function () {
-  // zonas en píxeles sobre el boceto de 1920×1080: [nombre, x, y, ancho, alto, interacción]
-  const SPOTS = [
-    ['Cueva Pintada', 330, 280, 220, 260, 'Rocías la lata para revelar las piezas.'],
-    ['Satanae', 570, 460, 210, 180, 'Giras el peluche.'],
-    ['TRAMA', 440, 670, 320, 190, 'Desbloqueas el celular y aparece el logo.'],
-    ['JPAN 2027', 1040, 410, 200, 200, 'Juegos Panamericanos Bogotá 2027. Aquí va la medalla con la orquídea.'],
-    ['Proyecto CD', 1280, 340, 400, 180, 'Pones el CD a girar.'],
-    ['Personajes', 1340, 620, 420, 190, 'Pasas las hojas.']
+  // datos de los capítulos tomados del sitio actual (index.html); zonas en píxeles sobre el boceto de 1920 × 1080
+  const PROY = [
+    { id: 'trama', name: 'TRAMA', obj: 'Celular', fig: '01', box: [440, 670, 320, 190], tipo: 'Identidad · Campaña · 3D', anio: '1 año · equipo de 3', rol: 'Branding · Nyx 3D · Carta AR',
+      desc: 'Identidad de Editorial TRAMA, su mascota Nyx en 3D y una carta con realidad aumentada. Proyecto universitario.', inter: 'Desbloqueas el celular y aparece el logo.' },
+    { id: 'cueva', name: 'Cueva Pintada', obj: 'Lata de aerosol', fig: '02', box: [330, 280, 220, 260], tipo: 'Festival de arte urbano', anio: '2024', rol: 'Personajes · Empaques · apoyo en 3D y video',
+      desc: 'Los tres personajes del festival Cueva Pintada y sus empaques.', inter: 'Rocías la lata para revelar las piezas.' },
+    { id: 'satanae', name: 'Satanæ', obj: 'Peluche de Baphomet', fig: '03', box: [570, 460, 210, 180], tipo: 'Animación · Empaque', anio: '2025', rol: 'Animación 3D y 2D',
+      desc: 'Satanæ Iconoclast: animación y caja ataúd, con Camilo Restrepo y Juliana Vecino.', inter: 'Giras el peluche.' },
+    { id: 'jpan', name: 'JPAN 2027', sub: 'Bogotá 2027 · Capi', obj: 'Medalla', fig: '05', box: [1030, 420, 220, 250], tipo: 'Mascota · Juegos Panamericanos', anio: '2023', rol: 'Proyecto completo, individual',
+      desc: 'Capi, la mascota para los Juegos Panamericanos Bogotá 2027. En la manta va como una medalla con la orquídea del logo de los juegos.', inter: 'Levantas la medalla y brilla al girar.', supInter: true },
+    { id: 'cd', name: 'Proyecto CD', obj: 'Caja de CD', box: [1280, 340, 400, 180], tipo: 'Ilustración · Portadas', rol: 'Portadas rehechas',
+      desc: 'Portadas rehechas de mis álbumes favoritos.', inter: 'Pones el CD a girar.', sup: true },
+    { id: 'personajes', name: 'Personajes', obj: 'Libreta', box: [1340, 620, 420, 190], tipo: 'Hojas de personaje', rol: 'Ray · Chester · Guepardo · Lumy · Chimoc',
+      desc: 'Las hojas de los personajes que he hecho, en una libreta.', inter: 'Pasas las hojas.' }
   ];
-  const W = 1920, H = 1080;
-  const field = document.getElementById('field'), toast = document.getElementById('toast');
-  let tt;
-  const say = html => { toast.innerHTML = html; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3200); };
-  SPOTS.forEach(([name, x, y, w, h, what]) => {
+  const W = 1920, H = 1080, IMG = 'boceto-proyectos.webp';
+  const field = document.getElementById('field'), manta = document.getElementById('manta'), tilt = document.getElementById('tilt'), index = document.getElementById('projIndex');
+  const ficha = document.getElementById('ficha'), $ = id => document.getElementById(id);
+  const MEDALLA = '<svg viewBox="0 0 120 170" aria-hidden="true"><path d="M30 0 h22 l14 62 h-22 z" fill="#2f6fd0"/><path d="M68 0 h22 l-14 62 h-22 z" fill="#8fe3ff"/><path d="M41 0 h6 l14 62 h-6 z M73 0 h6 l-14 62 h-6 z" fill="#fbfaf6" opacity=".8"/>'
+    + '<circle cx="60" cy="112" r="46" fill="#f2c14e" stroke="#0f2a52" stroke-width="3"/><circle cx="60" cy="112" r="36" fill="none" stroke="#c98f1c" stroke-width="3" stroke-dasharray="2 5"/>'
+    + '<g fill="#fff6dc" stroke="#0f2a52" stroke-width="2.4" stroke-linejoin="round"><path d="M60 112 C48 92 50 80 60 76 C70 80 72 92 60 112Z"/><path d="M60 112 C40 108 32 98 36 90 C46 88 56 98 60 112Z"/><path d="M60 112 C80 108 88 98 84 90 C74 88 64 98 60 112Z"/><path d="M60 112 C50 120 46 132 52 138 C60 134 62 124 60 112Z" fill="#e8364a"/><path d="M60 112 C70 120 74 132 68 138 C60 134 58 124 60 112Z" fill="#e8364a"/></g>'
+    + '<path d="M28 96 a36 36 0 0 1 16 -20" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/></svg>';
+  const crop = (el, [x, y, w, h]) => Object.assign(el.style, { backgroundImage: `url(${IMG})`, backgroundSize: `${W / w * 100}% ${H / h * 100}%`, backgroundPosition: `${x / (W - w) * 100}% ${y / (H - h) * 100}%` });
+  const pct = (v, t) => v / t * 100 + '%';
+  const spots = {};
+  let abierto = null, quien = null;
+  function abrir(p, desde) {
+    abierto = p; quien = desde || null;
+    const o = $('fichaObj'); o.removeAttribute('style'); o.innerHTML = '';
+    if (p.id === 'jpan') o.innerHTML = MEDALLA;
+    else requestAnimationFrame(() => { // el recorte del boceto, centrado y sin deformar
+      const [x, y, w, h] = p.box, ew = o.clientWidth, eh = o.clientHeight, k = Math.min(ew / w, eh / h) * .92;
+      Object.assign(o.style, { backgroundImage: `url(${IMG})`, backgroundSize: `${W * k}px ${H * k}px`, backgroundPosition: `${ew / 2 - (x + w / 2) * k}px ${eh / 2 - (y + h / 2) * k}px` });
+    });
+    $('fichaN').textContent = (p.fig ? 'FIG.' + p.fig + ' · ' : '') + p.obj;
+    $('fichaT').innerHTML = p.name + (p.sub ? `<small>${p.sub}</small>` : '');
+    const filas = [['Tipo', p.tipo], ['Año', p.anio], ['Rol', p.rol]].filter(f => f[1]);
+    if (p.sup && !p.anio) filas.push(['Año', '<span class="sup">[COMPLETAR]</span>']);
+    $('fichaDl').innerHTML = filas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+    $('fichaD').innerHTML = p.sup ? `<span class="sup" title="Supuesto por confirmar">${p.desc}</span>` : p.desc;
+    $('fichaI').innerHTML = `<b>Al abrir:</b> ${p.supInter ? `<span class="sup" title="Supuesto por confirmar">${p.inter}</span>` : p.inter}`;
+    ficha.classList.add('on'); ficha.setAttribute('aria-hidden', 'false');
+    Object.values(spots).forEach(s => s.classList.toggle('on', s === spots[p.id]));
+    setTimeout(() => $('fichaX').focus({ preventScroll: true }), 60);
+  }
+  function cerrar() {
+    if (!abierto) return; abierto = null;
+    ficha.classList.remove('on'); ficha.setAttribute('aria-hidden', 'true');
+    Object.values(spots).forEach(s => s.classList.remove('on'));
+    if (quien) quien.focus({ preventScroll: true });
+  }
+  $('fichaX').addEventListener('click', cerrar);
+  ficha.setAttribute('data-nonav', '');
+  ficha.addEventListener('wheel', e => e.stopPropagation(), { passive: true }); // la ficha se desplaza sola, sin mover el recorrido
+  addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); }, true);
+  manta.addEventListener('click', e => { if (abierto && !e.target.closest('.spot, .proj-index, .ficha')) cerrar(); });
+  PROY.forEach(p => {
+    const [x, y, w, h] = p.box;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'spot';
-    b.setAttribute('aria-label', name + ': abrir proyecto');
-    Object.assign(b.style, { left: x / W * 100 + '%', top: y / H * 100 + '%', width: w / W * 100 + '%', height: h / H * 100 + '%' });
-    const l = document.createElement('span'); l.className = 'lift';
-    Object.assign(l.style, { backgroundSize: `${W / w * 100}% ${H / h * 100}%`, backgroundPosition: `${x / (W - w) * 100}% ${y / (H - h) * 100}%` });
-    b.appendChild(l);
-    b.addEventListener('click', () => say(`<b>${name}</b> ${what} (en el prototipo solo se anuncia)`));
-    field.appendChild(b);
+    b.setAttribute('aria-label', `${p.name}: ver ficha del proyecto`);
+    Object.assign(b.style, { left: pct(x, W), top: pct(y, H), width: pct(w, W), height: pct(h, H) });
+    const l = document.createElement('span'); l.className = 'lift'; crop(l, p.box); b.appendChild(l);
+    const t = document.createElement('span'); t.className = 'tag'; t.innerHTML = `<b>${p.fig || '··'}</b>${p.tipo}`; b.appendChild(t);
+    b.addEventListener('click', () => abrir(p, b));
+    field.appendChild(b); spots[p.id] = b;
+    const c = document.createElement('button'); c.type = 'button'; c.innerHTML = `<i>${p.fig || '··'}</i>${p.name}`;
+    c.addEventListener('click', () => abrir(p, c));
+    c.addEventListener('pointerenter', () => b.classList.add('on')); c.addEventListener('pointerleave', () => { if (abierto !== p) b.classList.remove('on'); });
+    c.addEventListener('focus', () => b.classList.add('on')); c.addEventListener('blur', () => { if (abierto !== p) b.classList.remove('on'); });
+    index.appendChild(c);
   });
+  index.setAttribute('data-nonav', '');
+  // la medalla de JPAN 2027 encima de la orquídea del boceto
+  const m = document.createElement('div'); m.className = 'medalla'; m.innerHTML = MEDALLA + '<small>por modelar</small>';
+  Object.assign(m.style, { left: pct(1078, W), top: pct(505, H), width: pct(96, W) }); field.appendChild(m);
+  // al llegar, la mirada baja del horizonte a la manta
+  const ease = v => v * v * (3 - 2 * v);
+  addEventListener('stop', e => { const t = ease(Math.max(0, Math.min(1, (e.detail - 2.25) / .7))); tilt.style.setProperty('--t', t.toFixed(4)); if (e.detail < 2.6) cerrar(); });
+  // un poco de profundidad al mover el mouse (solo con mouse y sin "reducir movimiento")
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    manta.addEventListener('pointermove', e => { const r = manta.getBoundingClientRect(); const nx = (e.clientX - r.left) / r.width - .5, ny = (e.clientY - r.top) / r.height - .5;
+      field.style.setProperty('--ry', (nx * 3).toFixed(2) + 'deg'); field.style.setProperty('--rx', (-ny * 2.4).toFixed(2) + 'deg'); });
+    manta.addEventListener('pointerleave', () => { field.style.setProperty('--ry', '0deg'); field.style.setProperty('--rx', '0deg'); });
+  }
   // hojas y pasto
-  const sec = field.parentElement;
   for (let i = 0; i < 7; i++) {
     const f = document.createElement('i'); f.className = 'leaf';
     f.style.left = (8 + Math.random() * 84) + '%'; f.style.animationDuration = (9 + Math.random() * 8) + 's';
     f.style.animationDelay = (-Math.random() * 14) + 's'; f.style.scale = .6 + Math.random() * .6;
-    sec.appendChild(f);
+    manta.appendChild(f);
   }
   for (let i = 0; i < 14; i++) {
     const t = document.createElement('i'); t.className = 'tuft';
     t.style.left = (i / 14 * 100 + Math.random() * 4) + '%'; t.style.animationDelay = (-Math.random() * 3) + 's';
-    t.style.scale = .7 + Math.random() * .7; sec.appendChild(t);
+    t.style.scale = .7 + Math.random() * .7; manta.appendChild(t);
   }
 })();
 
