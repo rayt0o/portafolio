@@ -3,7 +3,7 @@
 <title>Recorrido rayt0o</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
-/* Recorrido horizontal: cielo → ojos → contacto → proyectos. Un solo mundo claro (cielo de día). */
+/* Recorrido horizontal: portada (ilustración del personaje) → contacto → proyectos. Un solo mundo claro (cielo de día). */
 @font-face { font-family: Portiso; font-style: italic; src: url(fonts/portiso-italic.woff2) format("woff2"); font-display: swap; }
 @font-face { font-family: OldMoney; src: url(fonts/oldmoney-script.otf) format("opentype"); font-display: swap; }
 @font-face { font-family: Instrument; font-weight: 400; src: url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2"); font-display: swap; }
@@ -37,19 +37,24 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 .cl-d { width: 17vw; height: 5vw; left: 6vw; top: 28vh; opacity: .55; animation: drift 90s linear infinite alternate-reverse; }
 .cl-d::before { width: 7vw; height: 7vw; left: 3vw; top: -3.5vw; } .cl-d::after { width: 6vw; height: 6vw; left: 9vw; top: -2.5vw; }
 @keyframes drift { to { transform: translateX(7vw); } }
+.p-eyes .cover { color: var(--ink); z-index: 2; pointer-events: none; }
+.p-eyes .cover .hint { pointer-events: auto; }
+.p-eyes .cover .top img { filter: drop-shadow(0 0 .7px var(--ink)) drop-shadow(0 0 .7px var(--ink)); }
+@media (orientation: portrait) { .p-eyes #face { width: 190vw; } .p-eyes #face img { -webkit-mask: linear-gradient(transparent, #000 14%, #000 86%, transparent); mask: linear-gradient(transparent, #000 14%, #000 86%, transparent); } .p-eyes .name { top: 13%; } }
 .cover { position: absolute; inset: 0; padding-block: 28px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
 .cover .top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
 .cover .top img { width: 38px; }
 .vtitle { position: absolute; right: 4vw; top: 50%; margin: 0; transform: translateY(-50%) rotate(180deg); writing-mode: vertical-rl;
   font-family: var(--f-title); font-style: italic; font-weight: 400; font-size: min(42vh, 26vw); line-height: .8; color: var(--paper); }
-.name { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); top: 30%; margin: 0; font-family: var(--f-script); font-size: clamp(56px, 9vw, 130px); line-height: 1.05; }
+.name { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); top: auto; bottom: 84px; text-shadow: 0 0 18px var(--paper), 0 0 6px var(--paper); margin: 0; font-family: var(--f-script); font-size: clamp(56px, 9vw, 130px); line-height: 1.05; }
 .acc { position: relative; }
 .acc::after { content: ""; position: absolute; left: 46%; top: .02em; width: .07em; height: .22em; background: currentColor; border-radius: 0 0 50% 50% / 0 0 100% 100%; transform: rotate(38deg) skewX(-10deg); transform-origin: bottom; }
 .hint { position: absolute; right: max(28px, env(safe-area-inset-right, 0px)); bottom: 30px; display: flex; align-items: center; gap: 12px; color: var(--ink); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
 .hint i { display: block; width: 46px; height: 1px; background: currentColor; position: relative; animation: nudge 1.8s ease-in-out infinite; }
 .hint i::after { content: ""; position: absolute; right: 0; top: -4px; width: 9px; height: 9px; border-top: 1px solid; border-right: 1px solid; transform: rotate(45deg); }
 @keyframes nudge { 50% { transform: translateX(8px); } }
-.intro { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); bottom: 30px; max-width: 330px; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
+.intro { text-shadow: 0 0 10px var(--paper);
+  position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); bottom: 30px; max-width: 330px; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
 
 /* ---------- 1 · ojos: ilustración de Nico (ray3D, portada v1) con el cielo dentro de los ojos ---------- */
 .p-eyes { background: var(--paper); }
@@ -182,15 +187,20 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 
 <div id="world">
   <div id="track">
-    <!-- 1 · ojos: el cielo era el reflejo -->
-    <section class="panel p-eyes" aria-label="El cielo era el reflejo en sus ojos">
+    <!-- 0 · portada: la ilustración renderizada del personaje (por ahora, la ilustración v1 de ray3D) -->
+    <section class="panel p-eyes" aria-label="Portada: Nicolás Torres mirando hacia arriba, con el cielo en los ojos">
       <div id="face" style="--ox:31.9%;--oy:45.1%">
         <!-- el cielo dentro de los ojos (zonas medidas sobre la ilustración de 1920 × 1080) -->
         <div class="eyesky" style="left:23.4%;top:30%;width:17.2%;height:29.6%"></div>
         <div class="eyesky" style="left:57.4%;top:30.6%;width:17.1%;height:29.2%"></div>
         <img src="portada-lineas.webp" alt="Ilustración de Nicolás: su cara de cerca, mirando hacia arriba con el cielo en los ojos." draggable="false">
       </div>
-      <h2 class="eyes-title">Era un reflejo.</h2>
+      <div class="cover">
+        <div class="top"><img src="logo.svg" alt="rayt0o"><span>Bogotá · 2026</span></div>
+        <p class="name">Nicol<span class="acc">a</span>s Torres</p>
+        <p class="intro">Branding, ilustración, 3D y motion. Un recorrido que empieza mirando hacia arriba.</p>
+        <div class="hint">Desliza <i></i></div>
+      </div>
     </section>
 
     <!-- 2 · contacto: personaje + recibos + mis cosas, en la pradera -->
@@ -260,26 +270,15 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 
   <div class="toast" id="toast" role="status"></div>
 
-  <!-- 0 · cielo de portada, encima de todo hasta que la cámara se aleja -->
-  <div id="sky" class="sky-bg">
-    <div class="cloud cl-c"></div><div class="cloud cl-d"></div><div class="cloud cl-a"></div><div class="cloud cl-b"></div>
-    <div class="cover">
-      <div class="top"><img src="logo.svg" alt="rayt0o"><span>Bogotá · 2026</span></div>
-      <h1 class="vtitle">Cielo</h1>
-      <p class="name">Nicol<span class="acc">a</span>s Torres</p>
-      <p class="intro">Branding, ilustración, 3D y motion. Un recorrido que empieza mirando hacia arriba.</p>
-      <div class="hint">Desliza <i></i></div>
-    </div>
-  </div>
 </div>
 
 
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 <script>
 /* ---------- recorrido horizontal ----------
-   P va de 0 a 4: 0→1 la cámara se aleja del cielo hasta los ojos; luego cada unidad es una parada hacia la derecha. */
+   P va de 0 a 2: cada unidad es una parada hacia la derecha (portada, contacto, proyectos). */
 (function () {
-  const MAX = 3, track = document.getElementById('track'), sky = document.getElementById('sky'), face = document.getElementById('face');
+  const MAX = 2, track = document.getElementById('track'), face = document.getElementById('face');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let P = 0, T = 0, idle = 0;
   const clamp = v => Math.max(0, Math.min(MAX, v));
@@ -298,14 +297,9 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
     idle++;
     if (idle > 24 && sx === null) T += (Math.round(T) - T) * .08; // se asienta en la parada más cercana
     P += (T - P) * (reduce ? 1 : .09);
-    const z = Math.min(1, P), slide = Math.max(0, P - 1);
-    // acercamiento: el cielo se desvanece mientras la cara se aleja desde el ojo izquierdo
-    sky.style.opacity = String(Math.max(0, 1 - z * 2.4));
-    sky.style.transform = `scale(${1 + z * .25})`;
-    sky.style.pointerEvents = z > .4 ? 'none' : 'auto';
-    document.querySelector('.p-eyes').style.setProperty('--rv', z > .85 ? 1 : 0);
-    const s = 1 + Math.pow(1 - z, 2.2) * 22;
-    face.style.transform = `translate(-50%, -50%) scale(${s})`;
+    const slide = P;
+    // portada: la ilustración respira un poquito, como si mirara al cielo
+    face.style.transform = `translate(-50%, -50%) scale(${1.02 + Math.sin(performance.now() / 2600) * .01})`;
     track.style.transform = `translateX(${-slide * innerWidth}px)`;
     window.dispatchEvent(new CustomEvent('stop', { detail: P }));
     requestAnimationFrame(frame);
@@ -357,7 +351,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 (function () {
   const recs = [...document.querySelectorAll('.receipt')];
   let printed = false;
-  addEventListener('stop', e => { if (!printed && Math.abs(e.detail - 2) < .35) { printed = true; recs.forEach(r => r.classList.add('printed')); } });
+  addEventListener('stop', e => { if (!printed && Math.abs(e.detail - 1) < .35) { printed = true; recs.forEach(r => r.classList.add('printed')); } });
   const mail = document.getElementById('mail');
   mail.addEventListener('click', e => { e.preventDefault(); const open = () => { location.href = 'mailto:torresnicolas162@gmail.com'; };
     if (!navigator.clipboard) return open();
@@ -388,7 +382,7 @@ import * as THREE from 'three';
 const cv = document.getElementById('c3d'); cv.setAttribute('data-nonav', '');
 const label = document.getElementById('viewname');
 let started = false;
-addEventListener('stop', e => { if (!started && e.detail > 1.3) { started = true; init(); } });
+addEventListener('stop', e => { if (!started && e.detail > .3) { started = true; init(); } });
 function init() {
   const r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
   r.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -492,7 +486,7 @@ function video(slot, acc) {
 const montar = () => orden.forEach((acc, k) => acc.v768 ? video(slots[k], acc) : dibujo(slots[k], acc));
 // con ahorro de datos no se descarga por adelantado: espera a que el visitante se acerque al contacto
 if (!saveData) montar();
-else { let ok = false; addEventListener('stop', e => { if (!ok && e.detail > 1.3) { ok = true; montar(); } }); }
+else { let ok = false; addEventListener('stop', e => { if (!ok && e.detail > .3) { ok = true; montar(); } }); }
 </script>
 
 </body></html>
