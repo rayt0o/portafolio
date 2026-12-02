@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8">
 <title>Recorrido rayt0o</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -50,10 +51,14 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 @keyframes nudge { 50% { transform: translateX(8px); } }
 .intro { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); bottom: 30px; max-width: 330px; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
 
-/* ---------- 1 · ojos (boceto provisional del personaje) ---------- */
+/* ---------- 1 · ojos: ilustración de Nico (ray3D, portada v1) con el cielo dentro de los ojos ---------- */
 .p-eyes { background: var(--paper); }
-#face { position: absolute; left: 50%; top: 50%; width: min(70vh, 86vw); aspect-ratio: 1; transform-origin: var(--ox) var(--oy); }
-#face svg { width: 100%; height: 100%; display: block; }
+#face { position: absolute; left: 50%; top: 50%; width: max(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; transform-origin: var(--ox) var(--oy); }
+#face img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
+.eyesky { position: absolute; border-radius: 50%; overflow: hidden; background: linear-gradient(180deg, #5d9be0 0%, #8cc0ee 45%, #cfe7f8 100%); }
+.eyesky::before, .eyesky::after { content: ""; position: absolute; border-radius: 50%; background: #fff; filter: blur(2px); opacity: .95; }
+.eyesky::before { width: 70%; height: 26%; left: -10%; bottom: 4%; }
+.eyesky::after { width: 46%; height: 18%; right: -8%; bottom: 18%; opacity: .8; }
 .eyes-note { position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); bottom: 28px; margin: 0; color: var(--soft); font-size: 13px; max-width: 300px; line-height: 1.5; }
 .eyes-title { opacity: var(--rv, 0); transition: opacity .4s; position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); top: 28px; margin: 0; font-family: var(--f-title); font-style: italic; font-weight: 400; color: var(--ink); font-size: clamp(34px, 5vw, 64px); line-height: 1; }
 
@@ -124,21 +129,26 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 .receipt .links a:hover, .receipt .links a:focus-visible { background: #1b1b1b; color: #f1f1ee; outline: none; }
 .barcode { height: 40px; margin-top: 10px; background: repeating-linear-gradient(90deg, #1b1b1b 0 2px, transparent 2px 4px, #1b1b1b 4px 5px, transparent 5px 8px, #1b1b1b 8px 11px, transparent 11px 12px); }
 /* mis cosas: dibujos sueltos a mano, como en el boceto */
-.things { position: absolute; right: 0; top: 4%; bottom: 10%; width: 27%; z-index: 2; }
-.thing { position: absolute; border: 0; padding: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; color: var(--c); transition: transform .35s cubic-bezier(.2,.8,.2,1); }
-.thing svg { width: var(--w); height: auto; overflow: visible; filter: drop-shadow(0 0 0 transparent); transition: filter .35s; }
-.thing span { text-shadow: 0 1px 0 rgba(15,42,82,.45), 0 0 12px rgba(15,42,82,.25); font-family: var(--f-script); font-size: clamp(26px, 3vw, 44px); line-height: 1; white-space: nowrap; }
-.thing:hover, .thing:focus-visible { transform: translateY(-8px) rotate(-3deg); outline: none; }
-.thing:hover svg, .thing:focus-visible svg { filter: drop-shadow(0 8px 6px rgba(15,42,82,.25)); }
-.til { position: relative; } .til::after { content: ""; position: absolute; left: 18%; right: 8%; top: .06em; height: .1em; border-top: .05em solid currentColor; border-radius: 50%; transform: skewX(-20deg) rotate(-6deg); }
-.t-dado { left: 4%; top: 2%; --c: #2fe0d0; --w: clamp(70px, 8vw, 130px); }
-.t-lego { right: 4%; top: 6%; --c: #173fa8; --w: clamp(80px, 10vw, 160px); }
-.t-llavero { right: 10%; top: 50%; --c: #3ff0de; --w: clamp(56px, 6vw, 96px); }
+.acc-slot { position: absolute; z-index: 2; aspect-ratio: 1; pointer-events: none; display: flex; align-items: center; justify-content: center; }
+/* puestos del boceto de ray3D (1920 x 1080): grande arriba a la derecha, mediano abajo a la derecha sobre el pasto, chico entre los recibos */
+.s-grande { right: 2%; top: 3%; width: min(24vw, 44vh); }
+.s-mediano { right: 9%; top: 52%; width: min(15vw, 27vh); }
+.s-chico { left: 52%; top: 0; width: min(10vw, 18vh); transform: translateX(-50%); z-index: 4; } /* delante de los recibos, en el hueco de arriba */
+.acc-slot canvas { width: 100%; height: 100%; display: block; }
+.acc-draw { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--c); animation: mece 4.2s ease-in-out infinite alternate; }
+.acc-draw svg { width: 62%; height: auto; overflow: visible; filter: drop-shadow(0 8px 6px rgba(15,42,82,.18)); }
+.acc-draw b { font-family: var(--f-script); font-weight: 400; font-size: clamp(18px, 2.2vw, 34px); line-height: 1; white-space: nowrap; text-shadow: 0 1px 0 rgba(15,42,82,.45), 0 0 12px rgba(15,42,82,.25); }
+.acc-draw small { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--paper); background: rgba(15,42,82,.45); padding: 2px 7px; border-radius: 99px; }
+@keyframes mece { from { transform: translateY(-4%) rotate(-7deg); } to { transform: translateY(4%) rotate(6deg); } }
+/* supuestos por confirmar con Nico: borde punteado + etiqueta */
+.sup { outline: 1.5px dashed #e0457b; outline-offset: 3px; border-radius: 3px; }
+.sup-note { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 6; margin: 0; padding: 6px 12px; border-radius: 99px; background: #fff3f7; color: #b0204f; border: 1.5px dashed #e0457b; font-size: 12px; white-space: nowrap; }
 .grass-front { position: absolute; left: 0; right: 0; bottom: 0; height: 30%; width: 100%; z-index: 5; pointer-events: none; }
 
 
 
 @media (max-width: 700px) {
+  .sup-note { font-size: 10.5px; bottom: 8px; }
   .cover { padding-top: 28px; } .cover .top span:last-child { display: none; }
   .name { top: 24%; font-size: 16vw; max-width: 70%; }
   .vtitle { font-size: 36vw; right: 2vw; }
@@ -147,7 +157,8 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   .eyes-title { top: 28px; }
   .hero3d { width: 46%; top: 6%; bottom: 46%; }
   .whisper { font-size: 20px; }
-  .things { width: 54%; top: 6%; bottom: 52%; } .t-llavero { top: 62%; right: 34%; }
+  .s-grande { right: 1%; top: 5%; width: 34vw; } .s-mediano { right: 36%; top: 22%; width: 22vw; } .s-chico { left: auto; right: 40%; top: 4%; width: 15vw; transform: none; }
+  .acc-draw small { font-size: 8px; }
   .recs { left: 3%; width: 94%; top: 40%; bottom: 2%; }
   .receipt { font-size: 9px; padding: 12px 10px 18px; width: 50%; }
   .receipt .brand { font-size: 18px; } .receipt h4 { font-size: 20px; }
@@ -160,7 +171,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   .grass-front { height: 16%; }
 }
 @media (max-width: 700px) and (orientation: portrait) { .receipt { font-size: 8.4px; } }
-@media (prefers-reduced-motion: reduce) { .cloud, .hint i { animation: none; } .receipt { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .cloud, .hint i, .acc-draw { animation: none; } .receipt { transition: none; } }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -173,23 +184,13 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   <div id="track">
     <!-- 1 · ojos: el cielo era el reflejo -->
     <section class="panel p-eyes" aria-label="El cielo era el reflejo en sus ojos">
-      <div id="face" style="--ox:37.5%;--oy:46%">
-        <svg viewBox="0 0 400 400" role="img" aria-label="Boceto provisional del personaje mirando hacia arriba">
-          <!-- boceto: cabeza mirando hacia arriba (lo reemplaza tu ilustración) -->
-          <path d="M70 250 C60 150 120 70 210 66 C300 62 352 140 340 240 C330 320 270 372 200 372 C130 372 78 330 70 250Z" fill="#f4efe6" stroke="#0f2a52" stroke-width="3" stroke-linecap="round"/>
-          <path d="M80 190 C90 110 150 40 230 46 C300 52 350 110 346 180 C320 140 270 120 220 122 C170 124 120 150 80 190Z" fill="#0f2a52" opacity=".9"/>
-          <g>
-            <ellipse cx="150" cy="184" rx="40" ry="26" fill="url(#skyg)" stroke="#0f2a52" stroke-width="3"/>
-            <ellipse cx="262" cy="182" rx="40" ry="26" fill="url(#skyg)" stroke="#0f2a52" stroke-width="3"/>
-            <ellipse cx="146" cy="190" rx="18" ry="6" fill="#fff" opacity=".85"/><ellipse cx="270" cy="188" rx="16" ry="5" fill="#fff" opacity=".85"/>
-            <circle cx="160" cy="172" r="5" fill="#fff"/><circle cx="272" cy="170" r="5" fill="#fff"/>
-          </g>
-          <path d="M196 238 C200 252 210 254 214 246" fill="none" stroke="#0f2a52" stroke-width="3" stroke-linecap="round"/>
-          <path d="M176 296 C196 306 226 304 242 292" fill="none" stroke="#0f2a52" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+      <div id="face" style="--ox:31.9%;--oy:45.1%">
+        <!-- el cielo dentro de los ojos (zonas medidas sobre la ilustración de 1920 × 1080) -->
+        <div class="eyesky" style="left:23.4%;top:30%;width:17.2%;height:29.6%"></div>
+        <div class="eyesky" style="left:57.4%;top:30.6%;width:17.1%;height:29.2%"></div>
+        <img src="portada-lineas.webp" alt="Ilustración de Nicolás: su cara de cerca, mirando hacia arriba con el cielo en los ojos." draggable="false">
       </div>
       <h2 class="eyes-title">Era un reflejo.</h2>
-      <p class="eyes-note">Boceto provisional. Aquí va tu ilustración del personaje mirando hacia arriba, con el cielo en los ojos.</p>
     </section>
 
     <!-- 2 · contacto: personaje + recibos + mis cosas, en la pradera -->
@@ -235,23 +236,18 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
             <tr><td>06</td><td>GUSTOS</td><td>GAMING · 3D</td></tr>
           </table>
           <hr>
-          <p class="about">[COMPLETAR: frase corta de presentación]</p>
+          <p class="about sup" title="Supuesto: frase por confirmar">Hago marcas y personajes que dan ganas de tocar, girar y guardar en el bolsillo.</p>
           <hr>
           <div class="links"><a href="https://instagram.com/rayt0o" target="_blank" rel="noopener">INSTAGRAM ··· @RAYT0O</a><a href="https://www.behance.net/gallery/194131263/Portafolio-Diseno-Grafico" target="_blank" rel="noopener">BEHANCE ··· RAYT0O</a><a href="#" id="mail">CORREO ··· COPIAR</a></div>
           <div class="c">TORRESNICOLAS162@GMAIL.COM</div>
           <div class="barcode" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="things" aria-label="Mis cosas">
-        <button type="button" class="thing t-dado" data-say="El dado: [COMPLETAR: lo que cuenta de ti]"><span>Dado</span>
-          <svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 L58 22 L90 34 L42 44 Z"/><path d="M10 30 L12 74 L44 86 L42 44"/><path d="M44 86 L88 72 L90 34"/><path d="M8 33 l2 -4 M60 20 l-3 3" opacity=".6"/></svg></button>
-        <button type="button" class="thing t-lego" data-say="El muñeco Lego (va en 3D): [COMPLETAR: lo que cuenta de ti]">
-          <svg viewBox="0 0 100 130" fill="currentColor" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><rect x="38" y="4" width="24" height="20" rx="6" opacity=".55"/><path d="M26 30 h48 l8 46 h-64 z" opacity=".35"/><path d="M26 30 l-12 34 M74 30 l12 34" fill="none" stroke-width="10" stroke-linecap="round" opacity=".5"/><path d="M20 78 h60 v44 h-26 v-28 h-8 v28 h-26 z" opacity=".75"/></svg>
-          <span>Mu<span class="til">n</span>eco Lego</span></button>
-        <button type="button" class="thing t-llavero" data-say="El llavero: [COMPLETAR: lo que cuenta de ti]">
-          <svg viewBox="0 0 80 110" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="40" cy="20" r="14"/><path d="M40 34 v10"/><rect x="22" y="44" width="36" height="56" rx="10"/><circle cx="40" cy="62" r="5"/></svg>
-          <span>Llavero</span></button>
-      </div>
+      <!-- accesorios: 3 al azar por visita, cualquiera en cualquier puesto (decisión de ray3D, 2026-11-27) -->
+      <div class="acc-slot s-grande" aria-hidden="true"></div>
+      <div class="acc-slot s-mediano" aria-hidden="true"></div>
+      <div class="acc-slot s-chico" aria-hidden="true"></div>
+      <p class="sup-note">Por confirmar: la frase punteada en rosa</p>
       <svg class="grass-front" id="grassFront" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
     </section>
 
@@ -324,9 +320,9 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
     ['Cueva Pintada', 330, 280, 220, 260, 'Rocías la lata para revelar las piezas.'],
     ['Satanae', 570, 460, 210, 180, 'Giras el peluche.'],
     ['TRAMA', 440, 670, 320, 190, 'Desbloqueas el celular y aparece el logo.'],
-    ['[COMPLETAR: Japan 2027]', 1040, 410, 200, 200, 'Proyecto por confirmar.'],
-    ['Proyecto CD', 1280, 340, 400, 180, 'Pones el CD a girar.'],
-    ['Personajes', 1340, 620, 420, 190, 'Pasas las hojas.']
+    ['JPAN 2027', 1040, 410, 200, 200, 'Juegos Panamericanos Bogotá 2027. Aquí va la medalla con la orquídea.'],
+    ['Proyecto CD', 1280, 340, 400, 180, 'Abres la caja y pasan las portadas rehechas de tus álbumes favoritos.'],
+    ['Personajes', 1340, 620, 420, 190, 'Pasas las hojas de la libreta con tus personajes.']
   ];
   const W = 1920, H = 1080;
   const field = document.getElementById('field'), toast = document.getElementById('toast');
@@ -363,19 +359,20 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   let printed = false;
   addEventListener('stop', e => { if (!printed && Math.abs(e.detail - 2) < .35) { printed = true; recs.forEach(r => r.classList.add('printed')); } });
   const mail = document.getElementById('mail');
-  mail.addEventListener('click', e => { e.preventDefault(); navigator.clipboard?.writeText('torresnicolas162@gmail.com').then(() => { mail.textContent = 'CORREO ··· COPIADO'; }).catch(() => {}); });
+  mail.addEventListener('click', e => { e.preventDefault(); const open = () => { location.href = 'mailto:torresnicolas162@gmail.com'; };
+    if (!navigator.clipboard) return open();
+    navigator.clipboard.writeText('torresnicolas162@gmail.com').then(() => { mail.textContent = 'CORREO ··· COPIADO'; setTimeout(() => { mail.textContent = 'CORREO ··· COPIAR'; }, 2400); }).catch(open); });
   let z = 4;
   recs.forEach(r => {
     r.setAttribute('data-nonav', '');
     r.addEventListener('dblclick', () => r.classList.toggle('crumpled'));
+    r.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === r) r.classList.toggle('crumpled'); });
     let ox = 0, oy = 0, dx = 0, dy = 0, drag = false;
     r.addEventListener('pointerdown', e => { if (e.target.closest('a')) return; drag = true; ox = e.clientX - dx; oy = e.clientY - dy; r.setPointerCapture(e.pointerId); r.classList.add('dragging'); r.style.zIndex = ++z; e.stopPropagation(); });
     r.addEventListener('pointermove', e => { if (!drag) return; dx = e.clientX - ox; dy = e.clientY - oy; r.style.translate = `${dx}px ${dy}px`; r.style.rotate = (dx / 40) + 'deg'; });
     r.addEventListener('pointerup', () => { drag = false; r.classList.remove('dragging'); });
   });
-  const toast = document.getElementById('toast'); let tt;
-  document.querySelectorAll('.thing').forEach(b => b.addEventListener('click', () => { toast.textContent = b.dataset.say; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 3200); }));
-  // pasto de adelante: trazos largos y ondulados, como pinceladas
+    // pasto de adelante: trazos largos y ondulados, como pinceladas
   const g = document.getElementById('grassFront'); let d = '';
   for (let i = 0; i < 70; i++) {
     const x = i * 23 + Math.random() * 14, h = 90 + Math.random() * 190, lean = (Math.random() - .5) * 60;
@@ -437,3 +434,65 @@ function init() {
   })();
 }
 </script>
+
+<script type="module">
+/* ---------- accesorios de contacto ----------
+   Decisión de ray3D (2026-11-27): en cada visita salen 3 accesorios al azar, cualquiera en cualquier puesto.
+   Los que ya tienen render van como video MP4 apilado (color arriba, transparencia abajo) que se mece en loop.
+   Los que aún no están modelados van como dibujo provisional. Al tener su video, solo se agrega v768/v384. */
+import * as THREE from 'three';
+const CATALOGO = [
+  { id: 'llavero-esqueleto', nombre: 'Llavero esqueleto', v768: 'accesorios/llavero-esqueleto_768.mp4', v384: 'accesorios/llavero-esqueleto_384.mp4' },
+  { id: 'llavero-lego', nombre: 'Lego Spiderman', c: '#e8364a',
+    svg: '<svg viewBox="0 0 100 130" fill="currentColor" stroke="#0f2a52" stroke-width="3" stroke-linejoin="round"><circle cx="50" cy="8" r="6" fill="none" stroke-width="4"/><rect x="36" y="16" width="28" height="24" rx="7"/><path d="M42 26 q4 -4 7 0 M51 26 q4 -4 7 0" fill="none" stroke="#fbfaf6" stroke-width="3"/><path d="M28 44 h44 l8 40 h-60 z" fill="#2f5fd0"/><path d="M50 44 v40 M34 58 h32 M32 70 h36" stroke="#0f2a52" stroke-width="2" fill="none" opacity=".6"/><path d="M22 86 h56 v38 h-24 v-24 h-8 v24 h-24 z"/></svg>' },
+  { id: 'anillo', nombre: 'Anillo', c: '#bfe6ff',
+    svg: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="7"><ellipse cx="50" cy="62" rx="32" ry="26"/><path d="M38 36 l12 -18 l12 18 z" fill="#3f9bff" stroke="#0f2a52" stroke-width="3"/></svg>' },
+  { id: 'aretes', nombre: 'Aretes', c: '#d9f3ff',
+    svg: '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="32" cy="58" r="16"/><path d="M32 22 v20"/><path d="M68 30 l8 14 l-8 14 l-8 -14 z" fill="#3f9bff" stroke="#0f2a52" stroke-width="3"/><path d="M68 14 v16"/></svg>' },
+  { id: 'ficha-poker', nombre: 'Ficha de póker', c: '#173fa8',
+    svg: '<svg viewBox="0 0 100 100" stroke="#0f2a52" stroke-width="3"><circle cx="50" cy="50" r="40" fill="currentColor"/><circle cx="50" cy="50" r="26" fill="#fbfaf6"/><path d="M50 10 v12 M50 78 v12 M10 50 h12 M78 50 h12 M22 22 l8 8 M70 70 l8 8 M78 22 l-8 8 M22 78 l8 -8" stroke="#fbfaf6" stroke-width="7"/><path d="M50 38 l4 8 l9 1 l-7 6 l2 9 l-8 -5 l-8 5 l2 -9 l-7 -6 l9 -1 z" fill="currentColor" stroke="none"/></svg>' },
+  { id: 'dado', nombre: 'Dado', c: '#2fe0d0',
+    svg: '<svg viewBox="0 0 100 90" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30 L58 22 L90 34 L42 44 Z"/><path d="M10 30 L12 74 L44 86 L42 44"/><path d="M44 86 L88 72 L90 34"/><circle cx="50" cy="32" r="3" fill="currentColor"/><circle cx="27" cy="52" r="3" fill="currentColor"/><circle cx="66" cy="54" r="3" fill="currentColor"/><circle cx="74" cy="64" r="3" fill="currentColor"/></svg>' },
+];
+const slots = [...document.querySelectorAll('.acc-slot')];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const saveData = navigator.connection && navigator.connection.saveData;
+const barajar = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// una combinación por visita; si se puede, distinta a la de la visita anterior
+let prev = ''; try { prev = localStorage.getItem('rayt0o-acc') || ''; } catch (e) {}
+let orden, clave, n = 0;
+do { orden = barajar(CATALOGO).slice(0, slots.length); clave = orden.map(a => a.id).join(','); } while (clave === prev && ++n < 6);
+try { localStorage.setItem('rayt0o-acc', clave); } catch (e) {}
+
+const vert = 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy * 2.0, 0.0, 1.0); }';
+const frag = `uniform sampler2D map; varying vec2 vUv;
+  void main() {
+    vec3 color = texture2D(map, vec2(vUv.x, 0.5 + vUv.y * 0.5)).rgb;   // mitad de arriba: color premultiplicado
+    float alfa = texture2D(map, vec2(vUv.x, vUv.y * 0.5)).r;          // mitad de abajo: transparencia
+    gl_FragColor = vec4(color, alfa);
+  }`;
+function dibujo(slot, acc) {
+  slot.innerHTML = `<div class="acc-draw" style="--c:${acc.c};animation-delay:${-Math.random() * 4}s">${acc.svg}<b>${acc.nombre}</b><small>por modelar</small></div>`;
+}
+function video(slot, acc) {
+  const px = slot.clientWidth * Math.min(devicePixelRatio, 2);
+  const v = document.createElement('video');
+  Object.assign(v, { src: px > 420 ? acc.v768 : acc.v384, loop: true, muted: true, playsInline: true, preload: 'auto' });
+  let r;
+  try { r = new THREE.WebGLRenderer({ alpha: true, premultipliedAlpha: true }); } catch (e) { return dibujo(slot, { ...acc, c: '#d9f3ff', svg: '' }); }
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  slot.appendChild(r.domElement);
+  const tex = new THREE.VideoTexture(v); tex.colorSpace = THREE.NoColorSpace; tex.generateMipmaps = false;
+  const scene = new THREE.Scene(), cam = new THREE.Camera();
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ uniforms: { map: { value: tex } }, vertexShader: vert, fragmentShader: frag, transparent: true, premultipliedAlpha: true, depthWrite: false })));
+  const fit = () => r.setSize(slot.clientWidth, slot.clientHeight, false); fit(); new ResizeObserver(fit).observe(slot);
+  v.addEventListener('loadedmetadata', () => { v.currentTime = Math.random() * v.duration; if (!reduce) v.play().catch(() => {}); }, { once: true });
+  r.setAnimationLoop(() => r.render(scene, cam));
+}
+const montar = () => orden.forEach((acc, k) => acc.v768 ? video(slots[k], acc) : dibujo(slots[k], acc));
+// con ahorro de datos no se descarga por adelantado: espera a que el visitante se acerque al contacto
+if (!saveData) montar();
+else { let ok = false; addEventListener('stop', e => { if (!ok && e.detail > 1.3) { ok = true; montar(); } }); }
+</script>
+
+</body></html>
