@@ -57,7 +57,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   position: absolute; left: max(28px, env(safe-area-inset-left, 0px)); bottom: 30px; max-width: 330px; margin: 0; color: var(--ink); font-size: 15px; line-height: 1.5; }
 
 /* ---------- 1 · ojos: ilustración de Nico (ray3D, portada v1) con el cielo dentro de los ojos ---------- */
-.p-eyes { background: var(--paper); }
+.p-eyes { position: absolute; inset: 0; z-index: 7; overflow: hidden; background: var(--paper); }
 #face { position: absolute; left: 50%; top: 50%; width: max(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; transform-origin: var(--ox) var(--oy); }
 #face img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; user-select: none; }
 .eyesky { position: absolute; border-radius: 50%; overflow: hidden; background: linear-gradient(180deg, #5d9be0 0%, #8cc0ee 45%, #cfe7f8 100%); }
@@ -94,7 +94,13 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 @media (prefers-reduced-motion: reduce) { .leaf, .tuft { animation: none; } .leaf { display: none; } }
 
 /* ---------- 2 · contacto: pradera bajo el cielo, personaje + dos recibos + mis cosas ---------- */
-.p-end { background: linear-gradient(180deg, #1d56b8 0%, #2f6fd0 38%, #6aa6e6 62%, #cfe5f7 72%); color: var(--ink); }
+.p-end { background: #1d56b8; color: var(--ink); }
+.pan { position: absolute; inset: 0; will-change: transform; background: linear-gradient(180deg, #1d56b8 0%, #2f6fd0 38%, #6aa6e6 62%, #cfe5f7 72%); }
+/* cielo de arriba: del color del cielo en los ojos (claro) hasta el azul de contacto, para que el paso sea uno solo */
+.upper { position: absolute; left: 0; right: 0; bottom: 100%; height: 100%; background: linear-gradient(180deg, #8cc0ee 0%, #5d9be0 45%, #2f6fd0 80%, #1d56b8 100%); }
+.mu1 { width: 34vw; height: 11vw; left: 8vw; top: 30%; } .mu1::before { width: 14vw; height: 14vw; left: 6vw; top: -7vw; } .mu1::after { width: 10vw; height: 10vw; left: 17vw; top: -4vw; }
+.mu2 { width: 26vw; height: 8vw; right: 6vw; top: 58%; opacity: .85; } .mu2::before { width: 10vw; height: 10vw; left: 5vw; top: -5vw; } .mu2::after { width: 8vw; height: 8vw; left: 13vw; top: -3vw; }
+.mu3 { width: 18vw; height: 6vw; left: 44vw; top: 12%; opacity: .7; } .mu3::before { width: 7vw; height: 7vw; left: 3vw; top: -3.5vw; } .mu3::after { width: 6vw; height: 6vw; left: 9vw; top: -2.5vw; }
 .p-end .mc { position: absolute; border-radius: 50%; background: #fff; filter: url(#fluff); opacity: .95; }
 .p-end .mc::before, .p-end .mc::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
 .mc1 { width: 46vw; height: 16vw; left: 18vw; top: 38%; animation: drift 70s linear infinite alternate; }
@@ -187,24 +193,11 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 
 <div id="world">
   <div id="track">
-    <!-- 0 · portada: la ilustración renderizada del personaje (por ahora, la ilustración v1 de ray3D) -->
-    <section class="panel p-eyes" aria-label="Portada: Nicolás Torres mirando hacia arriba, con el cielo en los ojos">
-      <div id="face" style="--ox:31.9%;--oy:45.1%">
-        <!-- el cielo dentro de los ojos (zonas medidas sobre la ilustración de 1920 × 1080) -->
-        <div class="eyesky" style="left:23.4%;top:30%;width:17.2%;height:29.6%"></div>
-        <div class="eyesky" style="left:57.4%;top:30.6%;width:17.1%;height:29.2%"></div>
-        <img src="portada-lineas.webp" alt="Ilustración de Nicolás: su cara de cerca, mirando hacia arriba con el cielo en los ojos." draggable="false">
-      </div>
-      <div class="cover">
-        <div class="top"><img src="logo.svg" alt="rayt0o"><span>Bogotá · 2026</span></div>
-        <p class="name">Nicol<span class="acc">a</span>s Torres</p>
-        <p class="intro">Branding, ilustración, 3D y motion. Un recorrido que empieza mirando hacia arriba.</p>
-        <div class="hint">Desliza <i></i></div>
-      </div>
-    </section>
-
     <!-- 2 · contacto: personaje + recibos + mis cosas, en la pradera -->
     <section class="panel p-end" aria-label="Contacto y presentación">
+      <div class="pan" id="pan">
+      <!-- el cielo de arriba: es el mismo que se veía en los ojos; de aquí la cámara baja -->
+      <div class="upper" aria-hidden="true"><div class="mc mu1"></div><div class="mc mu2"></div><div class="mc mu3"></div></div>
       <div class="mc mc3"></div><div class="mc mc1"></div><div class="mc mc2"></div>
       <div class="hill" aria-hidden="true"></div>
       <div class="hero3d"><canvas id="c3d" aria-label="Tu personaje caminando. Arrástralo para girarlo entre cuatro vistas."></canvas><p class="whisper" id="viewname">Frente</p></div>
@@ -259,6 +252,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
       <div class="acc-slot s-chico" aria-hidden="true"></div>
       <p class="sup-note">Por confirmar: la frase punteada en rosa</p>
       <svg class="grass-front" id="grassFront" viewBox="0 0 1600 300" preserveAspectRatio="none" aria-hidden="true"></svg>
+      </div>
     </section>
 
     <!-- 3 · planicie de proyectos (boceto provisional de Nico) -->
@@ -267,6 +261,22 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
     </section>
 
   </div>
+
+  <!-- 0 · portada: la ilustración renderizada del personaje (por ahora, la ilustración v1 de ray3D) -->
+  <section class="p-eyes" id="portada" aria-label="Portada: Nicolás Torres mirando hacia arriba, con el cielo en los ojos">
+    <div id="face" style="--ox:31%;--oy:52%">
+      <!-- el cielo dentro de los ojos (zonas medidas sobre la ilustración de 1920 × 1080) -->
+      <div class="eyesky" style="left:23.4%;top:30%;width:17.2%;height:29.6%"></div>
+      <div class="eyesky" style="left:57.4%;top:30.6%;width:17.1%;height:29.2%"></div>
+      <img src="portada-lineas.webp" alt="Ilustración de Nicolás: su cara de cerca, mirando hacia arriba con el cielo en los ojos." draggable="false">
+    </div>
+    <div class="cover">
+      <div class="top"><img src="logo.svg" alt="rayt0o"><span>Bogotá · 2026</span></div>
+      <p class="name">Nicol<span class="acc">a</span>s Torres</p>
+      <p class="intro">Branding, ilustración, 3D y motion. Un recorrido que empieza mirando hacia arriba.</p>
+      <div class="hint">Desliza <i></i></div>
+    </div>
+  </section>
 
   <div class="toast" id="toast" role="status"></div>
 
@@ -278,7 +288,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 /* ---------- recorrido horizontal ----------
    P va de 0 a 2: cada unidad es una parada hacia la derecha (portada, contacto, proyectos). */
 (function () {
-  const MAX = 2, track = document.getElementById('track'), face = document.getElementById('face');
+  const MAX = 2, portada = document.getElementById('portada'), coverTxt = document.querySelector('#portada .cover'), pan = document.getElementById('pan'), track = document.getElementById('track'), face = document.getElementById('face');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let P = 0, T = 0, idle = 0;
   const clamp = v => Math.max(0, Math.min(MAX, v));
@@ -295,11 +305,22 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
   addEventListener('pointerup', () => { if (sx !== null) { T = clamp(Math.round(T + (T - sT) * .6)); } sx = null; });
   function frame() {
     idle++;
-    if (idle > 24 && sx === null) T += (Math.round(T) - T) * .08; // se asienta en la parada más cercana
+    if (idle > 24 && sx === null && !window.holdStop) T += (Math.round(T) - T) * .08; // se asienta en la parada más cercana
     P += (T - P) * (reduce ? 1 : .09);
-    const slide = P;
-    // portada: la ilustración respira un poquito, como si mirara al cielo
-    face.style.transform = `translate(-50%, -50%) scale(${1.02 + Math.sin(performance.now() / 2600) * .01})`;
+    const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const clamp01 = v => Math.max(0, Math.min(1, v));
+    // 0 → 0.55: la cámara entra al ojo izquierdo hasta que su cielo llena la pantalla
+    const zin = clamp01(P / .55);
+    const breathe = P < .02 ? Math.sin(performance.now() / 2600) * .01 : 0;
+    face.style.transform = `translate(-50%, -50%) scale(${1.02 + breathe + Math.pow(zin, 2.4) * 26})`;
+    portada.style.opacity = String(1 - clamp01((P - .38) / .17));
+    coverTxt.style.opacity = String(1 - clamp01(P / .14));
+    portada.style.visibility = P > .56 ? 'hidden' : 'visible';
+    // 0.45 → 1: desde ese cielo la cámara baja hasta la pradera de contacto
+    const down = ease(clamp01((P - .45) / .55));
+    pan.style.transform = `translateY(${(1 - down) * innerHeight}px)`;
+    // 1 → 2: de contacto a proyectos, de lado
+    const slide = Math.max(0, P - 1);
     track.style.transform = `translateX(${-slide * innerWidth}px)`;
     window.dispatchEvent(new CustomEvent('stop', { detail: P }));
     requestAnimationFrame(frame);
