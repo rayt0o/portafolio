@@ -124,6 +124,8 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 .ficha-i { margin: 0 0 18px; padding: 10px 12px; border-radius: 12px; background: #eef3fa; font-size: 13px; line-height: 1.45; }
 .ficha-i b { font-family: var(--f-script); font-weight: 400; font-size: 19px; margin-right: 4px; }
 .ficha-go { display: inline-flex; gap: 8px; align-items: center; padding: 11px 18px; border-radius: 99px; border: 1.5px dashed var(--soft); color: var(--soft); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.ficha-go.live { border: 0; background: #2f6fd0; color: var(--paper); text-decoration: none; cursor: pointer; transition: background .2s, transform .2s; }
+.ficha-go.live:hover, .ficha-go.live:focus-visible { background: var(--ink); transform: translateY(-2px); outline: none; }
 /* vida en la planicie: hojas que caen y pasto que se mece */
 .leaf { position: absolute; top: -6%; width: 14px; height: 26px; border-radius: 0 100% 0 100%; background: linear-gradient(135deg, #7fdc6a, #2f9a3e); opacity: .85; pointer-events: none; animation: fall linear infinite; }
 @keyframes fall { 0% { transform: translate(0, 0) rotate(0); } 50% { transform: translate(40px, 55vh) rotate(160deg); } 100% { transform: translate(-20px, 112vh) rotate(320deg); } }
@@ -343,7 +345,7 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
         <dl id="fichaDl"></dl>
         <p class="ficha-d" id="fichaD"></p>
         <p class="ficha-i" id="fichaI"></p>
-        <span class="ficha-go">Abrir proyecto · pronto</span>
+        <a class="ficha-go" id="fichaGo">Abrir proyecto · pronto</a>
       </aside>
     </section>
 
@@ -466,6 +468,9 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
     $('fichaDl').innerHTML = filas.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
     $('fichaD').innerHTML = (p.sup || p.supDesc) ? `<span class="sup" title="Supuesto por confirmar">${p.desc}</span>` : p.desc;
     $('fichaI').innerHTML = `<b>Al abrir:</b> ${p.supInter ? `<span class="sup" title="Supuesto por confirmar">${p.inter}</span>` : p.inter}`;
+    const go = $('fichaGo'), pag = { trama: 'trama.html' }[p.id]; // páginas de proyecto ya maquetadas
+    go.classList.toggle('live', !!pag); go.textContent = pag ? 'Abrir proyecto →' : 'Abrir proyecto · pronto';
+    if (pag) go.href = pag; else go.removeAttribute('href');
     ficha.classList.add('on'); ficha.setAttribute('aria-hidden', 'false');
     Object.values(spots).forEach(s => s.classList.toggle('on', s === spots[p.id]));
     setTimeout(() => $('fichaX').focus({ preventScroll: true }), 60);
