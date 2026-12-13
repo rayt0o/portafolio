@@ -26,16 +26,11 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 
 /* cielo de portada (encima de todo durante el acercamiento) */
 #sky { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
-.cloud { position: absolute; border-radius: 50%; background: #fff; filter: url(#fluff); }
-.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
-.cl-a { width: 62vw; height: 22vw; left: -14vw; bottom: -7vw; animation: drift 60s linear infinite alternate; }
-.cl-a::before { width: 26vw; height: 26vw; left: 9vw; top: -12vw; } .cl-a::after { width: 21vw; height: 21vw; left: 31vw; top: -8vw; }
-.cl-b { width: 44vw; height: 16vw; right: -12vw; bottom: 3vw; animation: drift 75s linear infinite alternate-reverse; }
-.cl-b::before { width: 18vw; height: 18vw; left: 8vw; top: -9vw; } .cl-b::after { width: 14vw; height: 14vw; left: 22vw; top: -5vw; }
-.cl-c { width: 22vw; height: 7vw; left: 50vw; top: 14vh; opacity: .75; animation: drift 50s linear infinite alternate; }
-.cl-c::before { width: 9vw; height: 9vw; left: 4vw; top: -4.5vw; } .cl-c::after { width: 7vw; height: 7vw; left: 11vw; top: -3vw; }
-.cl-d { width: 17vw; height: 5vw; left: 6vw; top: 28vh; opacity: .55; animation: drift 90s linear infinite alternate-reverse; }
-.cl-d::before { width: 7vw; height: 7vw; left: 3vw; top: -3.5vw; } .cl-d::after { width: 6vw; height: 6vw; left: 9vw; top: -2.5vw; }
+.cloud { position: absolute; background: center / contain no-repeat; }
+.cl-a { width: 66vw; aspect-ratio: 1426 / 753; left: -16vw; bottom: -10vw; background-image: url(cielo/nube-a.webp); animation: drift 60s linear infinite alternate; }
+.cl-b { width: 50vw; aspect-ratio: 1244 / 601; right: -17vw; bottom: -10vw; background-image: url(cielo/nube-b.webp); animation: drift 75s linear infinite alternate-reverse; }
+.cl-c { width: 24vw; aspect-ratio: 613 / 254; left: 46vw; top: 11vh; background-image: url(cielo/nube-c.webp); animation: drift 50s linear infinite alternate; }
+.cl-d { width: 13vw; aspect-ratio: 613 / 254; left: 22vw; top: 8vh; opacity: .75; scale: -1 1; background-image: url(cielo/nube-c.webp); animation: drift 90s linear infinite alternate-reverse; }
 @keyframes drift { to { transform: translateX(7vw); } }
 .cover { position: absolute; inset: 0; padding-block: 28px; padding-left: max(28px, env(safe-area-inset-left, 0px)); padding-right: max(28px, env(safe-area-inset-right, 0px)); }
 .cover .top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
@@ -140,14 +135,10 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 
 /* ---------- 2 · contacto: pradera bajo el cielo, personaje + dos recibos + mis cosas ---------- */
 .p-end { background: linear-gradient(180deg, #1d56b8 0%, #2f6fd0 38%, #6aa6e6 62%, #cfe5f7 72%); color: var(--ink); }
-.p-end .mc { position: absolute; border-radius: 50%; background: #fff; filter: url(#fluff); opacity: .95; }
-.p-end .mc::before, .p-end .mc::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
-.mc1 { width: 46vw; height: 16vw; left: 18vw; top: 38%; animation: drift 70s linear infinite alternate; }
-.mc1::before { width: 20vw; height: 24vw; left: 10vw; top: -16vw; } .mc1::after { width: 16vw; height: 16vw; left: 24vw; top: -9vw; }
-.mc2 { width: 40vw; height: 14vw; right: -8vw; top: 44%; animation: drift 85s linear infinite alternate-reverse; }
-.mc2::before { width: 16vw; height: 16vw; left: 8vw; top: -9vw; } .mc2::after { width: 12vw; height: 12vw; left: 20vw; top: -5vw; }
-.mc3 { width: 30vw; height: 10vw; left: -8vw; top: 52%; }
-.mc3::before { width: 12vw; height: 12vw; left: 6vw; top: -6vw; } .mc3::after { width: 9vw; height: 9vw; left: 15vw; top: -4vw; }
+.p-end .mc { position: absolute; background-position: center; background-size: contain; background-repeat: no-repeat; }
+.mc1 { width: 56vw; aspect-ratio: 1426 / 753; left: 14vw; bottom: 23%; background-image: url(cielo/nube-a.webp); animation: drift 70s linear infinite alternate; }
+.mc2 { width: 46vw; aspect-ratio: 1244 / 601; right: -12vw; bottom: 25%; background-image: url(cielo/nube-b.webp); animation: drift 85s linear infinite alternate-reverse; }
+.mc3 { width: 36vw; aspect-ratio: 1244 / 601; left: -12vw; bottom: 25%; background-image: url(cielo/nube-b.webp); }
 .hill { position: absolute; left: -10%; right: -10%; top: 66%; bottom: 0; border-radius: 60% 40% 0 0 / 22% 14% 0 0;
   background: linear-gradient(180deg, #9ccc4c 0%, #86bd43 30%, #6aa83a 100%); }
 .hill::after { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: .35; background: radial-gradient(60% 40% at 30% 30%, #c4e06a, transparent 70%), radial-gradient(40% 30% at 80% 60%, #4f8f2f, transparent 70%); }
@@ -232,7 +223,6 @@ body { background: var(--deep); color: var(--paper); font-family: var(--f-text);
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="fluff" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="3"/></filter>
   <filter id="crumple"><feTurbulence type="turbulence" baseFrequency=".035" numOctaves="2" seed="9" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter>
   <linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4fa8"/><stop offset=".55" stop-color="#4f8fd9"/><stop offset="1" stop-color="#a9d6f5"/></linearGradient>
 </svg>

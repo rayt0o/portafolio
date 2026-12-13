@@ -27,19 +27,18 @@ button { font: inherit; color: inherit; }
 .mono { font-family: var(--mono); font-weight: 400; letter-spacing: .16em; text-transform: uppercase; }
 .goth { font-family: var(--goth); font-weight: 400; line-height: .9; margin: 0; }
 .cy { color: var(--cyan); }
+/* la demo de Cattedrale no trae tildes ni eñe: se dibujan encima de la letra */
+.ac { position: relative; display: inline-block; }
+.ac::after { content: ""; position: absolute; left: 50%; top: .06em; width: .2em; height: .085em; translate: -35% 0; background: currentColor; clip-path: polygon(0 100%, 70% 0, 100% 35%, 25% 100%); }
+.ac.n::after { width: .32em; height: .09em; translate: -50% 0; clip-path: polygon(0 60%, 28% 0, 68% 45%, 100% 10%, 74% 100%, 32% 55%); }
 
 /* ---------- afuera del celular: el cielo del portafolio ---------- */
 .room { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(180deg, #1f4fa8 0%, #3d78c9 40%, #4f8fd9 60%, #a9d6f5 100%); }
-.cloud { position: absolute; border-radius: 50%; background: #fff; filter: url(#fluff); }
-.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
-.cl-a { width: 62vw; height: 22vw; left: -14vw; bottom: -9vw; animation: drift 60s linear infinite alternate; }
-.cl-a::before { width: 26vw; height: 26vw; left: 9vw; top: -12vw; } .cl-a::after { width: 21vw; height: 21vw; left: 31vw; top: -8vw; }
-.cl-b { width: 44vw; height: 16vw; right: -12vw; bottom: 1vw; animation: drift 75s linear infinite alternate-reverse; }
-.cl-b::before { width: 18vw; height: 18vw; left: 8vw; top: -9vw; } .cl-b::after { width: 14vw; height: 14vw; left: 22vw; top: -5vw; }
-.cl-c { width: 22vw; height: 7vw; left: 56vw; top: 9vh; opacity: .75; animation: drift 50s linear infinite alternate; }
-.cl-c::before { width: 9vw; height: 9vw; left: 4vw; top: -4.5vw; } .cl-c::after { width: 7vw; height: 7vw; left: 11vw; top: -3vw; }
-.cl-d { width: 17vw; height: 5vw; left: 4vw; top: 22vh; opacity: .55; animation: drift 90s linear infinite alternate-reverse; }
-.cl-d::before { width: 7vw; height: 7vw; left: 3vw; top: -3.5vw; } .cl-d::after { width: 6vw; height: 6vw; left: 9vw; top: -2.5vw; }
+.cloud { position: absolute; background: center / contain no-repeat; }
+.cl-a { width: 62vw; aspect-ratio: 1426 / 753; left: -17vw; bottom: -9vw; background-image: url(cielo/nube-a.webp); animation: drift 60s linear infinite alternate; }
+.cl-b { width: 54vw; aspect-ratio: 1244 / 601; right: -13vw; bottom: -5vw; background-image: url(cielo/nube-b.webp); animation: drift 75s linear infinite alternate-reverse; }
+.cl-c { width: max(16vw, 150px); aspect-ratio: 613 / 254; left: 56vw; top: 2vh; background-image: url(cielo/nube-c.webp); animation: drift 50s linear infinite alternate; }
+.cl-d { width: max(9vw, 90px); aspect-ratio: 613 / 254; left: 25vw; top: 4vh; opacity: .75; scale: -1 1; background-image: url(cielo/nube-c.webp); animation: drift 90s linear infinite alternate-reverse; }
 @keyframes drift { to { transform: translateX(7vw); } }
 .ghost { display: none; }
 .bar { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); }
@@ -49,7 +48,7 @@ button { font: inherit; color: inherit; }
 .bar .back:hover, .bar .back:focus-visible { background: #fff; color: #0f2a52; border-color: #fff; outline: none; }
 .caption { position: fixed; left: 0; right: 0; bottom: 12px; z-index: 5; display: flex; justify-content: center; align-items: baseline; gap: 14px; pointer-events: none; color: #0f2a52; }
 .caption b { font-family: var(--goth); font-weight: 400; font-size: 30px; line-height: 1; }
-.caption span { font-size: 10.5px; }
+.caption > span { font-size: 10.5px; }
 
 /* ---------- el celular, acostado ---------- */
 .stage { position: fixed; left: 50%; top: 50%; translate: -50% -48%; z-index: 2; }
@@ -60,8 +59,9 @@ button { font: inherit; color: inherit; }
 .phone::after { content: ""; position: absolute; left: 34%; top: -3px; width: 5%; height: 4px; border-radius: 3px 3px 0 0; background: #2a2535; }
 .screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--h) * .1); overflow: hidden; background: var(--ink); container-type: size; isolation: isolate; }
 .island { position: absolute; left: 1.6cqh; top: 50%; translate: 0 -50%; width: 4.4cqh; height: 17cqh; border-radius: 99px; background: #000; z-index: 50; }
-.screen.claro .status > span:last-child { color: var(--ink); } .screen.claro .status .bat { border-color: var(--ink); } .screen.claro .status .bat::after { background: var(--ink); }
-.status { position: absolute; inset: 0 0 auto 0; z-index: 40; height: 7cqh; display: flex; justify-content: space-between; align-items: center; padding: 0 4cqh 0 9cqh; font: 600 2.9cqh/1 system-ui, sans-serif; pointer-events: none; }
+.screen.claro .status > span { color: var(--ink); } .screen.claro .status .bat { border-color: var(--ink); } .screen.claro .status .bat::after { background: var(--ink); }
+.status { position: absolute; inset: 0 0 auto 0; z-index: 40; height: 7cqh; display: flex; justify-content: space-between; align-items: center; padding: 0 4cqh 0 20cqh; font: 600 2.9cqh/1 system-ui, sans-serif; pointer-events: none; }
+.phone:not(.on) .status { padding-left: 9cqh; }
 .status i { display: inline-block; font-style: normal; margin-left: 1.2cqh; }
 .status .bat { width: 4.6cqh; height: 2.3cqh; border: .25cqh solid #fff; border-radius: .6cqh; position: relative; vertical-align: middle; }
 .status .bat::after { content: ""; position: absolute; inset: .3cqh; right: 1cqh; background: #fff; border-radius: .2cqh; }
@@ -74,7 +74,7 @@ button { font: inherit; color: inherit; }
 .lock .notif { margin-top: 6cqh; display: flex; gap: 2cqh; align-items: center; padding: 2.4cqh 3cqh; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.4cqh), calc(100% - 2.4cqh) 100%, 0 100%); background: rgba(255,255,255,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); max-width: 64cqh; font-size: 3.5cqh; line-height: 1.3; }
 .lock .notif img { width: 8cqh; border-radius: 2cqh; background: var(--ink); padding: 1cqh; }
 .lock .notif b { display: block; font-weight: 900; }
-.lock .nyx { justify-self: center; width: 78cqh; filter: drop-shadow(0 0 6cqh rgba(0,225,255,.25)); animation: float 5s ease-in-out infinite alternate; }
+.lock .nyx { justify-self: center; width: 92cqh; filter: drop-shadow(0 0 6cqh rgba(0,225,255,.25)); animation: float 5s ease-in-out infinite alternate; }
 @keyframes float { to { translate: 0 -3cqh; } }
 .lock .swipe { position: absolute; left: 50%; bottom: 4cqh; translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; font-size: 2.6cqh; }
 .lock .swipe i { width: 22cqh; height: 1.2cqh; border-radius: 99px; background: #fff; animation: up 1.6s ease-in-out infinite; }
@@ -110,7 +110,7 @@ button { font: inherit; color: inherit; }
 .wire { position: absolute; z-index: 0; pointer-events: none; opacity: .55; max-width: none; }
 .kick { margin: 0 0 1.8cqh; font: 900 1.8cqh/1.2 var(--serif); letter-spacing: .24em; text-transform: uppercase; color: var(--cyan); }
 .h { font-family: var(--goth); font-weight: 400; font-size: 11.5cqh; line-height: .92; margin: 0; }
-.p { font-size: 2.9cqh; line-height: 1.4; margin: 2.2cqh 0 0; color: #d9dade; max-width: 82cqh; }
+.p { font-size: 2.9cqh; line-height: 1.4; margin: 3.4cqh 0 0; color: #d9dade; max-width: 82cqh; }
 .p b { font-weight: 900; color: #fff; }
 .zoom { cursor: zoom-in; }
 
@@ -146,33 +146,35 @@ button { font: inherit; color: inherit; }
 .s-home { display: grid; grid-template-columns: 1.12fr .88fr; gap: 6cqh; align-items: start; }
 .s-home .h { font-size: 17cqh; }
 .s-home .box { margin-top: 3.4cqh; max-width: 86cqh; }
-.s-home .side { position: relative; padding-top: 12cqh; }
-.s-home .alas { position: absolute; right: -8cqh; top: 26cqh; width: 74cqh; z-index: -1; opacity: .55; rotate: -8deg; }
+.s-home .side { padding-top: 4.6cqh; }
 .s-home .box.c { margin: 0 0 2.4cqh; }
 .s-home .wire { left: -8cqh; bottom: -14cqh; width: 70cqh; opacity: .4; }
-.s-home .peek { position: absolute; right: 2cqh; bottom: -6cqh; width: 40cqh; z-index: 0; filter: drop-shadow(0 0 4cqh rgba(89,15,188,.6)); }
+.s-home .peek { position: absolute; right: 10cqh; bottom: 3.6cqh; width: 49cqh; z-index: 0; filter: drop-shadow(0 0 5cqh rgba(89,15,188,.75)); }
 
 /* 02 · proceso (página clara) */
-.s-proc .nyxf { position: absolute; left: 50%; top: 50%; translate: -50% -42%; width: 70cqh; opacity: .12; z-index: -1; filter: grayscale(1); }
 .s-proc .wire { right: -10cqh; top: -6cqh; width: 72cqh; opacity: .65; }
-.line { display: grid; grid-template-columns: 1fr 1fr; gap: 6cqh; margin-top: 6cqh; }
-.line ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4cqh; }
-.line li { display: grid; grid-template-columns: 21cqh 1fr; gap: 3.6cqh; position: relative; font-size: 2.75cqh; line-height: 1.32; }
+.line { display: grid; grid-template-columns: 1fr 1fr; gap: 6cqh; margin-top: 4cqh; align-items: start; }
+.line ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2cqh; align-content: start; }
+.line li { display: grid; grid-template-columns: 21cqh 1fr; gap: 3.6cqh; position: relative; font-size: 2.5cqh; line-height: 1.3; }
 .line li time { text-align: right; font-weight: 900; color: var(--violet); }
 .line li::before { content: ""; position: absolute; left: calc(21cqh + 1.4cqh); top: .7cqh; width: 1.1cqh; height: 1.1cqh; border-radius: 50%; background: var(--violet); }
 .line ol { background: linear-gradient(var(--violet), var(--violet)) calc(21cqh + 1.9cqh) 0 / .25cqh 100% no-repeat; }
 .line li b { font-weight: 900; }
+.tira { position: absolute; left: 6cqh; right: 6cqh; bottom: 7.4cqh; display: flex; justify-content: space-between; margin: 0; }
+.tira img { height: 29cqh; width: auto; background: var(--ink); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2cqh), calc(100% - 2cqh) 100%, 0 100%); }
+.tira .aire { padding: 2cqh; background: var(--violet); }
 
 /* 03 · identidad */
 .s-id { display: grid; grid-template-columns: 1fr 1fr 1.05fr; grid-template-rows: auto 1fr; column-gap: 5cqh; row-gap: 3.4cqh; }
 .s-id > header { grid-column: 1 / -1; }
-.s-id .types { display: grid; align-content: start; }
+.s-id .types { display: grid; grid-template-rows: auto auto auto 1fr; }
+.s-id .types .pat { margin-top: 2.4cqh; padding: 0; border: 0; min-height: 0; background: url(trama/patron.webp) center / cover; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.2cqh), calc(100% - 2.2cqh) 100%, 0 100%); }
 .s-id .types div { padding: 1.6cqh 0 1.8cqh; border-bottom: 1px solid rgba(255,255,255,.2); }
 .s-id .types .a { font-family: var(--goth); font-size: 8.4cqh; line-height: 1; }
 .s-id .types .b { font-family: var(--serif); font-weight: 900; font-size: 6cqh; line-height: 1.1; }
 .s-id .types p { margin: .8cqh 0 0; font-size: 2.2cqh; color: #c9cbd1; }
 .s-id .types .lab, .s-id .colors .lab { color: var(--cyan); }
-.s-id .colors { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqh; align-content: start; }
+.s-id .colors { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr 1fr; gap: 1.6cqh; }
 .s-id .colors .lab { grid-column: 1 / -1; margin: 0; }
 .sw { min-height: 20cqh; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.8cqh 2.2cqh; font-weight: 900; font-size: 2.4cqh; line-height: 1.2;
   clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.2cqh), calc(100% - 2.2cqh) 100%, 0 100%); }
@@ -180,10 +182,10 @@ button { font: inherit; color: inherit; }
 .s-id .marca { display: grid; grid-template-rows: 1fr auto; gap: 1.6cqh; }
 .s-id .marca .box { display: grid; place-items: center; padding: 3cqh; }
 .s-id .marca .box img { width: 100%; filter: drop-shadow(0 0 2.4cqh rgba(0,225,255,.3)); }
-.s-id .marca .why { font-size: 2.1cqh; }
+.s-id .marca .box.why { display: block; place-items: normal; padding: 2.4cqh 3cqh; font-size: 2.1cqh; }
 
 /* 04 · campaña (página cian) */
-.s-camp { display: grid; grid-template-rows: auto 1fr; gap: 3cqh; }
+.s-camp { display: grid; grid-template-rows: auto 1fr; gap: 4.4cqh; }
 .s-camp .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.4cqh; }
 .phase { display: grid; grid-template-rows: auto 1fr; gap: 1.6cqh; align-content: start; }
 .phase header { padding: 1.4cqh 2cqh 1.6cqh; background: var(--ink); color: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2cqh), calc(100% - 2cqh) 100%, 0 100%); }
@@ -201,23 +203,27 @@ button { font: inherit; color: inherit; }
 .s-comic .row { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8cqh; align-items: center; }
 .s-comic .row img:not(.wire) { position: relative; z-index: 1; width: 100%; box-shadow: 0 2cqh 4cqh rgba(0,0,0,.5); }
 .s-comic .row img:nth-of-type(even) { rotate: -1.5deg; } .s-comic .row img:nth-of-type(odd):not(.wire) { rotate: 1.5deg; translate: 0 2cqh; }
-.s-comic .row .wire { position: absolute; left: -8cqh; top: 55%; translate: 0 -50%; width: calc(100% + 16cqh); height: 30cqh; z-index: 2; opacity: .8; box-shadow: none; }
+.s-comic .row .wire { position: absolute; left: -8cqh; top: 55%; translate: 0 -50%; width: calc(100% + 16cqh); height: 72cqh; object-fit: contain; z-index: 0; opacity: .7; box-shadow: none; }
 
 /* 06 · Nyx */
 .s-nyx { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqh; }
 .s-nyx .izq { display: grid; grid-template-rows: auto 1fr; }
 .s-nyx model-viewer { width: calc(100% + 6cqh); height: 100%; min-height: 50cqh; margin: -2cqh 0 -9cqh -6cqh; --poster-color: transparent; background: none; }
-.s-nyx .der { padding-top: 2cqh; display: grid; align-content: start; gap: 3cqh; }
-.s-nyx .quote { font-family: var(--goth); font-size: 4.4cqh; line-height: 1.05; }
+.s-nyx .der { display: grid; align-content: start; gap: 2cqh; }
+.s-nyx .der .tb { font-size: 2.1cqh; } .s-nyx .der .tb :is(dt, dd) { padding-block: .75cqh; } .s-nyx .der .box { padding: 1.8cqh 3cqh; }
+.s-nyx .poses { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqh; }
+.s-nyx .poses img { width: 100%; height: 37cqh; object-fit: contain; padding: 1.4cqh; background: radial-gradient(circle at 50% 45%, #6a22cf, #2a0d5c); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2cqh), calc(100% - 2cqh) 100%, 0 100%); }
+.s-nyx .quote { font-family: var(--goth); font-size: 3.6cqh; line-height: 1.05; }
 .s-nyx .quote small { display: block; margin-top: 1cqh; font: 500 1.7cqh/1.3 var(--serif); opacity: .8; }
 .hint { position: absolute; left: 6cqh; bottom: 7cqh; z-index: 3; font: 900 1.5cqh/1 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: var(--lila); pointer-events: none; }
 
 /* 07 · animación */
-.s-anim { display: grid; grid-template-columns: auto 1fr; gap: 5cqh; align-items: center; padding-top: 9cqh; padding-bottom: 8cqh; }
-.s-anim .main { height: 76cqh; aspect-ratio: 432 / 752; overflow: hidden; background: #000; position: relative; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3cqh), calc(100% - 3cqh) 100%, 0 100%); }
+.s-anim { display: grid; grid-template-columns: auto 1fr; gap: 5cqh; align-items: start; }
+.s-anim .main { height: 81cqh; aspect-ratio: 432 / 752; overflow: hidden; background: #000; position: relative; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3cqh), calc(100% - 3cqh) 100%, 0 100%); }
 .s-anim .main video { width: 100%; height: 100%; object-fit: cover; }
 .s-anim .sound { position: absolute; left: 1.4cqh; bottom: 1.4cqh; border: 0; padding: 1.2cqh 1.8cqh; background: var(--cyan); color: var(--ink); cursor: pointer; font: 900 1.5cqh/1 var(--serif); letter-spacing: .18em; text-transform: uppercase; }
 .s-anim .sound:hover, .s-anim .sound:focus-visible { background: #fff; outline: none; }
+.s-anim .cab { display: grid; grid-template-columns: auto 1fr; gap: 5cqh; align-items: end; padding-right: 6cqh; } .s-anim .cab .p { margin: 0; font-size: 2.5cqh; }
 .s-anim .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqh; margin-top: 3cqh; }
 .s-anim .reels figure { margin: 0; }
 .s-anim .reels video { width: 100%; aspect-ratio: 496 / 864; object-fit: cover; background: #000; }
@@ -228,14 +234,15 @@ button { font: inherit; color: inherit; }
 .s-ar::after { display: none; }
 .cam { position: absolute; inset: 0; background: radial-gradient(60% 80% at 36% 50%, #3a2a5c, #121016 80%); }
 .cam .grid { position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(255,255,255,.12) 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), rgba(255,255,255,.12) 0 calc(66.66% + .5px), transparent 0), linear-gradient(transparent calc(33.33% - .5px), rgba(255,255,255,.12) 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), rgba(255,255,255,.12) 0 calc(66.66% + .5px), transparent 0); }
-.cam .card { position: absolute; left: 30%; top: 54%; translate: -50% -50%; height: 64cqh; aspect-ratio: 63 / 88; perspective: 120cqh; border: 0; padding: 0; background: none; cursor: pointer; }
+.cam .card { position: absolute; left: 20%; top: 54%; translate: -50% -50%; height: 64cqh; aspect-ratio: 63 / 88; perspective: 120cqh; border: 0; padding: 0; background: none; cursor: pointer; }
 .cam .card-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); transform: rotateX(22deg) rotateZ(-8deg); }
 .cam .card.flip .card-in { transform: rotateX(22deg) rotateZ(-8deg) rotateY(180deg); }
 .cam .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.6cqh; overflow: hidden; box-shadow: 0 3cqh 5cqh rgba(0,0,0,.6); }
 .cam .face img { width: 100%; height: 100%; object-fit: cover; }
 .cam .face.b { transform: rotateY(180deg); }
-.cam .pop { position: absolute; left: 30%; top: 6cqh; translate: -50% 0; width: 44cqh; filter: drop-shadow(0 0 4cqh rgba(0,225,255,.5)); animation: float 4s ease-in-out infinite alternate; pointer-events: none; }
-.cam .corners { position: absolute; left: 30%; top: 54%; translate: -50% -50%; width: 58cqh; height: 74cqh; pointer-events: none;
+.cam .pop { position: absolute; left: 34.5%; bottom: 11cqh; margin-left: -25cqh; width: 50cqh; z-index: 2; filter: drop-shadow(0 0 4cqh rgba(0,225,255,.45)); animation: float 4s ease-in-out infinite alternate; pointer-events: none; transition: opacity .4s; }
+.cam:has(.flip) .pop { opacity: 0; } /* al voltear, deja libre el código QR */
+.cam .corners { position: absolute; left: 27.5%; top: 54%; translate: -50% -50%; width: 94cqh; height: 74cqh; pointer-events: none;
   background: linear-gradient(var(--cyan), var(--cyan)) 0 0 / 5cqh .5cqh, linear-gradient(var(--cyan), var(--cyan)) 0 0 / .5cqh 5cqh,
               linear-gradient(var(--cyan), var(--cyan)) 100% 0 / 5cqh .5cqh, linear-gradient(var(--cyan), var(--cyan)) 100% 0 / .5cqh 5cqh,
               linear-gradient(var(--cyan), var(--cyan)) 0 100% / 5cqh .5cqh, linear-gradient(var(--cyan), var(--cyan)) 0 100% / .5cqh 5cqh,
@@ -255,18 +262,19 @@ button { font: inherit; color: inherit; }
 .s-end { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 4cqh; background: linear-gradient(rgba(45,10,100,.72), rgba(25,10,55,.86)), url(trama/patron.webp) center / cover, #1d0f3a; }
 .s-end .logo { width: 74cqh; margin: 0 0 3cqh -1cqh; filter: drop-shadow(0 0 3cqh rgba(0,225,255,.3)); }
 .s-end .h { font-size: 9cqh; }
-.s-end .nyxe { align-self: end; justify-self: center; width: 68cqh; margin-bottom: -16cqh; filter: drop-shadow(0 0 5cqh rgba(0,225,255,.25)); }
+.s-end .nyxe { align-self: end; justify-self: center; width: 90cqh; margin-bottom: -5.4cqh; filter: drop-shadow(0 0 5cqh rgba(0,225,255,.25)); }
 .s-end .wire { right: -6cqh; top: -4cqh; width: 60cqh; opacity: .5; }
 
 /* visor de imágenes dentro del celular */
 .lb { position: absolute; inset: 0; z-index: 45; display: none; place-items: center; background: rgba(5,5,7,.94); cursor: zoom-out; padding: 9cqh 6cqh 4cqh; }
-.lb.on { display: grid; }
+.lb.on { display: grid; grid-template: 100% / 100%; }
 .lb img { max-height: 100%; max-width: 100%; width: auto; border-radius: 1cqh; }
 .lb span { position: absolute; right: 4cqh; top: 8cqh; font: 400 2cqh/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--lila); }
 
 /* gira el celular (pantallas verticales) */
 .turn { display: none; }
 @media (orientation: portrait) {
+  .cl-c, .cl-d { display: none; } /* ahí arriba van el nombre y el botón */
   .stage { translate: -50% -50%; rotate: 90deg; }
   .phone { --w: min(calc(100svh - 120px), 175vw); --h: min(calc((100svh - 120px) / 2.17), 82vw); }
   .ghost, .caption { display: none; }
@@ -289,7 +297,6 @@ button { font: inherit; color: inherit; }
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <filter id="fluff" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="3"/></filter>
   <symbol id="logo" viewBox="176 176 1575 1575"><g fill="currentColor"><path d="M901,1160.3 C758,1142.7 591.8,1061.2 520,877 C633.7,626.3 841.7,588 961,588 C1080.3,588 1288.3,626.3 1402,877 C1330.2,1061.2 1164,1142.7 1021,1160.3 L1021,1138.4 C1183.7,1118.6 1315.3,1018.8 1382,877 C1281.1,687.9 1108.4,621 961,621 C813.6,621 640.9,687.9 540,877 C606.7,1018.8 738.3,1118.6 901,1138.4 Z"/><path d="M961,250 L1026,602 L896,602 Z"/><path d="M213,877 L555,811 L530,877 L552,943 Z"/><path d="M1709,877 L1367,811 L1392,877 L1370,943 Z"/><path d="M453,456 L678,610 Q630,630 597,666 Z"/><path d="M1469,456 L1244,610 Q1292,630 1325,666 Z"/><path d="M453,1296 L600,1080 Q635,1100 685,1133 Z"/><path d="M1469,1296 L1322,1080 Q1287,1100 1237,1133 Z"/></g><g fill="#16BAD3"><path d="M961,652 L971,872 L981,895 L981,1428 C982,1468 1006,1478 1037,1478 C997,1540 972,1610 961,1682 C950,1610 925,1540 885,1478 C916,1478 940,1468 941,1428 L941,895 L951,872 Z"/><path d="M606,877 L1316,877 L1244,906 C1236,892 1222,886 1208,886 L961,889 L714,886 C700,886 686,892 678,906 Z"/><path d="M963.5,875.7 L758,763 L958.5,884.3 Z"/><path d="M963.5,884.3 L1164,763 L958.5,875.7 Z"/><path d="M958.4,875.7 L758,1001 L963.6,884.3 Z"/><path d="M958.4,884.3 L1164,1001 L963.6,875.7 Z"/></g></symbol>
 </svg>
 
@@ -314,7 +321,7 @@ button { font: inherit; color: inherit; }
           <div class="clock" id="clock">15:50</div>
           <div class="notif"><img src="trama/isotipo-a.webp" alt=""><div><b>Editorial TRAMA</b>¿Te aburre ver siempre lo mismo? Abre la trama.</div></div>
         </div>
-        <img class="nyx" src="trama/nyx1.webp" alt="">
+        <img class="nyx" src="trama/nyx-alas.webp" alt="">
         <div class="swipe mono"><span>Desliza hacia arriba</span><i></i></div>
       </div>
 
@@ -336,7 +343,6 @@ button { font: inherit; color: inherit; }
     <div class="box"><span class="lab">Pregunta problema</span>¿Cómo hacer una editorial digital en español, pensada para el celular, que se diferencie de las plataformas masivas con obras originales y coleccionables?</div>
   </div>
   <div class="side">
-    <img class="alas" src="trama/alas.webp" alt="">
     <dl class="tb">
       <dt>Mi parte</dt><dd>Marca · Nyx, el personaje en 3D · Carta coleccionable</dd>
       <dt>Equipo</dt><dd>Juliana Vecino · Cristian Restrepo</dd>
@@ -345,11 +351,10 @@ button { font: inherit; color: inherit; }
     </dl>
   </div>
   <img class="wire" src="trama/puas-c.webp" alt="">
-  <img class="peek" src="trama/nyx-cara.webp" alt="">
+  <img class="peek" src="trama/nyx-tres-cuartos.webp" alt="Nyx de tres cuartos, con las alas abiertas y la cola a la vista">
 </section>
 
 <section class="scr s-proc light" data-t="Línea de tiempo" data-l="Proceso">
-  <img class="nyxf" src="trama/nyx2.webp" alt="">
   <img class="wire" src="trama/puas-d.webp" alt="">
   <p class="kick">02 · Línea de tiempo</p>
   <h2 class="h">Catorce meses <span class="vi">de proceso</span></h2>
@@ -368,6 +373,13 @@ button { font: inherit; color: inherit; }
       <li><time>3–4 nov 2026</time><span><b>Carta 001:</b> la carta coleccionable de la que sale Nyx.</span></li>
     </ol>
   </div>
+  <div class="tira">
+    <img class="zoom" src="trama/post-3.webp" alt="Pieza con las tipografías elegidas">
+    <img class="zoom" src="trama/historieta-3.webp" alt="Viñeta de la historieta de la Fase 1">
+    <img class="zoom" src="trama/post-5.webp" alt="Post: únete a la comunidad TRAMA">
+    <img class="zoom aire" src="trama/alas.webp" alt="Textura pintada de las alas de Nyx">
+    <img class="zoom" src="trama/carta-001-frente.webp" alt="Carta 001 terminada">
+  </div>
 </section>
 
 <section class="scr s-id" data-t="Identidad visual" data-l="Marca">
@@ -376,6 +388,7 @@ button { font: inherit; color: inherit; }
     <span class="lab">Tipografía</span>
     <div><span class="a">Cattedrale</span><p>Títulos. Letra negra gótica con carácter editorial.</p></div>
     <div><span class="b">LT Cushion</span><p>Textos. Contrapeso orgánico y legible en pantalla.</p></div>
+    <div class="pat" role="img" aria-label="Patrón de la marca, hecho con el logo"></div>
   </div>
   <div class="colors" role="img" aria-label="Paleta: morado intenso #590FBC, negro grisáceo #181B1C, blanco y cian brillante #00E1FF">
     <span class="lab">Color</span>
@@ -403,7 +416,7 @@ button { font: inherit; color: inherit; }
     </div>
     <div class="phase">
       <header><span class="lab">Fase 03 · Engagement</span><b>¿Qué estética prefieres?</b></header>
-      <div class="pair"><div class="tall"><img class="zoom" src="trama/story-4.webp" alt="Historia: un chat que recomienda la app de TRAMA" style="object-fit:cover"></div><img class="zoom" src="trama/post-5.webp" alt="Post: únete a la comunidad TRAMA"></div>
+      <div class="pair"><div class="tall"><img class="zoom" src="trama/story-1.webp" alt="Historia: encuesta con cuatro estilos de ilustración para elegir"></div><img class="zoom" src="trama/story-4.webp" alt="Un chat que recomienda la app de TRAMA"></div>
     </div>
   </div>
 </section>
@@ -426,7 +439,7 @@ button { font: inherit; color: inherit; }
 <section class="scr s-nyx vio" data-t="Nyx en 3D" data-l="Nyx">
   <div class="izq">
     <div><p class="kick">06 · Personaje</p><h2 class="h">Nyx, la cara <span class="cy">de TRAMA</span></h2></div>
-    <model-viewer data-nonav src="trama/nyx.glb" alt="Nyx en 3D: gírala arrastrando" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="1.05" camera-orbit="20deg 80deg auto" loading="lazy"></model-viewer>
+    <model-viewer data-nonav src="trama/nyx.glb" alt="Nyx en 3D: gírala arrastrando" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="1.05" camera-orbit="20deg 80deg 82%" min-camera-orbit="auto auto 60%" loading="lazy"></model-viewer>
   </div>
   <div class="der">
     <div><span class="lab tbl">Ficha del personaje</span><dl class="tb">
@@ -437,6 +450,11 @@ button { font: inherit; color: inherit; }
       <dt>Color</dt><dd>Cuerpo morado oscuro, alas morado intenso y ojos brillantes.</dd>
     </dl></div>
     <div class="box quote">“¿Otra vez lo mismo? Hay una puerta que todavía no abres.”<small>Así habla Nyx: tutea, usa frases cortas y nunca vende, invita.</small></div>
+    <div class="poses">
+      <img class="zoom" src="trama/nyx-alas.webp" alt="Nyx de frente con las alas abiertas">
+      <img class="zoom" src="trama/nyx-saludo.webp" alt="Nyx saluda con una pata">
+      <img class="zoom" src="trama/nyx-echada.webp" alt="Nyx echada, con las alas abiertas">
+    </div>
   </div>
   <span class="hint">↻ Arrástrala para girarla</span>
 </section>
@@ -444,9 +462,9 @@ button { font: inherit; color: inherit; }
 <section class="scr s-anim" data-t="Animación" data-l="Video">
   <div class="main"><video id="anim" src="trama/v/animacion.mp4" muted loop playsinline preload="none" data-auto aria-label="Animación 3D de TRAMA con Nyx"></video><button class="sound" id="sound" type="button">Activar sonido</button></div>
   <div>
-    <p class="kick">07 · Animación 3D</p>
-    <h2 class="h">Nyx se <span class="cy">mueve</span></h2>
-    <p class="p">La animación que presenta TRAMA y escenas cortas de Nyx metida en las obras de la editorial.</p>
+    <div class="cab"><div><p class="kick">07 · Animación 3D</p>
+    <h2 class="h">Nyx se <span class="cy">mueve</span></h2></div>
+    <p class="p">La animación que presenta TRAMA y escenas cortas de Nyx metida en las obras de la editorial.</p></div>
     <div class="reels">
       <figure><video src="trama/v/hermitano.mp4" muted loop playsinline preload="none" data-auto></video><figcaption>El ermitaño</figcaption></figure>
       <figure><video src="trama/v/museo.mp4" muted loop playsinline preload="none" data-auto></video><figcaption>En el museo</figcaption></figure>
@@ -459,7 +477,7 @@ button { font: inherit; color: inherit; }
 <section class="scr s-ar" data-t="Carta AR" data-l="Carta">
   <div class="cam">
     <div class="grid" aria-hidden="true"></div>
-    <img class="pop" src="trama/nyx1.webp" alt="">
+    <img class="pop" src="trama/nyx-echada.webp" alt="">
     <span class="corners" aria-hidden="true"></span>
     <button class="card" id="card" type="button" data-nonav aria-label="Voltear la carta 001" aria-pressed="false">
       <span class="card-in">
@@ -485,7 +503,7 @@ button { font: inherit; color: inherit; }
     <h2 class="h">La IA acompaña,<br><span class="cy">la obra es humana</span></h2>
     <a class="btn w" href="index.html">Siguiente en la manta: Cueva Pintada →</a>
   </div>
-  <img class="nyxe" src="trama/nyx3.webp" alt="">
+  <img class="nyxe" src="trama/nyx-saludo.webp" alt="Nyx se despide levantando una pata">
 </section>
 
           </div>
@@ -517,6 +535,15 @@ button { font: inherit; color: inherit; }
   const tabs = [...$('rail').querySelectorAll('button')];
   // pie de página de la bitácora en cada pantalla
   scrs.forEach((s, i) => s.insertAdjacentHTML('beforeend', `<p class="pie" aria-hidden="true">TRAMA · Nicolás Torres<i></i>${String(i + 1).padStart(2, '0')}</p>`));
+
+  // tildes y eñes en los títulos con Cattedrale (el texto real queda en aria-label)
+  const tildes = el => {
+    el.setAttribute('aria-label', el.textContent);
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), ts = [];
+    while (w.nextNode()) if (!w.currentNode.parentElement.closest('small')) ts.push(w.currentNode);
+    ts.forEach(n => { const s = document.createElement('span'); s.innerHTML = n.data.replace(/[áéíóúñ]/g, c => `<span class="ac${c === 'ñ' ? ' n' : ''}">${c.normalize('NFD')[0]}</span>`); n.replaceWith(...s.childNodes); });
+  };
+  document.querySelectorAll('.h, .phase header b, .quote').forEach(tildes);
 
   // desbloquear → arranca la app con el reveal del logo
   let open = false;
@@ -587,7 +614,7 @@ button { font: inherit; color: inherit; }
         s.querySelectorAll('video[data-auto]').forEach(v => { if (k === i) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
       });
       screen.classList.toggle('claro', scrs[i].matches('.light, .cian'));
-      $('capT').textContent = scrs[i].dataset.t; $('capN').textContent = `${i + 1} / ${N} · desliza o usa las flechas`;
+      $('capT').textContent = scrs[i].dataset.t; tildes($('capT')); $('capN').textContent = `${i + 1} / ${N} · desliza o usa las flechas`;
     }
     requestAnimationFrame(frame);
   }
