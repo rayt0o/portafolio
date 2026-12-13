@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TRAMA · Nicolás Torres</title>
-<meta name="claude:search" content="Caso de estudio de portafolio del proyecto TRAMA, una editorial digital de narrativa visual con su mascota Nyx en 3D y una carta con realidad aumentada. La página es un celular acostado en horizontal: se desbloquea, se abre la app de TRAMA y cada pantalla muestra una parte del proyecto (identidad, campaña, historieta, Nyx en 3D, animación, carta AR y gerencia del diseño), en violeta, cian y negro con letra gótica.">
+<meta name="claude:search" content="Caso de estudio de portafolio del proyecto TRAMA, una editorial digital de narrativa visual con su mascota Nyx en 3D y una carta con realidad aumentada. La página es un celular acostado en horizontal: se desbloquea, se abre la app de TRAMA y cada pantalla muestra una parte del proyecto (línea de tiempo, identidad, campaña, historieta, Nyx en 3D, animación, carta AR y gerencia del diseño) con la gráfica de su bitácora: grunge con alambre de púas, cajas violeta y cian con la esquina cortada y letra gótica.">
 <meta name="theme-color" content="#0d0e0f">
 <script type="module" src="vendor/model-viewer.min.js"></script>
 <style>
@@ -50,6 +50,7 @@ button { font: inherit; color: inherit; }
 .phone::after { content: ""; position: absolute; left: 34%; top: -3px; width: 5%; height: 4px; border-radius: 3px 3px 0 0; background: #2a2535; }
 .screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--h) * .1); overflow: hidden; background: var(--ink); container-type: size; isolation: isolate; }
 .island { position: absolute; left: 1.6cqh; top: 50%; translate: 0 -50%; width: 4.4cqh; height: 17cqh; border-radius: 99px; background: #000; z-index: 50; }
+.screen.claro .status > span:last-child { color: var(--ink); } .screen.claro .status .bat { border-color: var(--ink); } .screen.claro .status .bat::after { background: var(--ink); }
 .status { position: absolute; inset: 0 0 auto 0; z-index: 40; height: 7cqh; display: flex; justify-content: space-between; align-items: center; padding: 0 4cqh 0 9cqh; font: 600 2.9cqh/1 system-ui, sans-serif; pointer-events: none; }
 .status i { display: inline-block; font-style: normal; margin-left: 1.2cqh; }
 .status .bat { width: 4.6cqh; height: 2.3cqh; border: .25cqh solid #fff; border-radius: .6cqh; position: relative; vertical-align: middle; }
@@ -60,7 +61,7 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(70% 90% at 72% 55%, #7a3fe0 0%, var(--violet) 35%, #1d0f3a 75%, #0d0b12 100%); transition: transform .7s cubic-bezier(.6,0,.2,1), opacity .5s; cursor: pointer; }
 .lock .clock { font-family: var(--goth); font-size: 30cqh; line-height: .9; }
 .lock .day { font-size: 4.4cqh; color: var(--lila); margin-bottom: 2cqh; }
-.lock .notif { margin-top: 6cqh; display: flex; gap: 2cqh; align-items: center; padding: 2.4cqh 3cqh; border-radius: 3cqh; background: rgba(255,255,255,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); max-width: 64cqh; font-size: 3.5cqh; line-height: 1.3; }
+.lock .notif { margin-top: 6cqh; display: flex; gap: 2cqh; align-items: center; padding: 2.4cqh 3cqh; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.4cqh), calc(100% - 2.4cqh) 100%, 0 100%); background: rgba(255,255,255,.12); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); max-width: 64cqh; font-size: 3.5cqh; line-height: 1.3; }
 .lock .notif img { width: 8cqh; border-radius: 2cqh; background: var(--ink); padding: 1cqh; }
 .lock .notif b { display: block; font-weight: 900; }
 .lock .nyx { justify-self: center; width: 78cqh; filter: drop-shadow(0 0 6cqh rgba(0,225,255,.25)); animation: float 5s ease-in-out infinite alternate; }
@@ -75,127 +76,191 @@ button { font: inherit; color: inherit; }
 .splash video { height: 100%; width: auto; }
 .splash.out { opacity: 0; }
 
-/* ---------- la app de TRAMA ---------- */
-.app { position: absolute; inset: 0; display: grid; grid-template-columns: 15cqh 1fr; }
-.rail { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: .6cqh; padding: 9cqh 0 3cqh 5cqh; background: #111314; border-right: 1px solid #26292b; }
-.rail .iso { width: 6.5cqh; margin-bottom: 1.6cqh; }
-.rail button { width: 9cqh; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .4cqh; padding: 1cqh 0; border-radius: 1.6cqh; color: var(--muted); font: 400 1.8cqh/1 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.rail button svg { width: 4cqh; height: 4cqh; }
+/* ---------- la app de TRAMA, con la gráfica de la bitácora de proceso ----------
+   Grunge carbón con alambre de púas, Cattedrale con la segunda parte en cian, etiquetas numeradas
+   en versalitas espaciadas, cajas con una esquina cortada, reglas finas y páginas que alternan
+   (oscura, gris claro, cian, violeta con el patrón del logo). */
+.app { position: absolute; inset: 0; display: grid; grid-template-columns: 14cqh 1fr; }
+.rail { position: relative; z-index: 10; display: flex; flex-direction: column; align-items: center; gap: .3cqh; padding: 8.4cqh 0 2cqh 4.4cqh; background: #0f1112; border-right: 1px solid #2a2d30; }
+.rail .iso { width: 5.6cqh; margin-bottom: 1.2cqh; }
+.rail button { width: 8.6cqh; border: 0; background: none; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: .3cqh; padding: .9cqh 0 .8cqh; color: var(--muted); font: 900 1.45cqh/1 var(--serif); letter-spacing: .1em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.3cqh), calc(100% - 1.3cqh) 100%, 0 100%); }
+.rail button b { font: 900 2.9cqh/1 var(--serif); letter-spacing: 0; }
 .rail button:hover, .rail button:focus-visible { color: #fff; background: #1d2022; outline: none; }
-.rail button.act { color: var(--cyan); background: rgba(0,225,255,.1); }
+.rail button.act { color: var(--ink); background: var(--cyan); }
 .view { position: relative; overflow: hidden; }
 #track { position: absolute; inset: 0 auto 0 0; height: 100%; display: flex; will-change: transform; }
-.scr { position: relative; flex: none; height: 100%; overflow: hidden; padding: 10cqh 6cqh 6cqh; }
-.kick { margin: 0 0 1.6cqh; font-size: 2.2cqh; color: var(--cyan); }
-.h { font-family: var(--goth); font-weight: 400; font-size: 11cqh; line-height: .9; margin: 0; }
-.p { font-size: 3.3cqh; line-height: 1.35; margin: 2.4cqh 0 0; color: #dcdde3; max-width: 70cqh; }
+
+/* la página */
+.scr { position: relative; flex: none; height: 100%; overflow: hidden; padding: 10cqh 6cqh 9cqh; isolation: isolate;
+  background: linear-gradient(rgba(24,27,28,.5), rgba(24,27,28,.5)), url(trama/grunge.webp) center / cover, var(--ink); }
+.scr::after { content: "✦"; position: absolute; right: 4.6cqh; top: 8.4cqh; z-index: 3; font: 400 3.4cqh/1 system-ui, sans-serif; color: var(--cyan); pointer-events: none; }
+.pie { position: absolute; left: 6cqh; right: 6cqh; bottom: 3cqh; z-index: 3; display: flex; align-items: center; gap: 2cqh; margin: 0; font: 900 1.4cqh/1 var(--serif); letter-spacing: .24em; text-transform: uppercase; color: #8b8f99; pointer-events: none; }
+.pie i { flex: 1; height: 1px; background: currentColor; opacity: .45; }
+.wire { position: absolute; z-index: 0; pointer-events: none; opacity: .55; max-width: none; }
+.kick { margin: 0 0 1.8cqh; font: 900 1.8cqh/1.2 var(--serif); letter-spacing: .24em; text-transform: uppercase; color: var(--cyan); }
+.h { font-family: var(--goth); font-weight: 400; font-size: 11.5cqh; line-height: .92; margin: 0; }
+.p { font-size: 2.9cqh; line-height: 1.4; margin: 2.2cqh 0 0; color: #d9dade; max-width: 82cqh; }
+.p b { font-weight: 900; color: #fff; }
 .zoom { cursor: zoom-in; }
-.tag { display: inline-block; padding: .8cqh 1.6cqh; border-radius: 99px; background: rgba(255,255,255,.08); font: 400 2cqh/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--lila); }
 
-/* 1 · inicio */
-.s-home { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4cqh; align-items: center; background: radial-gradient(60% 80% at 80% 55%, rgba(89,15,188,.7), transparent 70%); }
+/* cajas con la esquina cortada, como en la bitácora */
+.box { position: relative; padding: 2.4cqh 3cqh 2.6cqh; background: var(--violet); color: #fff; font-size: 2.6cqh; line-height: 1.4;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3cqh), calc(100% - 3cqh) 100%, 0 100%); }
+.box.c { background: var(--cyan); color: var(--ink); }
+.box.k { background: var(--ink); color: #fff; }
+.lab { display: block; margin-bottom: 1.2cqh; font: 900 1.6cqh/1.2 var(--serif); letter-spacing: .22em; text-transform: uppercase; }
+.box .lab { color: rgba(255,255,255,.85); }
+.box.c .lab { color: var(--violet); }
+.box .big { display: block; font: 900 6.4cqh/1 var(--serif); margin-bottom: .8cqh; }
+/* tabla con reglas finas */
+.tb { display: grid; grid-template-columns: auto 1fr; margin: 0; font-size: 2.35cqh; line-height: 1.35; }
+.tb dt, .tb dd { margin: 0; padding: 1.3cqh 0; border-bottom: 1px solid rgba(255,255,255,.2); }
+.tb dt { padding-right: 3cqh; font-weight: 900; color: var(--cyan); }
+.tb dd { color: #d9dade; }
+.lab.tbl { padding-bottom: 1cqh; border-bottom: 1px solid rgba(255,255,255,.35); margin: 0; color: var(--cyan); }
+
+/* páginas de color */
+.light { background: linear-gradient(rgba(221,221,226,.9), rgba(221,221,226,.9)), url(trama/grunge.webp) center / cover, #dddde2; color: var(--ink); }
+.light .h .vi, .cian .h .vi { color: var(--violet); }
+.light .kick { color: var(--violet); }
+.light .pie { color: #6c6f78; }
+.light::after { color: var(--violet); }
+.cian { background: var(--cyan); color: var(--ink); }
+.cian .kick { color: var(--violet); }
+.cian .pie { color: rgba(24,27,28,.6); }
+.cian::after { color: #fff; }
+.vio { background: linear-gradient(rgba(22,20,30,.8), rgba(22,20,30,.86)), url(trama/patron.webp) center / cover, #16141e; }
+
+/* 01 · inicio */
+.s-home { display: grid; grid-template-columns: 1.12fr .88fr; gap: 6cqh; align-items: start; }
 .s-home .h { font-size: 17cqh; }
-.s-home .facts { display: grid; grid-template-columns: auto 1fr; gap: 1.2cqh 3cqh; margin-top: 4cqh; font-size: 2.9cqh; }
-.s-home dt { font: 400 2cqh/1.6 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.s-home dd { margin: 0; }
-.s-home .hero { position: relative; display: grid; place-items: center; }
-.s-home .hero img { width: 82cqh; filter: drop-shadow(0 0 5cqh rgba(0,225,255,.2)); }
-.s-home .hero .q { position: absolute; left: 0; bottom: 2cqh; max-width: 46cqh; padding: 2cqh 2.4cqh; border-left: .5cqh solid var(--cyan); background: rgba(13,14,15,.75); font-size: 2.6cqh; line-height: 1.35; }
-.s-home .hero .q b { display: block; font: 400 1.9cqh/1.6 var(--mono); letter-spacing: .14em; color: var(--cyan); text-transform: uppercase; }
+.s-home .box { margin-top: 3.4cqh; max-width: 86cqh; }
+.s-home .side { position: relative; padding-top: 3cqh; }
+.s-home .alas { position: absolute; right: -12cqh; top: -9cqh; width: 82cqh; z-index: -1; opacity: .9; filter: saturate(1.1); }
+.s-home .box.c { margin: 0 0 2.4cqh; }
+.s-home .wire { left: -8cqh; bottom: -14cqh; width: 70cqh; opacity: .4; }
+.s-home .peek { position: absolute; right: 2cqh; bottom: -6cqh; width: 40cqh; z-index: 0; filter: drop-shadow(0 0 4cqh rgba(89,15,188,.6)); }
 
-/* 2 · identidad */
-.s-id { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: auto 1fr; gap: 3cqh; }
-.s-id .logo { grid-column: 1; display: grid; place-items: center; border-radius: 2cqh; background: radial-gradient(70% 90% at 50% 50%, #7a3fe0, var(--violet) 40%, #1d0f3a 90%); padding: 5cqh 6cqh; }
-.s-id .logo img { width: 100%; filter: drop-shadow(0 0 3cqh rgba(0,225,255,.35)); }
-.s-id .iso { grid-column: 2; display: grid; place-items: center; border-radius: 2cqh; background: #111314; }
-.s-id .iso img { height: 32cqh; width: auto; }
-.s-id .pal { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 2cqh; overflow: hidden; }
-.s-id .pal div { display: flex; flex-direction: column; justify-content: flex-end; padding: 2cqh; font-family: var(--goth); font-size: 4.4cqh; line-height: 1; }
-.s-id .pal small { font: 400 1.7cqh/1.6 var(--mono); letter-spacing: .1em; margin-top: .6cqh; }
-.s-id .types { display: grid; grid-template-rows: 1fr 1fr; gap: 2cqh; }
-.s-id .types div { border-radius: 2cqh; background: #111314; display: flex; align-items: center; justify-content: space-between; padding: 0 3cqh; }
-.s-id .types .a { font-family: var(--goth); font-size: 9cqh; }
-.s-id .types .b { font-family: var(--serif); font-weight: 900; font-size: 6cqh; }
-.s-id .types small { font: 400 1.8cqh/1.4 var(--mono); letter-spacing: .1em; color: var(--cyan); text-transform: uppercase; text-align: right; }
+/* 02 · proceso (página clara) */
+.s-proc .nyxf { position: absolute; left: 50%; top: 50%; translate: -50% -42%; width: 70cqh; opacity: .12; z-index: -1; filter: grayscale(1); }
+.s-proc .wire { right: -10cqh; top: -6cqh; width: 72cqh; opacity: .65; }
+.line { display: grid; grid-template-columns: 1fr 1fr; gap: 6cqh; margin-top: 6cqh; }
+.line ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4cqh; }
+.line li { display: grid; grid-template-columns: 21cqh 1fr; gap: 3.6cqh; position: relative; font-size: 2.75cqh; line-height: 1.32; }
+.line li time { text-align: right; font-weight: 900; color: var(--violet); }
+.line li::before { content: ""; position: absolute; left: calc(21cqh + 1.4cqh); top: .7cqh; width: 1.1cqh; height: 1.1cqh; border-radius: 50%; background: var(--violet); }
+.line ol { background: linear-gradient(var(--violet), var(--violet)) calc(21cqh + 1.9cqh) 0 / .25cqh 100% no-repeat; }
+.line li b { font-weight: 900; }
 
-/* 3 · campaña: tres fases */
-.s-camp { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3cqh; align-content: center; }
-.phase { display: grid; grid-template-rows: auto 1fr; gap: 1.6cqh; }
-.phase header { display: flex; align-items: baseline; gap: 1.6cqh; }
-.phase header b { font-family: var(--goth); font-weight: 400; font-size: 6.4cqh; line-height: 1; }
-.phase header span { font-size: 2.5cqh; color: var(--cyan); }
-.phase header i { font: 400 1.8cqh/1 var(--mono); letter-spacing: .12em; color: var(--muted); font-style: normal; margin-left: auto; text-transform: uppercase; }
+/* 03 · identidad */
+.s-id { display: grid; grid-template-columns: 1fr 1fr 1.05fr; grid-template-rows: auto 1fr; column-gap: 5cqh; row-gap: 3.4cqh; }
+.s-id > header { grid-column: 1 / -1; }
+.s-id .types { display: grid; align-content: start; }
+.s-id .types div { padding: 1.6cqh 0 1.8cqh; border-bottom: 1px solid rgba(255,255,255,.2); }
+.s-id .types .a { font-family: var(--goth); font-size: 8.4cqh; line-height: 1; }
+.s-id .types .b { font-family: var(--serif); font-weight: 900; font-size: 6cqh; line-height: 1.1; }
+.s-id .types p { margin: .8cqh 0 0; font-size: 2.2cqh; color: #c9cbd1; }
+.s-id .types .lab, .s-id .colors .lab { color: var(--cyan); }
+.s-id .colors { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqh; align-content: start; }
+.s-id .colors .lab { grid-column: 1 / -1; margin: 0; }
+.sw { min-height: 20cqh; display: flex; flex-direction: column; justify-content: flex-end; padding: 1.8cqh 2.2cqh; font-weight: 900; font-size: 2.4cqh; line-height: 1.2;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2.2cqh), calc(100% - 2.2cqh) 100%, 0 100%); }
+.sw small { font-weight: 500; font-size: 1.6cqh; opacity: .85; }
+.s-id .marca { display: grid; grid-template-rows: 1fr auto; gap: 1.6cqh; }
+.s-id .marca .box { display: grid; place-items: center; padding: 3cqh; }
+.s-id .marca .box img { width: 100%; filter: drop-shadow(0 0 2.4cqh rgba(0,225,255,.3)); }
+.s-id .marca .why { font-size: 2.1cqh; }
+
+/* 04 · campaña (página cian) */
+.s-camp { display: grid; grid-template-rows: auto 1fr; gap: 3cqh; }
+.s-camp .phases { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3.4cqh; }
+.phase { display: grid; grid-template-rows: auto 1fr; gap: 1.6cqh; align-content: start; }
+.phase header { padding: 1.4cqh 2cqh 1.6cqh; background: var(--ink); color: #fff; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 2cqh), calc(100% - 2cqh) 100%, 0 100%); }
+.phase header .lab { margin: 0 0 .6cqh; color: var(--cyan); font-size: 1.4cqh; }
+.phase header b { display: block; font-family: var(--goth); font-weight: 400; font-size: 4.6cqh; line-height: 1; }
 .phase .pair { display: grid; grid-template-columns: .5625fr .8fr; gap: 1.4cqh; align-items: center; }
-.phase .pair > * { width: 100%; border-radius: 1.4cqh; overflow: hidden; background: #000; }
+.phase .pair > * { width: 100%; overflow: hidden; background: #000; }
 .phase video, .phase .pair img { width: 100%; height: auto; }
 .phase .pair .tall { aspect-ratio: 9 / 16; height: auto; } .phase .pair .tall video, .phase .pair .tall img { width: 100%; height: 100%; object-fit: cover; }
 
-/* 4 · historieta */
-.s-comic { display: grid; grid-template-rows: auto 1fr; gap: 3cqh; }
-.s-comic .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.6cqh; align-items: center; }
-.s-comic .row img { width: 100%; border-radius: 1cqh; box-shadow: 0 2cqh 4cqh rgba(0,0,0,.4); }
-.s-comic .row img:nth-child(odd) { rotate: -1.5deg; } .s-comic .row img:nth-child(even) { rotate: 1.5deg; translate: 0 2cqh; }
-.s-comic header { display: flex; align-items: flex-end; justify-content: space-between; gap: 4cqh; }
+/* 05 · historieta */
+.s-comic { display: grid; grid-template-rows: auto 1fr; gap: 3.4cqh; }
+.s-comic header { display: grid; grid-template-columns: auto 1fr; gap: 6cqh; align-items: end; }
+.s-comic header .p { margin: 0; max-width: 78cqh; font-size: 2.6cqh; }
+.s-comic .row { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.8cqh; align-items: center; }
+.s-comic .row img:not(.wire) { position: relative; z-index: 1; width: 100%; box-shadow: 0 2cqh 4cqh rgba(0,0,0,.5); }
+.s-comic .row img:nth-of-type(even) { rotate: -1.5deg; } .s-comic .row img:nth-of-type(odd):not(.wire) { rotate: 1.5deg; translate: 0 2cqh; }
+.s-comic .row .wire { position: absolute; left: -8cqh; top: 55%; translate: 0 -50%; width: calc(100% + 16cqh); height: 30cqh; z-index: 2; opacity: .8; box-shadow: none; }
 
-/* 5 · Nyx en 3D */
-.s-nyx { display: grid; grid-template-columns: 1.2fr 1fr; gap: 3cqh; align-items: center; background: radial-gradient(55% 80% at 30% 55%, rgba(89,15,188,.75), transparent 70%); }
-.s-nyx model-viewer { width: 100%; height: 82cqh; --poster-color: transparent; background: none; }
-.s-nyx .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqh; margin-top: 3cqh; }
-.s-nyx .grid4 img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1.4cqh; background: radial-gradient(circle, #3a1f6e, #151018); }
-.s-nyx .h { font-size: 20cqh; margin-bottom: 3cqh; }
-.hint { display: inline-flex; gap: 1cqh; align-items: center; margin-top: 2cqh; font-size: 2cqh; color: var(--lila); }
+/* 06 · Nyx */
+.s-nyx { display: grid; grid-template-columns: 1fr 1fr; gap: 5cqh; }
+.s-nyx .izq { display: grid; grid-template-rows: auto 1fr; }
+.s-nyx model-viewer { width: calc(100% + 6cqh); height: 100%; min-height: 50cqh; margin: -2cqh 0 -9cqh -6cqh; --poster-color: transparent; background: none; }
+.s-nyx .der { padding-top: 2cqh; display: grid; align-content: start; gap: 3cqh; }
+.s-nyx .quote { font-family: var(--goth); font-size: 4.4cqh; line-height: 1.05; }
+.s-nyx .quote small { display: block; margin-top: 1cqh; font: 500 1.7cqh/1.3 var(--serif); opacity: .8; }
+.hint { position: absolute; left: 6cqh; bottom: 7cqh; z-index: 3; font: 900 1.5cqh/1 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: var(--lila); pointer-events: none; }
 
-/* 6 · animación */
-.s-anim { display: grid; grid-template-columns: auto 1fr; gap: 4cqh; align-items: center; }
-.s-anim .main { height: 82cqh; aspect-ratio: 432 / 752; border-radius: 1.6cqh; overflow: hidden; background: #000; position: relative; }
+/* 07 · animación */
+.s-anim { display: grid; grid-template-columns: auto 1fr; gap: 5cqh; align-items: center; padding-top: 9cqh; padding-bottom: 8cqh; }
+.s-anim .main { height: 76cqh; aspect-ratio: 432 / 752; overflow: hidden; background: #000; position: relative; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3cqh), calc(100% - 3cqh) 100%, 0 100%); }
 .s-anim .main video { width: 100%; height: 100%; object-fit: cover; }
-.s-anim .sound { position: absolute; right: 1.4cqh; bottom: 1.4cqh; border: 0; border-radius: 99px; padding: 1cqh 1.8cqh; background: rgba(13,14,15,.75); cursor: pointer; font: 400 1.8cqh/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-.s-anim .sound:hover, .s-anim .sound:focus-visible { background: var(--cyan); color: var(--ink); outline: none; }
-.s-anim .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.4cqh; margin-top: 3cqh; }
+.s-anim .sound { position: absolute; left: 1.4cqh; bottom: 1.4cqh; border: 0; padding: 1.2cqh 1.8cqh; background: var(--cyan); color: var(--ink); cursor: pointer; font: 900 1.5cqh/1 var(--serif); letter-spacing: .18em; text-transform: uppercase; }
+.s-anim .sound:hover, .s-anim .sound:focus-visible { background: #fff; outline: none; }
+.s-anim .reels { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6cqh; margin-top: 3cqh; }
 .s-anim .reels figure { margin: 0; }
-.s-anim .reels video { width: 100%; aspect-ratio: 496 / 864; object-fit: cover; border-radius: 1.2cqh; background: #000; }
-.s-anim .reels figcaption { margin-top: .8cqh; font: 400 1.7cqh/1.3 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.s-anim .reels video { width: 100%; aspect-ratio: 496 / 864; object-fit: cover; background: #000; }
+.s-anim .reels figcaption { margin-top: 1cqh; padding-top: 1cqh; border-top: 1px solid rgba(255,255,255,.25); font: 900 1.5cqh/1.3 var(--serif); letter-spacing: .16em; text-transform: uppercase; color: var(--cyan); }
 
-/* 7 · carta AR: la cámara del celular */
+/* 08 · carta AR: la cámara del celular */
 .s-ar { padding: 0; }
-.cam { position: absolute; inset: 0; background: radial-gradient(60% 80% at 42% 50%, #2a2f33, #0b0c0d 80%); }
+.s-ar::after { display: none; }
+.cam { position: absolute; inset: 0; background: radial-gradient(60% 80% at 36% 50%, #3a2a5c, #121016 80%); }
 .cam .grid { position: absolute; inset: 0; background: linear-gradient(90deg, transparent calc(33.33% - .5px), rgba(255,255,255,.12) 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), rgba(255,255,255,.12) 0 calc(66.66% + .5px), transparent 0), linear-gradient(transparent calc(33.33% - .5px), rgba(255,255,255,.12) 0 calc(33.33% + .5px), transparent 0 calc(66.66% - .5px), rgba(255,255,255,.12) 0 calc(66.66% + .5px), transparent 0); }
-.cam .card { position: absolute; left: 36%; top: 54%; translate: -50% -50%; height: 64cqh; aspect-ratio: 63 / 88; perspective: 120cqh; border: 0; padding: 0; background: none; cursor: pointer; }
+.cam .card { position: absolute; left: 30%; top: 54%; translate: -50% -50%; height: 64cqh; aspect-ratio: 63 / 88; perspective: 120cqh; border: 0; padding: 0; background: none; cursor: pointer; }
 .cam .card-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); transform: rotateX(22deg) rotateZ(-8deg); }
 .cam .card.flip .card-in { transform: rotateX(22deg) rotateZ(-8deg) rotateY(180deg); }
 .cam .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 1.6cqh; overflow: hidden; box-shadow: 0 3cqh 5cqh rgba(0,0,0,.6); }
 .cam .face img { width: 100%; height: 100%; object-fit: cover; }
 .cam .face.b { transform: rotateY(180deg); }
-.cam .pop { position: absolute; left: 36%; top: 6cqh; translate: -50% 0; width: 44cqh; filter: drop-shadow(0 0 4cqh rgba(0,225,255,.5)); animation: float 4s ease-in-out infinite alternate; pointer-events: none; }
-.cam .corners { position: absolute; left: 36%; top: 54%; translate: -50% -50%; width: 58cqh; height: 74cqh; pointer-events: none;
+.cam .pop { position: absolute; left: 30%; top: 6cqh; translate: -50% 0; width: 44cqh; filter: drop-shadow(0 0 4cqh rgba(0,225,255,.5)); animation: float 4s ease-in-out infinite alternate; pointer-events: none; }
+.cam .corners { position: absolute; left: 30%; top: 54%; translate: -50% -50%; width: 58cqh; height: 74cqh; pointer-events: none;
   background: linear-gradient(var(--cyan), var(--cyan)) 0 0 / 5cqh .5cqh, linear-gradient(var(--cyan), var(--cyan)) 0 0 / .5cqh 5cqh,
               linear-gradient(var(--cyan), var(--cyan)) 100% 0 / 5cqh .5cqh, linear-gradient(var(--cyan), var(--cyan)) 100% 0 / .5cqh 5cqh,
               linear-gradient(var(--cyan), var(--cyan)) 0 100% / 5cqh .5cqh, linear-gradient(var(--cyan), var(--cyan)) 0 100% / .5cqh 5cqh,
               linear-gradient(var(--cyan), var(--cyan)) 100% 100% / 5cqh .5cqh, linear-gradient(var(--cyan), var(--cyan)) 100% 100% / .5cqh 5cqh; background-repeat: no-repeat; }
-.cam .side { position: absolute; right: 0; top: 0; bottom: 0; width: 40%; padding: 10cqh 6cqh 6cqh 4cqh; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(90deg, transparent, rgba(13,14,15,.92) 22%); }
+.cam .side { position: absolute; right: 0; top: 0; bottom: 0; width: 46%; padding: 10cqh 6cqh 9cqh 7cqh; display: flex; flex-direction: column; justify-content: center;
+  background: linear-gradient(rgba(89,15,188,.9), rgba(60,10,130,.94)); clip-path: polygon(5cqh 0, 100% 0, 100% 100%, 0 100%, 0 5cqh); }
+.cam .side .kick { color: var(--cyan); }
 .cam .side .h { font-size: 10cqh; }
-.btn { display: inline-flex; align-self: flex-start; align-items: center; gap: 1.2cqh; margin-top: 3.4cqh; padding: 2cqh 3cqh; border-radius: 99px; background: var(--cyan); color: var(--ink); text-decoration: none; font: 400 2.2cqh/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; }
-.btn:hover, .btn:focus-visible { box-shadow: 0 0 0 .5cqh #fff, 0 0 4cqh rgba(0,225,255,.6); outline: none; }
-.cam .shutter { position: absolute; left: 36%; bottom: 3cqh; translate: -50% 0; width: 9cqh; height: 9cqh; border-radius: 50%; border: .6cqh solid #fff; box-shadow: inset 0 0 0 .8cqh #000, inset 0 0 0 5cqh #fff; display: none; }
+.cam .side .p { color: #eee8fb; }
+.cam .side .tip { font: 900 1.5cqh/1.3 var(--serif); letter-spacing: .2em; text-transform: uppercase; color: var(--cyan); margin-top: 2.4cqh; }
+.btn { display: inline-flex; align-self: flex-start; align-items: center; gap: 1.2cqh; margin-top: 3cqh; padding: 2cqh 3.4cqh 2cqh 3cqh; background: var(--cyan); color: var(--ink); text-decoration: none; font: 900 1.8cqh/1 var(--serif); letter-spacing: .18em; text-transform: uppercase;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.8cqh), calc(100% - 1.8cqh) 100%, 0 100%); }
+.btn:hover, .btn:focus-visible { background: #fff; outline: none; }
+.btn.w { background: #fff; } .btn.w:hover, .btn.w:focus-visible { background: var(--cyan); }
 
-/* 8 · gerencia del diseño */
-.s-ger { display: grid; grid-template-columns: 1.7fr 1fr; gap: 4cqh; align-items: center; }
-.s-ger .slide { width: 100%; aspect-ratio: 16 / 9; border-radius: 1.4cqh; overflow: hidden; background: #000; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.5); }
+/* 09 · gerencia */
+.s-ger { display: grid; grid-template-columns: 1fr 1.45fr; gap: 5cqh; align-items: start; }
+.s-ger .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqh; margin-top: 3cqh; }
+.s-ger .stats .box { padding: 2cqh 2.4cqh 2.4cqh; font-size: 2cqh; }
+.s-ger .stats .box .big { font-size: 5.4cqh; }
+.s-ger .stats .plain { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 2cqh; padding: 1.6cqh 0; border-top: 1px solid rgba(255,255,255,.25); border-bottom: 1px solid rgba(255,255,255,.25); font-size: 2.2cqh; }
+.s-ger .stats .plain b { font: 900 5cqh/1 var(--serif); }
+.s-ger .slide { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.5); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3cqh), calc(100% - 3cqh) 100%, 0 100%); }
 .s-ger .slide img { width: 100%; height: 100%; object-fit: cover; }
 .s-ger .thumbs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1cqh; margin-top: 2cqh; }
-.s-ger .thumbs button { padding: 0; border: .4cqh solid transparent; border-radius: .8cqh; overflow: hidden; cursor: pointer; background: none; opacity: .6; }
+.s-ger .thumbs button { padding: 0; border: .4cqh solid transparent; overflow: hidden; cursor: pointer; background: none; opacity: .55; }
 .s-ger .thumbs button.act { border-color: var(--cyan); opacity: 1; }
 .s-ger .thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-.nums { display: grid; gap: 2cqh; margin-top: 3cqh; }
-.nums div { display: flex; align-items: baseline; gap: 2cqh; }
-.nums b { font-family: var(--serif); font-weight: 900; font-size: 6cqh; line-height: 1; color: var(--cyan); }
-.nums span { font-size: 2.6cqh; color: #dcdde3; }
 
-/* 9 · cierre */
-.s-end { display: grid; place-items: center; text-align: center; background: radial-gradient(60% 70% at 50% 50%, rgba(89,15,188,.6), transparent 70%); }
-.s-end .h { font-size: 15cqh; }
-.s-end a.next { display: inline-flex; margin-top: 4cqh; gap: 1.4cqh; padding: 2.4cqh 4cqh; border-radius: 99px; border: .3cqh solid #fff; text-decoration: none; font-size: 3.6cqh; }
-.s-end a.next:hover, .s-end a.next:focus-visible { background: #fff; color: var(--ink); outline: none; }
+/* 10 · cierre (contraportada) */
+.s-end { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 4cqh; background: linear-gradient(rgba(45,10,100,.72), rgba(25,10,55,.86)), url(trama/patron.webp) center / cover, #1d0f3a; }
+.s-end .logo { width: 74cqh; margin: 0 0 3cqh -1cqh; filter: drop-shadow(0 0 3cqh rgba(0,225,255,.3)); }
+.s-end .h { font-size: 9cqh; }
+.s-end .nyxe { align-self: end; justify-self: center; width: 68cqh; margin-bottom: -16cqh; filter: drop-shadow(0 0 5cqh rgba(0,225,255,.25)); }
+.s-end .wire { right: -6cqh; top: -4cqh; width: 60cqh; opacity: .5; }
 
 /* visor de imágenes dentro del celular */
 .lb { position: absolute; inset: 0; z-index: 45; display: none; place-items: center; background: rgba(5,5,7,.94); cursor: zoom-out; padding: 9cqh 6cqh 4cqh; }
@@ -229,15 +294,6 @@ button { font: inherit; color: inherit; }
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="176 176 1575 1575"><g fill="currentColor"><path d="M901,1160.3 C758,1142.7 591.8,1061.2 520,877 C633.7,626.3 841.7,588 961,588 C1080.3,588 1288.3,626.3 1402,877 C1330.2,1061.2 1164,1142.7 1021,1160.3 L1021,1138.4 C1183.7,1118.6 1315.3,1018.8 1382,877 C1281.1,687.9 1108.4,621 961,621 C813.6,621 640.9,687.9 540,877 C606.7,1018.8 738.3,1118.6 901,1138.4 Z"/><path d="M961,250 L1026,602 L896,602 Z"/><path d="M213,877 L555,811 L530,877 L552,943 Z"/><path d="M1709,877 L1367,811 L1392,877 L1370,943 Z"/><path d="M453,456 L678,610 Q630,630 597,666 Z"/><path d="M1469,456 L1244,610 Q1292,630 1325,666 Z"/><path d="M453,1296 L600,1080 Q635,1100 685,1133 Z"/><path d="M1469,1296 L1322,1080 Q1287,1100 1237,1133 Z"/></g><g fill="#16BAD3"><path d="M961,652 L971,872 L981,895 L981,1428 C982,1468 1006,1478 1037,1478 C997,1540 972,1610 961,1682 C950,1610 925,1540 885,1478 C916,1478 940,1468 941,1428 L941,895 L951,872 Z"/><path d="M606,877 L1316,877 L1244,906 C1236,892 1222,886 1208,886 L961,889 L714,886 C700,886 686,892 678,906 Z"/><path d="M963.5,875.7 L758,763 L958.5,884.3 Z"/><path d="M963.5,884.3 L1164,763 L958.5,875.7 Z"/><path d="M958.4,875.7 L758,1001 L963.6,884.3 Z"/><path d="M958.4,884.3 L1164,1001 L963.6,875.7 Z"/></g></symbol>
-  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-id" viewBox="0 0 24 24"><path d="M12 2l2 8h-4zM5 22c3-1 5-4 5-9h4c0 5 2 8 5 9" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-camp" viewBox="0 0 24 24"><path d="M4 9v6l4 1 9 4V4L8 8zM8 8v8" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-comic" viewBox="0 0 24 24"><path d="M3 4h8v7H3zM13 4h8v4h-8zM13 10h8v10h-8zM3 13h8v7H3z" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-nyx" viewBox="0 0 24 24"><path d="M5 3l3 5h8l3-5v10a7 7 0 01-14 0z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9.5" cy="13" r="1.3" fill="currentColor"/><circle cx="14.5" cy="13" r="1.3" fill="currentColor"/></symbol>
-  <symbol id="i-anim" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
-  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="9" y="7" width="6" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-ger" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-end" viewBox="0 0 24 24"><path d="M12 2c.6 6.6 3.4 9.4 10 10-6.6.6-9.4 3.4-10 10-.6-6.6-3.4-9.4-10-10 6.6-.6 9.4-3.4 10-10z" fill="currentColor"/></symbol>
 </svg>
 
 <div class="room" aria-hidden="true"></div>
@@ -275,60 +331,95 @@ button { font: inherit; color: inherit; }
         <div class="view" id="view">
           <div id="track">
 
-<section class="scr s-home" data-t="Abre la trama" data-i="home" data-l="Inicio">
+<section class="scr s-home" data-t="Abre la trama" data-l="Inicio">
   <div>
-    <p class="kick mono">Editorial digital de narrativa visual</p>
-    <h1 class="h">Abre la <span class="cy">trama</span></h1>
-    <p class="p">Una editorial en español para leer en el celular: obras curadas, coleccionables y hechas por humanos. Diseñé su marca, a su mascota Nyx en 3D y una carta que la hace salir en realidad aumentada.</p>
-    <dl class="facts">
+    <p class="kick">01 · El proyecto</p>
+    <h1 class="h">Abre la <span class="cy">TRAMA</span></h1>
+    <p class="p">Una editorial digital en español que diseña y publica <b>narrativa visual pensada para el celular</b>: cuentos ilustrados, artbooks, cartas y pósters coleccionables. Diseñé su marca, modelé a su mascota Nyx en 3D y armé la carta que la hace salir en realidad aumentada.</p>
+    <div class="box"><span class="lab">Pregunta problema</span>¿Cómo hacer una editorial digital en español, pensada para el celular, que se diferencie de las plataformas masivas con obras originales y coleccionables?</div>
+  </div>
+  <div class="side">
+    <img class="alas" src="trama/alas.webp" alt="">
+    <div class="box c"><span class="big">72 %</span>de los trabajadores creativos ya usa IA: un riesgo de que todo se vea igual. TRAMA apuesta por lo hecho por personas.</div>
+    <dl class="tb">
       <dt>Mi rol</dt><dd>Branding · Nyx en 3D · Carta AR · Gerencia del diseño</dd>
       <dt>Equipo</dt><dd>Juliana Vecino · Cristian Restrepo</dd>
-      <dt>Proyecto</dt><dd>Proyecto Integrador 2026 · un año</dd>
+      <dt>Proceso</dt><dd>Proyecto Integrador · sep 2025 a nov 2026</dd>
       <dt>Hecho en</dt><dd>Illustrator · Affinity · Blender</dd>
     </dl>
   </div>
-  <div class="hero">
-    <img src="trama/nyx-cara.webp" alt="Nyx, la gatita con alas de murciélago de TRAMA, en 3D">
-    <p class="q"><b>El reto</b>¿Cómo hacer una editorial digital en español, pensada para el celular, que se diferencie de las plataformas masivas con obras originales y coleccionables?</p>
+  <img class="wire" src="trama/puas-c.webp" alt="">
+  <img class="peek" src="trama/nyx-cara.webp" alt="">
+</section>
+
+<section class="scr s-proc light" data-t="Línea de tiempo" data-l="Proceso">
+  <img class="nyxf" src="trama/nyx2.webp" alt="">
+  <img class="wire" src="trama/puas-d.webp" alt="">
+  <p class="kick">02 · Línea de tiempo</p>
+  <h2 class="h">Catorce meses <span class="vi">de proceso</span></h2>
+  <div class="line">
+    <ol>
+      <li><time>30 sep 2025</time><span><b>Exploración tipográfica.</b> Matriz con 21 opciones y votación del equipo.</span></li>
+      <li><time>1–2 oct 2025</time><span><b>Manual de marca</b> y primeros bocetos del concepto de las puertas.</span></li>
+      <li><time>3 nov 2025</time><span><b>Manual cerrado</b> y piezas de la Fase 1: historieta y post.</span></li>
+      <li><time>11 nov 2025</time><span><b>Fase 2 Reveal:</b> carrusel de identidad y animación del logo.</span></li>
+      <li><time>3 may 2026</time><span><b>“El Umbral”,</b> el reel de la Fase 1.</span></li>
+    </ol>
+    <ol>
+      <li><time>4–6 may 2026</time><span><b>Nyx:</b> renders del personaje, alas y modelo base.</span></li>
+      <li><time>7–8 may 2026</time><span><b>Animación 3D:</b> tomas, escenarios y animación final.</span></li>
+      <li><time>8 may 2026</time><span><b>Ensayo visual</b> sobre el diseño como mediación cultural.</span></li>
+      <li><time>26–30 oct 2026</time><span><b>Gerencia del diseño:</b> mapa de procesos, Kanban y Ruta TRAMA.</span></li>
+      <li><time>3–4 nov 2026</time><span><b>Carta 001 con realidad aumentada:</b> Nyx en la web, QR y carta impresa.</span></li>
+    </ol>
   </div>
 </section>
 
-<section class="scr s-id" data-t="Identidad" data-i="id" data-l="Marca">
-  <div class="logo"><img class="zoom" src="trama/logo.webp" alt="Logotipo de Editorial TRAMA: letras blancas puntiagudas"></div>
-  <div class="iso"><img class="zoom" src="trama/isotipo-a.webp" alt="Isotipo de TRAMA: una A puntiaguda"></div>
-  <div class="pal" role="img" aria-label="Paleta: morado intenso #590FBC, cian brillante #00E1FF, negro grisáceo #181B1C y blanco">
-    <div style="background:var(--violet)">Morado<small>#590FBC</small></div>
-    <div style="background:var(--cyan);color:var(--ink)">Cian<small>#00E1FF</small></div>
-    <div style="background:var(--ink);box-shadow:inset 0 0 0 1px #2c3033">Negro<small>#181B1C</small></div>
-    <div style="background:#fff;color:var(--ink)">Blanco<small>#FFFFFF</small></div>
-  </div>
+<section class="scr s-id" data-t="Identidad visual" data-l="Marca">
+  <header><p class="kick">03 · Identidad visual</p><h2 class="h">Un sistema <span class="cy">que resiste</span></h2></header>
   <div class="types">
-    <div><span class="a">Nyx</span><small>Cattedrale<br>títulos</small></div>
-    <div><span class="b">Abre la trama</span><small>LT Cushion<br>Black · Medium</small></div>
+    <span class="lab">Tipografía</span>
+    <div><span class="a">Cattedrale</span><p>Títulos. Letra negra gótica con carácter editorial.</p></div>
+    <div><span class="b">LT Cushion</span><p>Textos. Contrapeso orgánico y legible en pantalla.</p></div>
+  </div>
+  <div class="colors" role="img" aria-label="Paleta: morado intenso #590FBC, negro grisáceo #181B1C, blanco y cian brillante #00E1FF">
+    <span class="lab">Color</span>
+    <div class="sw" style="background:var(--violet)">Morado intenso<small>#590FBC</small></div>
+    <div class="sw" style="background:#0f1112;box-shadow:inset 0 0 0 1px #34383b">Negro grisáceo<small>#181B1C</small></div>
+    <div class="sw" style="background:#fff;color:var(--ink)">Blanco<small>#FFFFFF</small></div>
+    <div class="sw" style="background:var(--cyan);color:var(--ink)">Cian brillante<small>#00E1FF</small></div>
+  </div>
+  <div class="marca">
+    <div class="box"><img class="zoom" src="trama/logo.webp" alt="Logotipo de Editorial TRAMA: letras blancas puntiagudas"></div>
+    <div class="box k why"><span class="lab" style="color:var(--cyan)">Por qué ganó Cattedrale</span>Era la más afín al logotipo blackletter y tribal: conserva su carácter gótico sin competir con él.</div>
   </div>
 </section>
 
-<section class="scr s-camp" data-t="Campaña: abre la trama" data-i="camp" data-l="Campaña">
-  <div class="phase">
-    <header><b>Teaser</b><span>intriga</span><i>Fase 01</i></header>
-    <div class="pair"><div class="tall"><video src="trama/v/umbral.mp4#t=2" muted loop playsinline preload="none" data-auto aria-label="Story El Umbral: una puerta que se abre"></video></div><img class="zoom" src="trama/post-1.webp" alt="Post: las historias que buscas no están en las plataformas masivas"></div>
-  </div>
-  <div class="phase">
-    <header><b>Reveal</b><span>identidad</span><i>Fase 02</i></header>
-    <div class="pair"><div class="tall"><video src="trama/v/historia.mp4" muted loop playsinline preload="none" data-auto aria-label="Story: ¿te aburre ver siempre lo mismo?"></video></div><img class="zoom" src="trama/post-3.webp" alt="Post: tipografías Cattedrale y LT Cushion"></div>
-  </div>
-  <div class="phase">
-    <header><b>Comunidad</b><span>engagement</span><i>Fase 03</i></header>
-    <div class="pair"><div class="tall"><img class="zoom" src="trama/story-4.webp" alt="Story: un chat que recomienda la app de TRAMA" style="object-fit:cover"></div><img class="zoom" src="trama/post-5.webp" alt="Post: únete a la comunidad TRAMA"></div>
+<section class="scr s-camp cian" data-t="Campaña: abre la trama" data-l="Campaña">
+  <header><p class="kick">04 · Campaña “Abre la TRAMA”</p><h2 class="h">Cada historia es <span class="vi">una puerta sellada</span></h2></header>
+  <div class="phases">
+    <div class="phase">
+      <header><span class="lab">Fase 01 · Teaser</span><b>Algo está por abrirse</b></header>
+      <div class="pair"><div class="tall"><video src="trama/v/umbral.mp4#t=2" muted loop playsinline preload="none" data-auto aria-label="Reel El Umbral: una puerta que se abre"></video></div><img class="zoom" src="trama/post-1.webp" alt="Post: las historias que buscas no están en las plataformas masivas"></div>
+    </div>
+    <div class="phase">
+      <header><span class="lab">Fase 02 · Reveal</span><b>Presentar la identidad</b></header>
+      <div class="pair"><div class="tall"><video src="trama/v/historia.mp4" muted loop playsinline preload="none" data-auto aria-label="Historia: ¿te aburre ver siempre lo mismo?"></video></div><img class="zoom" src="trama/post-3.webp" alt="Post: tipografías Cattedrale y LT Cushion"></div>
+    </div>
+    <div class="phase">
+      <header><span class="lab">Fase 03 · Engagement</span><b>¿Qué estética prefieres?</b></header>
+      <div class="pair"><div class="tall"><img class="zoom" src="trama/story-4.webp" alt="Historia: un chat que recomienda la app de TRAMA" style="object-fit:cover"></div><img class="zoom" src="trama/post-5.webp" alt="Post: únete a la comunidad TRAMA"></div>
+    </div>
   </div>
 </section>
 
-<section class="scr s-comic" data-t="La historieta" data-i="comic" data-l="Cómic">
+<section class="scr s-comic" data-t="La historieta" data-l="Cómic">
   <header>
-    <div><p class="kick mono">Carrusel de la fase 01</p><h2 class="h">Siempre <span class="cy">lo mismo</span></h2></div>
-    <p class="p" style="max-width:60cqh;margin:0">Una lectora aburrida de lo de siempre hasta que alguien le muestra TRAMA. Ilustración de Juliana Vecino.</p>
+    <div><p class="kick">05 · Fase 1 · Carrusel historieta</p><h2 class="h">Siempre <span class="cy">lo mismo</span></h2></div>
+    <p class="p">Una chica en el transporte público, aburrida del celular, recibe una notificación de TRAMA. Cada viñeta va en un estilo de ilustración distinto. Ilustración de Juliana Vecino.</p>
   </header>
   <div class="row">
+    <img class="wire" src="trama/puas-c.webp" alt="">
     <img class="zoom" src="trama/historieta-1.webp" alt="Viñeta 1: la protagonista entre la multitud">
     <img class="zoom" src="trama/historieta-2.webp" alt="Viñeta 2: siempre leo estas cosas aburridas">
     <img class="zoom" src="trama/historieta-3.webp" alt="Viñeta 3: llega una notificación">
@@ -337,28 +428,30 @@ button { font: inherit; color: inherit; }
   </div>
 </section>
 
-<section class="scr s-nyx" data-t="Nyx en 3D" data-i="nyx" data-l="Nyx">
-  <model-viewer data-nonav src="trama/nyx.glb" alt="Nyx en 3D: gírala arrastrando" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="1.05" camera-orbit="20deg 80deg auto" loading="lazy"></model-viewer>
-  <div>
-    <p class="kick mono">La mascota · Blender</p>
-    <h2 class="h">Nyx</h2>
-    <p class="p">Una gatita con alas de murciélago y la A de TRAMA en el collar. La modelé y la animé en Blender, y es la misma que sale de la carta en realidad aumentada.</p>
-    <span class="hint mono">↻ Arrástrala para girarla</span>
-    <div class="grid4">
-      <img class="zoom" src="trama/nyx2.webp" alt="Nyx de frente">
-      <img class="zoom" src="trama/nyx3.webp" alt="Nyx de cerca, ojos violeta">
-      <img class="zoom" src="trama/nyx4.webp" alt="Nyx con las alas abiertas">
-      <img class="zoom" src="trama/alas.webp" alt="Las alas de Nyx" style="object-fit:contain">
-    </div>
+<section class="scr s-nyx vio" data-t="Nyx en 3D" data-l="Nyx">
+  <div class="izq">
+    <div><p class="kick">06 · Nyx: personaje y 3D</p><h2 class="h">Nyx, la cara <span class="cy">de TRAMA</span></h2></div>
+    <model-viewer data-nonav src="trama/nyx.glb" alt="Nyx en 3D: gírala arrastrando" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="1.05" camera-orbit="20deg 80deg auto" loading="lazy"></model-viewer>
   </div>
+  <div class="der">
+    <div><span class="lab tbl">Proceso en Blender · mayo de 2026</span><dl class="tb">
+      <dt>Modelado</dt><dd>Modelo base del personaje y renders de presentación.</dd>
+      <dt>Animación</dt><dd>Versiones animadas del modelo.</dd>
+      <dt>Escenarios</dt><dd>Puerta 3D y pared de madera para el universo de “Abre la TRAMA”.</dd>
+      <dt>Tomas</dt><dd>Nyx metida en las obras: el ermitaño, Sati, un museo, una biblioteca.</dd>
+      <dt>Prueba</dt><dd>Se probó un generador 3D con IA y se descartó: <b style="color:#fff">Nyx se modeló a mano.</b></dd>
+    </dl></div>
+    <div class="box quote">“¿Otra vez lo mismo? Hay una puerta que todavía no abres.”<small>Así habla Nyx, la guardiana de la puerta sellada: un gato con alas de murciélago y la A de TRAMA en el collar.</small></div>
+  </div>
+  <span class="hint">↻ Arrástrala para girarla</span>
 </section>
 
-<section class="scr s-anim" data-t="Animación" data-i="anim" data-l="Video">
+<section class="scr s-anim" data-t="Animación" data-l="Video">
   <div class="main"><video id="anim" src="trama/v/animacion.mp4" muted loop playsinline preload="none" data-auto aria-label="Animación 3D de TRAMA con Nyx"></video><button class="sound" id="sound" type="button">Activar sonido</button></div>
   <div>
-    <p class="kick mono">Animación 3D · Blender</p>
+    <p class="kick">07 · Animación 3D · Blender</p>
     <h2 class="h">Nyx se <span class="cy">mueve</span></h2>
-    <p class="p">La animación de la campaña y tomas cortas de Nyx metida en otros mundos: el ermitaño, un museo, una biblioteca.</p>
+    <p class="p">La animación que presenta el proyecto y tomas cortas de Nyx metida en otros mundos, hechas con el mismo modelo.</p>
     <div class="reels">
       <figure><video src="trama/v/hermitano.mp4" muted loop playsinline preload="none" data-auto></video><figcaption>El ermitaño</figcaption></figure>
       <figure><video src="trama/v/museo.mp4" muted loop playsinline preload="none" data-auto></video><figcaption>En el museo</figcaption></figure>
@@ -368,7 +461,7 @@ button { font: inherit; color: inherit; }
   </div>
 </section>
 
-<section class="scr s-ar" data-t="Carta AR" data-i="ar" data-l="Cámara">
+<section class="scr s-ar" data-t="Carta AR" data-l="Carta">
   <div class="cam">
     <div class="grid" aria-hidden="true"></div>
     <img class="pop" src="trama/nyx1.webp" alt="">
@@ -380,38 +473,41 @@ button { font: inherit; color: inherit; }
       </span>
     </button>
     <div class="side">
-      <p class="kick mono">Carta 001 · 63 × 88 mm</p>
-      <h2 class="h">Nyx sale de la carta</h2>
-      <p class="p">Escaneas el QR del reverso, apuntas la cámara al frente de la carta y Nyx aparece en 3D encima. La tocas, la mueves y te tomas una foto con ella. Sin instalar nada.</p>
-      <p class="p mono" style="font-size:2cqh;color:var(--lila)">Toca la carta para voltearla</p>
+      <p class="kick">08 · Carta 001 · 63 × 88 mm</p>
+      <h2 class="h">Nyx sale <span class="cy">de la carta</span></h2>
+      <p class="p">Escaneas el QR del reverso, apuntas la cámara al frente y Nyx aparece en 3D encima de la carta. La tocas, la mueves y te tomas una foto con ella. Sin instalar nada.</p>
+      <p class="tip">Toca la carta para voltearla</p>
       <a class="btn" href="https://rayt0o.github.io/Nyx-ar" target="_blank" rel="noopener">Probar la carta AR →</a>
     </div>
   </div>
 </section>
 
-<section class="scr s-ger" data-t="Gerencia del diseño" data-i="ger" data-l="Plan">
+<section class="scr s-ger" data-t="Gerencia del diseño" data-l="Plan">
+  <div>
+    <p class="kick">09 · Viabilidad y gerencia</p>
+    <h2 class="h">TRAMA <span class="cy">es viable</span></h2>
+    <p class="p">La estrategia para que la editorial viva: curaduría, una ruta de conversión y coleccionismo. Hecha con Juliana Vecino.</p>
+    <div class="stats">
+      <div class="box c"><span class="big">$133,8 M</span>valor presente neto</div>
+      <div class="box"><span class="big">49,3 %</span>tasa interna de retorno</div>
+      <div class="plain"><b>Mes 8</b><span>punto de equilibrio</span></div>
+    </div>
+  </div>
   <div>
     <div class="slide"><img class="zoom" id="slide" src="trama/gerencia-02.webp" alt="Diapositiva de la estrategia de gerencia del diseño de TRAMA"></div>
     <div class="thumbs" id="thumbs" data-nonav></div>
   </div>
-  <div>
-    <p class="kick mono">Con Juliana Vecino</p>
-    <h2 class="h">Que sea <span class="cy">viable</span></h2>
-    <p class="p">La estrategia para que la editorial viva: curaduría, una ruta de conversión y coleccionismo. Sin imágenes ni textos literarios hechos con IA.</p>
-    <div class="nums">
-      <div><b>$133,8 M</b><span>valor presente neto</span></div>
-      <div><b>49,3 %</b><span>tasa interna de retorno</span></div>
-      <div><b>Mes 8</b><span>punto de equilibrio</span></div>
-    </div>
-  </div>
 </section>
 
-<section class="scr s-end" data-t="Cerrar la app" data-i="end" data-l="Fin">
+<section class="scr s-end" data-t="Cerrar la app" data-l="Fin">
+  <img class="wire" src="trama/puas-b.webp" alt="">
   <div>
-    <p class="kick mono">La IA ayuda. La obra es humana.</p>
-    <h2 class="h">Gracias por<br><span class="cy">abrir la trama</span></h2>
-    <a class="next" href="index.html">Siguiente en la manta: Cueva Pintada →</a>
+    <img class="logo" src="trama/logo.webp" alt="Editorial TRAMA">
+    <p class="kick">10 · Lo que nos dejó TRAMA</p>
+    <h2 class="h">La IA acompaña,<br><span class="cy">la obra es humana</span></h2>
+    <a class="btn w" href="index.html">Siguiente en la manta: Cueva Pintada →</a>
   </div>
+  <img class="nyxe" src="trama/nyx3.webp" alt="">
 </section>
 
           </div>
@@ -439,8 +535,10 @@ button { font: inherit; color: inherit; }
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // pestañas de la app
-  $('rail').insertAdjacentHTML('beforeend', scrs.map((s, i) => `<button type="button" data-k="${i}" aria-label="${s.dataset.t}"><svg aria-hidden="true"><use href="#i-${s.dataset.i}"/></svg>${s.dataset.l}</button>`).join(''));
+  $('rail').insertAdjacentHTML('beforeend', scrs.map((s, i) => `<button type="button" data-k="${i}" aria-label="${s.dataset.t}"><b>${String(i + 1).padStart(2, '0')}</b>${s.dataset.l}</button>`).join(''));
   const tabs = [...$('rail').querySelectorAll('button')];
+  // pie de página de la bitácora en cada pantalla
+  scrs.forEach((s, i) => s.insertAdjacentHTML('beforeend', `<p class="pie" aria-hidden="true">TRAMA · Nicolás Torres<i></i>${String(i + 1).padStart(2, '0')}</p>`));
 
   // desbloquear → arranca la app con el reveal del logo
   let open = false;
@@ -519,6 +617,7 @@ button { font: inherit; color: inherit; }
         s.toggleAttribute('inert', k !== i);
         s.querySelectorAll('video[data-auto]').forEach(v => { if (k === i) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); });
       });
+      screen.classList.toggle('claro', scrs[i].matches('.light, .cian'));
       $('capT').textContent = scrs[i].dataset.t; $('capN').textContent = `${i + 1} / ${N} · desliza o usa las flechas`;
     }
     requestAnimationFrame(frame);
