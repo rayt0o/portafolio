@@ -4,418 +4,505 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TRAMA · Nicolás Torres</title>
-<meta name="claude:search" content="Página de caso de estudio de un portafolio de diseño: el proyecto TRAMA, identidad de una editorial con su mascota en 3D y una carta con realidad aumentada. Se abre con un celular flotando en un cielo celeste que se desbloquea y muestra el logo; abajo, recibo con los datos, paleta, tipografías, carta que se voltea y espacios para las imágenes.">
-<meta name="description" content="TRAMA: identidad de una editorial, su mascota Nyx en 3D y una carta con realidad aumentada. Caso de Nicolás Torres (rayt0o).">
-<meta name="theme-color" content="#1E5AC8">
+<meta name="claude:search" content="Caso de estudio de portafolio del proyecto TRAMA, una editorial con su mascota Nyx en 3D y una carta con realidad aumentada. Se recorre como un libro de la editorial, por páginas dobles que pasan de lado, en violeta, cian y negro con letra gótica: portada con un celular que se desbloquea, colofón con los datos, logo, paleta, tipografías, la mascota, la carta que se voltea, la campaña y el documento de gerencia.">
+<meta name="theme-color" content="#181B1C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400&display=swap" rel="stylesheet">
 <style>
-/* Rama del proyecto TRAMA (el celular de la manta). Mundo Cielo del prototipo; las piezas de TRAMA viven en "pantallas" con su propia paleta. */
 @font-face { font-family: Portiso; font-style: italic; src: url(fonts/portiso-italic.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: OldMoney; src: url(fonts/oldmoney-script.otf) format("opentype"); font-display: swap; }
-@font-face { font-family: Instrument; font-weight: 400; src: url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2"); font-display: swap; }
-@font-face { font-family: Instrument; font-weight: 500; src: url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2"); font-display: swap; }
+/* TRAMA: la rama del celular. Cada proyecto lleva su propia imagen; este es un libro de la editorial que se hojea de lado.
+   Letras: Grenze Gotisch reemplaza a Cattedrale y Fraunces a LT Cushion mientras no estén los archivos de las fuentes. */
 :root {
-  /* paleta Cielo */
-  --deep: #1E5AC8; --sky: #5BB8F0; --cel: #9FE8FF; --clear: #EAF6FF; --cian: #16BAD3; --ink: #0B1F4A; --soft: #5C7590; --paper: #fbfaf6;
-  /* paleta TRAMA (de su manual) */
-  --t-violet: #590FBC; --t-cyan: #00E1FF; --t-dark: #181B1C;
-  --f-title: Portiso, Georgia, serif; --f-script: OldMoney, "Snell Roundhand", cursive; --f-text: Instrument, system-ui, sans-serif;
+  --violet: #590FBC; --cyan: #00E1FF; --ink: #181B1C; --paper: #fff; --night: #0d0e0f; --lila: #b8a8de; --muted: #8b8f99;
+  --f-goth: "Cattedrale", "Grenze Gotisch", "UnifrakturCook", serif;
+  --f-serif: "LT Cushion", Fraunces, Georgia, serif;
   --f-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  --pad: max(22px, env(safe-area-inset-left, 0px));
-  color-scheme: light;
+  --pl: max(26px, env(safe-area-inset-left, 0px)); --pr: max(26px, env(safe-area-inset-right, 0px));
+  color-scheme: dark;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-html, body { overflow-x: clip; }
-body { margin: 0; background: var(--clear); color: var(--ink); font: 400 17px/1.55 var(--f-text); -webkit-font-smoothing: antialiased; }
-img { display: block; max-width: 100%; }
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+body { background: var(--night); color: var(--paper); font: 400 16px/1.5 var(--f-serif); touch-action: none; -webkit-user-select: none; user-select: none; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; -webkit-user-drag: none; user-select: none; }
 a { color: inherit; }
-.mono { font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
-.sup { outline: 1.5px dashed #e0457b; outline-offset: 3px; border-radius: 3px; color: #b0204f; }
+.mono { font-family: var(--f-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.sup { outline: 1.5px dashed #ff5c9a; outline-offset: 3px; border-radius: 3px; color: #ff9cc2; }
+.goth { font-family: var(--f-goth); font-weight: 700; line-height: .82; margin: 0; letter-spacing: 0; }
+.cy { color: var(--cyan); }
+/* grano de impresión sobre todo */
+.grain { position: fixed; inset: 0; z-index: 30; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-/* ---------- barra ---------- */
-.bar { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--pad);
-  color: #fff; transition: color .3s, background .3s, backdrop-filter .3s; }
-.bar.solid { color: var(--ink); background: rgba(234,246,255,.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.bar a { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-.bar svg { width: 30px; height: 30px; }
-.bar .back { padding: 8px 14px; border-radius: 99px; border: 1px solid currentColor; }
-.bar .back:hover, .bar .back:focus-visible { background: var(--ink); color: #fff; border-color: var(--ink); outline: none; }
+/* ---------- el libro: pliegos (dos páginas) que pasan de lado ---------- */
+#track { position: fixed; inset: 0 auto 0 0; display: flex; will-change: transform; }
+.spread { position: relative; width: 100vw; height: 100vh; height: 100svh; flex: none; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.spread.full { grid-template-columns: 1fr; }
+.page { position: relative; overflow: hidden; background: var(--ink); padding: 100px 5vw 76px; display: flex; flex-direction: column; justify-content: center; }
+/* el lomo: sombra en el centro del pliego */
+.spread:not(.full) .page:first-child::after, .spread:not(.full) .page:last-child::before { content: ""; position: absolute; top: 0; bottom: 0; width: 7vw; pointer-events: none; z-index: 3; }
+.spread:not(.full) .page:first-child::after { right: 0; background: linear-gradient(90deg, transparent, rgba(0,0,0,.45)); }
+.spread:not(.full) .page:last-child::before { left: 0; background: linear-gradient(-90deg, transparent, rgba(0,0,0,.55) 90%, rgba(255,255,255,.06)); }
+.spread.full .page::after { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,.35); box-shadow: 0 0 40px 18px rgba(0,0,0,.25); z-index: 3; pointer-events: none; }
+.glow { background: radial-gradient(90% 80% at 50% 45%, #7a3fe0 0%, var(--violet) 38%, #1d0f3a 80%, #120a24 100%); }
+.glow-s { background: radial-gradient(70% 60% at 30% 70%, rgba(89,15,188,.45), transparent 70%), var(--ink); }
+.white { background: var(--paper); color: var(--ink); }
+/* cabezas y folios, como un libro */
+.page > p.head, .page > p.folio { position: absolute; z-index: 4; margin: 0; max-width: none; left: 5vw; right: 5vw; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; }
+.page > p.head { top: 64px; } .page > p.folio { bottom: 26px; }
+.page:last-child > p.head, .page:last-child > p.folio { flex-direction: row-reverse; }
+.white .head, .white .folio { color: #6b6f78; }
 
-/* ---------- héroe: el celular en el cielo ---------- */
-.hero { position: relative; min-height: 100svh; overflow: hidden; display: grid; place-items: center;
-  background: linear-gradient(180deg, var(--deep) 0%, var(--sky) 46%, var(--cel) 78%, var(--clear) 100%); color: #fff; }
-.cloud { position: absolute; border-radius: 50%; background: #fff; opacity: .9; }
-.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
-.c1 { width: 70vw; height: 20vw; left: -18vw; bottom: -8vw; animation: drift 70s linear infinite alternate; }
-.c1::before { width: 28vw; height: 28vw; left: 10vw; top: -13vw; } .c1::after { width: 22vw; height: 22vw; left: 34vw; top: -8vw; }
-.c2 { width: 50vw; height: 15vw; right: -16vw; bottom: -3vw; animation: drift 80s linear infinite alternate-reverse; }
-.c2::before { width: 20vw; height: 20vw; left: 8vw; top: -10vw; } .c2::after { width: 15vw; height: 15vw; left: 24vw; top: -6vw; }
-.c3 { width: 20vw; height: 6vw; left: 62vw; top: 40vh; opacity: .5; animation: drift 55s linear infinite alternate; }
-.c3::before { width: 8vw; height: 8vw; left: 3vw; top: -4vw; } .c3::after { width: 6vw; height: 6vw; left: 10vw; top: -2.6vw; }
-@keyframes drift { to { transform: translateX(6vw); } }
+/* barra y avance */
+.bar { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px var(--pr) 14px var(--pl); pointer-events: none; }
+.bar a { pointer-events: auto; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; color: #fff; }
+.bar svg { width: 28px; height: 28px; }
+.bar .back { padding: 8px 14px; border-radius: 3px; border: 1px solid rgba(255,255,255,.5); background: rgba(24,27,28,.6); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.bar .back:hover, .bar .back:focus-visible { background: var(--cyan); color: var(--ink); border-color: var(--cyan); outline: none; }
+.bar.hide-head a:first-child { opacity: 0; }
+.nav { position: fixed; z-index: 20; left: 50%; bottom: 14px; translate: -50% 0; display: flex; align-items: center; gap: 12px; padding: 6px; border-radius: 4px; background: rgba(13,14,15,.72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border: 1px solid #2c3033; }
+.nav button { width: 44px; height: 40px; border: 0; border-radius: 3px; background: none; color: #fff; font-size: 18px; cursor: pointer; }
+.nav button:hover, .nav button:focus-visible { background: var(--cyan); color: var(--ink); outline: none; }
+.nav button:disabled { opacity: .3; cursor: default; background: none; color: #fff; }
+.nav .pg { white-space: nowrap; font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; min-width: 12em; text-align: center; text-transform: uppercase; }
+.nav .pg b { color: var(--cyan); font-weight: 400; }
 
-/* título gigante detrás del celular, cortado por el borde de abajo */
-.hero h1 { position: absolute; left: 50%; bottom: -.18em; translate: -50% 0; margin: 0; white-space: nowrap; pointer-events: none;
-  font-family: var(--f-title); font-style: italic; font-weight: 400; font-size: clamp(130px, 31vw, 520px); line-height: .8; letter-spacing: -.02em;
-  color: var(--deep); z-index: 1; }
-.hero .script { position: absolute; left: var(--pad); top: 22vh; margin: 0; font-family: var(--f-script); font-size: clamp(30px, 4vw, 54px); line-height: 1.05; max-width: 9em; }
-.corner { position: absolute; margin: 0; font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; line-height: 1.7; }
-.corner.tr { right: var(--pad); top: 22vh; text-align: right; }
-.corner b { font-weight: 400; color: var(--cel); }
-
-/* el celular, un poco en contrapicado */
-.stage { position: relative; z-index: 2; perspective: 1400px; margin-top: -4vh; }
-.phone { --w: clamp(220px, 23vw, 300px); width: var(--w); aspect-ratio: 9 / 19.2; border-radius: calc(var(--w) * .16); padding: calc(var(--w) * .035);
-  background: linear-gradient(150deg, #2a3348, #0d1222 60%, #232c42); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25), 0 40px 70px rgba(11,31,74,.35), 0 10px 20px rgba(11,31,74,.25);
+/* ---------- portada: el celular en la noche de TRAMA ---------- */
+.cover .page { background: radial-gradient(60% 55% at 50% 42%, #6a2fd6 0%, var(--violet) 30%, #25104d 65%, var(--night) 100%); padding: 0; }
+.stars { position: absolute; inset: 0; pointer-events: none; }
+.stars svg { position: absolute; color: #fff; animation: tw 3s ease-in-out infinite alternate; }
+@keyframes tw { from { opacity: .25; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }
+.cover h1 { position: absolute; left: 50%; bottom: -.12em; translate: -50% 0; z-index: 1; font-size: min(30vw, 56vh); color: #fff; white-space: nowrap; text-shadow: 0 0 40px rgba(0,225,255,.35); }
+.cover .tag { position: absolute; left: var(--pl); top: 24vh; margin: 0; font-style: italic; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.2; max-width: 11em; z-index: 2; }
+.cover .tag b { display: block; font-style: normal; color: var(--cyan); }
+.cover .meta { position: absolute; right: var(--pr); top: 24vh; margin: 0; text-align: right; line-height: 1.9; z-index: 2; }
+.stage { position: absolute; left: 50%; top: 46%; translate: -50% -50%; z-index: 2; perspective: 1400px; }
+.phone { --w: min(22vw, 33vh); width: var(--w); aspect-ratio: 9 / 19.2; border-radius: calc(var(--w) * .16); padding: calc(var(--w) * .035);
+  background: linear-gradient(150deg, #34303f, #0d0b12 60%, #2a2535); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.22), 0 0 60px rgba(0,225,255,.25), 0 40px 70px rgba(0,0,0,.5);
   transform: rotateX(14deg) rotateY(-12deg) rotateZ(3deg); transition: transform .8s cubic-bezier(.2,.8,.2,1); animation: bob 6s ease-in-out infinite alternate; }
-@keyframes bob { from { translate: 0 0; } to { translate: 0 -12px; } }
+@keyframes bob { to { translate: 0 -12px; } }
 .phone:hover { transform: rotateX(8deg) rotateY(-6deg) rotateZ(1deg); }
-.screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--w) * .13); overflow: hidden; border: 0; padding: 0; cursor: pointer; display: block; color: #fff; font: inherit;
-  background: radial-gradient(120% 70% at 50% 0%, #6aa6e6, var(--deep) 60%, #10306e); touch-action: none; }
-.screen:focus-visible { outline: 3px solid var(--cel); outline-offset: 4px; }
-.notch { position: absolute; left: 50%; top: 3%; translate: -50% 0; width: 30%; height: 3.6%; border-radius: 99px; background: #05070d; z-index: 3; }
-/* pantalla bloqueada */
-.lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 18%; transition: transform .6s cubic-bezier(.6,0,.2,1), opacity .4s; }
-.lock .day { font-size: calc(var(--w) * .05); opacity: .85; }
-.lock .time { font-family: var(--f-title); font-style: italic; font-size: calc(var(--w) * .27); line-height: 1; margin-top: 2%; }
-.lock .note { margin-top: auto; margin-bottom: 9%; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: calc(var(--w) * .045); letter-spacing: .14em; text-transform: uppercase; }
+.screen { position: relative; display: block; width: 100%; height: 100%; border: 0; padding: 0; border-radius: calc(var(--w) * .13); overflow: hidden; cursor: pointer; color: #fff; font: inherit; background: #120a24; }
+.screen:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+.notch { position: absolute; left: 50%; top: 3%; translate: -50% 0; width: 30%; height: 3.6%; border-radius: 99px; background: #000; z-index: 3; }
+.lock { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 18%; transition: transform .6s cubic-bezier(.6,0,.2,1), opacity .4s;
+  background: radial-gradient(120% 70% at 50% 100%, #3b1680, #120a24 70%); }
+.lock .day { font-size: calc(var(--w) * .05); opacity: .8; }
+.lock .time { font-family: var(--f-goth); font-weight: 500; font-size: calc(var(--w) * .3); line-height: 1; margin-top: 3%; }
+.lock .iso { width: 22%; margin-top: 18%; opacity: .9; filter: drop-shadow(0 0 10px rgba(0,225,255,.6)); }
+.lock .note { margin-top: auto; margin-bottom: 9%; display: flex; flex-direction: column; align-items: center; gap: 10px; font-family: var(--f-mono); font-size: calc(var(--w) * .04); letter-spacing: .16em; text-transform: uppercase; }
 .lock .note i { width: 34%; height: 5px; border-radius: 99px; background: #fff; animation: hintup 1.8s ease-in-out infinite; }
 @keyframes hintup { 50% { transform: translateY(-6px); } }
-.lock .star { position: absolute; width: 16%; opacity: .9; }
-/* pantalla abierta: aparece el logo */
 .open { position: absolute; inset: 0; display: grid; place-items: center; opacity: 0; transform: scale(1.12); transition: opacity .5s .25s, transform .9s .25s cubic-bezier(.2,.8,.2,1);
-  background: radial-gradient(90% 60% at 50% 40%, #7a3fe0 0%, var(--t-violet) 35%, #20103f 75%, var(--t-dark) 100%); }
-.open img { width: 86%; filter: drop-shadow(0 0 14px rgba(0,225,255,.55)); }
-.open .glint { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.35) 50%, transparent 65%); transform: translateX(-120%); }
+  background: radial-gradient(90% 60% at 50% 40%, #7a3fe0 0%, var(--violet) 35%, #20103f 75%, var(--ink) 100%); }
+.open img { width: 86%; filter: drop-shadow(0 0 14px rgba(0,225,255,.6)); }
 .phone.on .lock { transform: translateY(-100%); opacity: 0; }
 .phone.on .open { opacity: 1; transform: none; }
-.phone.on .open .glint { animation: glint 1.4s .7s ease-out forwards; }
-@keyframes glint { to { transform: translateX(120%); } }
-.hero .hint { position: absolute; right: var(--pad); bottom: 26px; z-index: 3; margin: 0; color: var(--ink); }
 
-/* ---------- secciones ---------- */
-main { position: relative; }
-.block { padding: clamp(70px, 11vw, 150px) var(--pad); max-width: 1240px; margin: 0 auto; }
-.head { display: flex; align-items: baseline; gap: 18px; margin-bottom: clamp(26px, 4vw, 48px); flex-wrap: wrap; }
-.head .n { font-family: var(--f-script); font-size: clamp(30px, 3.4vw, 44px); color: var(--deep); line-height: 1; }
-.head h2 { margin: 0; font-family: var(--f-title); font-style: italic; font-weight: 400; font-size: clamp(44px, 7vw, 96px); line-height: .9; letter-spacing: -.01em; }
-.head .k { margin-left: auto; color: var(--soft); }
-.lede { font-size: clamp(19px, 1.9vw, 24px); line-height: 1.45; max-width: 34em; margin: 0; }
-.lede + .lede { margin-top: 18px; }
-.cap { margin: 12px 0 0; color: var(--soft); font-size: 14px; }
-.cap b { font-family: var(--f-script); font-weight: 400; font-size: 20px; color: var(--ink); margin-right: 4px; }
+/* ---------- pliego 1: abre la trama + colofón ---------- */
+.open-trama .goth { font-size: min(9vw, 15vh); }
+.open-trama p.lead { font-size: clamp(17px, 1.6vw, 23px); line-height: 1.4; margin: 4vh 0 0; max-width: 24em; }
+.open-trama p.lead + p { margin: 14px 0 0; color: #c9cbd2; max-width: 30em; font-size: clamp(14px, 1.1vw, 16px); }
+.drop::first-letter { float: left; font-family: var(--f-goth); font-weight: 700; font-size: 4.2em; line-height: .78; margin: .06em .1em 0 0; color: var(--cyan); }
+.colofon { align-items: center; text-align: center; }
+.colofon .iso { width: min(9vw, 13vh); margin: 0 auto 3vh; }
+.colofon h3 { font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--cyan); margin: 0 0 3vh; }
+.colofon dl { margin: 0; display: grid; gap: 2.2vh; }
+.colofon dt { font-family: var(--f-mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
+.colofon dd { margin: 4px 0 0; font-size: clamp(15px, 1.25vw, 18px); line-height: 1.35; }
+.colofon dd small { display: block; color: var(--lila); font-style: italic; font-size: .85em; }
+.orn { display: block; margin: 3vh auto 0; color: var(--lila); letter-spacing: .6em; }
 
-/* 01 · el proyecto + recibo */
-.intro { display: grid; grid-template-columns: 1.25fr .9fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
-.receipt { position: relative; background: #fff; color: var(--ink); padding: 30px 26px 34px; font-family: var(--f-mono); font-size: 12.5px; line-height: 1.6; rotate: 1.6deg;
-  box-shadow: 0 24px 40px rgba(11,31,74,.12); --z: 10px;
-  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--z) * 2) 100%;
-  mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--z) * 2) 100%; padding-bottom: 44px; }
-.receipt h3 { margin: 0 0 4px; text-align: center; font-family: var(--f-title); font-style: italic; font-weight: 400; font-size: 34px; letter-spacing: 0; }
-.receipt .c { text-align: center; color: var(--soft); text-transform: uppercase; letter-spacing: .14em; font-size: 10.5px; }
-.receipt hr { border: 0; border-top: 1.5px dashed #b9c9dc; margin: 14px 0; }
-.receipt dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
-.receipt dt { text-transform: uppercase; letter-spacing: .12em; color: var(--soft); font-size: 10.5px; padding-top: 2px; }
-.receipt dd { margin: 0; text-align: right; }
-.receipt dd small { display: block; color: var(--soft); font-size: 11px; }
-.receipt .tot { display: flex; justify-content: space-between; font-size: 14px; text-transform: uppercase; letter-spacing: .1em; }
-.receipt .bars { height: 38px; margin-top: 16px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 8px, var(--ink) 8px 11px, transparent 11px 12px); }
-.receipt .thanks { text-align: center; margin-top: 10px; font-family: var(--f-script); font-size: 22px; text-transform: none; letter-spacing: 0; }
+/* ---------- pliego 2: el logo de lado a lado ---------- */
+.p-logo { display: grid; place-items: center; }
+.p-logo img { width: min(78vw, 140vh); filter: drop-shadow(0 0 30px rgba(0,225,255,.35)); position: relative; z-index: 2; }
+.p-logo .cap { position: absolute; left: 50%; bottom: 74px; translate: -50% 0; margin: 0; color: var(--lila); z-index: 4; }
+.spark { position: absolute; color: #fff; z-index: 2; }
 
-/* pantallas de TRAMA (su propia paleta, oscura y violeta) */
-.screen-card { position: relative; border-radius: 22px; overflow: hidden; background: var(--t-dark); color: #fff; box-shadow: 0 30px 60px rgba(11,31,74,.18); }
-.screen-card .lbl { position: absolute; left: 16px; top: 14px; z-index: 2; color: rgba(255,255,255,.7); }
-.logo-band { display: grid; place-items: center; aspect-ratio: 21 / 9; padding: 6% 10%;
-  background: radial-gradient(70% 90% at 50% 50%, #7a3fe0 0%, var(--t-violet) 40%, #1d0f3a 85%); }
-.logo-band img { width: 100%; max-width: 900px; filter: drop-shadow(0 0 22px rgba(0,225,255,.35)); }
-.id-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 18px; margin-top: 18px; }
-.iso { display: grid; place-items: center; aspect-ratio: 1; background: radial-gradient(circle at 50% 60%, #2a1650, var(--t-dark) 70%); }
-.iso img { width: 62%; max-width: 360px; }
-@media (min-width: 821px) { .id-grid .iso { aspect-ratio: auto; } }
-.id-side { display: grid; gap: 18px; grid-template-rows: auto 1fr 1fr; }
-.palette { display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 22px; overflow: hidden; box-shadow: 0 20px 40px rgba(11,31,74,.12); }
-.palette div { aspect-ratio: 1.3; display: flex; align-items: flex-end; padding: 12px; color: #fff; }
-.palette span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .08em; }
-.type { display: block; }
-.type img { width: 100%; height: 100%; object-fit: cover; }
+/* ---------- pliego 3: isotipo + color ---------- */
+.p-iso { align-items: center; }
+.p-iso img { width: min(26vw, 50vh); filter: drop-shadow(0 0 24px rgba(0,225,255,.25)); }
+.p-iso .cap { margin: 4vh 0 0; text-align: center; color: var(--lila); font-style: italic; }
+.chips { padding: 0; justify-content: stretch; display: grid; grid-template-rows: repeat(4, 1fr); }
+.chips div { display: flex; align-items: center; justify-content: space-between; padding: 0 5vw; }
+.chips b { font-family: var(--f-goth); font-weight: 700; font-size: min(5vw, 9vh); line-height: 1; }
+.chips span { font-family: var(--f-mono); font-size: 11px; letter-spacing: .16em; }
+
+/* ---------- pliego 4: letras ---------- */
+.type { padding: 0; }
+.type { background: #1c1e1f; }
+.type img { width: 100%; height: 100%; object-fit: contain; }
+.type .head { color: #6b6f78; }
 
 /* huecos para lo que falta exportar */
-.slot { position: relative; margin: 0; border-radius: 22px; border: 2px dashed #8fb7e3; background:
-  repeating-linear-gradient(-45deg, rgba(91,184,240,.07) 0 14px, transparent 14px 28px), rgba(255,255,255,.55);
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 20px; text-align: center; color: var(--soft); }
-.slot svg { width: 34px; opacity: .55; }
-.slot b { font-weight: 500; color: var(--ink); font-size: 15px; }
-.slot code { font-family: var(--f-mono); font-size: 11px; background: #fff; color: var(--deep); padding: 3px 8px; border-radius: 6px; }
+.slot { position: relative; margin: 0; border-radius: 4px; border: 1.5px dashed #5b3f9a; color: var(--lila);
+  background: repeating-linear-gradient(-45deg, rgba(184,168,222,.06) 0 12px, transparent 12px 24px), rgba(13,14,15,.5);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 14px; text-align: center; font-family: var(--f-serif); }
+.slot svg { width: 30px; height: 30px; opacity: .6; }
+.slot b { font-weight: 600; color: #fff; font-size: 15px; }
+.slot code { font-family: var(--f-mono); font-size: 10.5px; background: #2a1d4a; color: var(--cyan); padding: 3px 8px; border-radius: 3px; overflow-wrap: anywhere; }
 .slot small { font-size: 11.5px; line-height: 1.4; }
-.slot.dark { background: repeating-linear-gradient(-45deg, rgba(255,255,255,.04) 0 14px, transparent 14px 28px), var(--t-dark); border-color: #5b3f9a; color: #b8a8de; }
-.slot.dark b { color: #fff; } .slot.dark code { background: #2a1d4a; color: var(--t-cyan); }
-.r-34 { aspect-ratio: 3 / 4; } .r-219 { aspect-ratio: 21 / 9; } .r-45 { aspect-ratio: 4 / 5; } .r-916 { aspect-ratio: 9 / 16; } .r-1 { aspect-ratio: 1; } .r-43 { aspect-ratio: 4 / 3; }
 
-/* 03 · Nyx: cinta y tres vistas */
-.nyx-band { background: linear-gradient(180deg, var(--clear), #dcefff 30%, #cfe8ff 70%, var(--clear)); }
-.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: end; }
-.three > :nth-child(2) { translate: 0 -28px; }
-.tape { overflow: hidden; background: var(--deep); color: #fff; padding: 12px 0; rotate: -1.4deg; margin: 0 -2vw; }
-.tape div { display: flex; width: max-content; animation: tape 26s linear infinite; }
-.tape span { font-family: var(--f-title); font-style: italic; font-size: 26px; padding-right: 28px; white-space: nowrap; }
-.tape em { font-style: normal; color: var(--cel); margin: 0 10px; }
-@keyframes tape { to { transform: translateX(-50%); } }
+/* ---------- pliego 5: Nyx ---------- */
+.nyx-l .goth { font-size: min(18vw, 34vh); color: #fff; text-shadow: 0 0 50px rgba(89,15,188,.9); }
+.nyx-l p { margin: 3vh 0 0; max-width: 22em; font-size: clamp(15px, 1.3vw, 19px); }
+.nyx-r { padding-left: 3vw; padding-right: 3vw; }
+.fan { position: relative; height: min(62vh, 44vw); }
+.fan .slot { position: absolute; top: 0; width: 46%; height: 82%; }
+.fan .slot:nth-child(1) { left: 0; rotate: -7deg; top: 8%; }
+.fan .slot:nth-child(2) { left: 27%; z-index: 2; background-color: #1b1430; }
+.fan .slot:nth-child(3) { right: 0; rotate: 7deg; top: 8%; }
 
-/* 04 · carta AR */
-.ar { display: grid; grid-template-columns: minmax(240px, 380px) 1fr; gap: clamp(30px, 6vw, 90px); align-items: center; }
-.card { perspective: 1200px; cursor: pointer; border: 0; padding: 0; background: none; width: 100%; }
-.card:focus-visible { outline: 3px dashed var(--deep); outline-offset: 8px; border-radius: 18px; }
-.card-in { position: relative; aspect-ratio: 63 / 88; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); rotate: -3deg; }
+/* ---------- pliego 6: animación a sangre ---------- */
+.p-anim { padding: 0; }
+.p-anim .slot { position: absolute; inset: 0; border: 0; border-radius: 0; }
+
+/* ---------- pliego 7: carta AR ---------- */
+.carta-l .goth { font-size: min(8vw, 14vh); }
+.carta-l .goth small { display: block; font-family: var(--f-mono); font-weight: 400; font-size: 11px; letter-spacing: .2em; color: var(--cyan); margin-bottom: 2vh; }
+.carta-l p { margin: 3vh 0 0; max-width: 24em; font-size: clamp(15px, 1.3vw, 19px); }
+.btn { display: inline-flex; align-items: center; gap: 10px; align-self: flex-start; margin-top: 4vh; padding: 14px 22px; border-radius: 3px; background: var(--cyan); color: var(--ink); text-decoration: none; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; transition: transform .2s, box-shadow .2s; }
+.btn:hover, .btn:focus-visible { transform: translateY(-2px); box-shadow: 0 0 0 3px #fff, 0 0 30px rgba(0,225,255,.6); outline: none; }
+.carta-r { align-items: center; }
+.card { perspective: 1200px; cursor: pointer; border: 0; padding: 0; background: none; height: min(60vh, 46vw); aspect-ratio: 63 / 88; }
+.card:focus-visible { outline: 2px dashed var(--cyan); outline-offset: 10px; }
+.card-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2,.8,.2,1); rotate: 4deg; }
 .card.flip .card-in { transform: rotateY(180deg); }
-.card .face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 18px; overflow: hidden; box-shadow: 0 30px 50px rgba(11,31,74,.25); }
-.card .face img { width: 100%; height: 100%; object-fit: cover; }
-.card .back { transform: rotateY(180deg); }
-.card .back .slot { height: 100%; border-radius: 18px; }
-.card:hover .card-in { rotate: -1deg; }
-.btn { display: inline-flex; align-items: center; gap: 10px; margin-top: 26px; padding: 14px 22px; border-radius: 99px; background: var(--deep); color: #fff; text-decoration: none; font-weight: 500; transition: transform .2s, background .2s; }
-.btn:hover, .btn:focus-visible { background: var(--ink); transform: translateY(-2px); outline: none; }
-.tip { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; color: var(--deep); }
+.face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; overflow: hidden; box-shadow: 0 0 50px rgba(89,15,188,.7), 0 30px 50px rgba(0,0,0,.5); }
+.face img { width: 100%; height: 100%; object-fit: cover; }
+.face.back { transform: rotateY(180deg); } .face.back .slot { height: 100%; border-radius: 14px; }
+.tip { margin: 3vh 0 0; color: var(--lila); }
 
-/* 05 · campaña */
-.camp { display: grid; grid-template-columns: 1fr .62fr 1fr; gap: 18px; align-items: end; }
+/* ---------- pliego 8: campaña ---------- */
+.camp-l { align-items: center; }
+.camp-l .slot { height: min(64vh, 52vw); aspect-ratio: 4 / 5; rotate: -2deg; }
+.camp-r { display: grid; grid-template-columns: .62fr 1fr; gap: 2vw; align-content: center; align-items: end; }
+.camp-r .s916 { aspect-ratio: 9 / 16; } .camp-r .s1 { aspect-ratio: 1; }
+.camp-r .goth { grid-column: 1 / -1; font-size: min(6vw, 11vh); margin-bottom: 2vh; }
+.camp-r .note { grid-column: 1 / -1; margin: 0; color: var(--lila); font-style: italic; }
 
-/* 06 · gerencia */
-.two { display: grid; grid-template-columns: 1.2fr 1fr; gap: clamp(26px, 5vw, 70px); align-items: center; }
+/* ---------- pliego 9: gerencia (papel blanco, como el documento) ---------- */
+.ger-l .slot { aspect-ratio: 3 / 4; height: min(62vh, 50vw); align-self: center; background-color: #f3f1f7; border-color: #b9a8e0; color: #5b4a86; }
+.ger-l .slot b { color: var(--ink); } .ger-l .slot code { background: #ece6f8; color: var(--violet); }
+.ger-r .goth { font-size: min(6.8vw, 12vh); color: var(--violet); }
+.ger-r p { margin: 3vh 0 0; max-width: 22em; font-size: clamp(15px, 1.3vw, 19px); }
+.white .sup { color: #c2185b; }
+.spread:not(.full) .white:first-child::after { background: linear-gradient(90deg, transparent, rgba(24,27,28,.12)); }
+.spread:not(.full) .white:last-child::before { background: linear-gradient(-90deg, transparent, rgba(24,27,28,.16)); }
 
-/* siguiente capítulo */
-.next { display: block; text-decoration: none; text-align: center; padding: clamp(80px, 12vw, 160px) var(--pad) 50px; color: #fff;
-  background: linear-gradient(180deg, var(--clear), var(--cel) 25%, var(--sky) 60%, var(--deep)); }
-.next .mono { color: var(--ink); }
-.next p { margin: 10px 0 0; font-family: var(--f-title); font-style: italic; font-size: clamp(56px, 11vw, 160px); line-height: .9; transition: letter-spacing .4s; }
-.next:hover p, .next:focus-visible p { letter-spacing: .02em; }
-.next:focus-visible { outline: none; }
-.foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 26px var(--pad) 30px; background: var(--deep); color: rgba(255,255,255,.8); }
+/* ---------- contraportada: de vuelta al cielo ---------- */
+.back-cover { text-decoration: none; color: #fff; }
+.back-cover .page { text-align: center; align-items: center; background: linear-gradient(180deg, #1E5AC8 0%, #5BB8F0 50%, #9FE8FF 82%, #EAF6FF 100%); }
+.back-cover .page::after { display: none; }
+.back-cover .goth { font-family: Portiso, Georgia, serif; font-style: italic; font-weight: 400; font-size: min(12vw, 22vh); margin-top: 10px; transition: letter-spacing .4s; }
+.back-cover:hover .goth, .back-cover:focus-visible .goth { letter-spacing: .02em; }
+.back-cover:focus-visible { outline: none; }
+.back-cover .mono { color: #0B1F4A; }
 
-/* aparición suave al bajar */
-.rv { opacity: 0; transform: translateY(26px); transition: opacity .8s, transform .8s cubic-bezier(.2,.8,.2,1); }
-.rv.in { opacity: 1; transform: none; }
-
-/* ---------- celular ---------- */
+/* ---------- celular: cada página es una pantalla ---------- */
 @media (max-width: 820px) {
-  body { font-size: 16px; }
-  .hero { align-items: start; padding-top: 16vh; }
-  .hero .script { top: auto; bottom: 26vh; font-size: 30px; z-index: 3; }
-  .corner.tr, .hero .hint, .c3, .bar .who { display: none; }
-  .hero .script { bottom: 30vh; }
-  .phone { --w: min(56vw, 250px); }
-  .intro, .ar, .two, .id-grid { grid-template-columns: 1fr; }
-  .receipt { rotate: 0deg; max-width: 420px; }
-  .head .k { margin-left: 0; width: 100%; }
-  .three { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .three > :nth-child(2) { translate: 0 -14px; }
-  .slot { padding: 10px; } .slot small { display: none; }
-  .three .slot b { font-size: 12px; } .three .slot code { font-size: 9px; padding: 2px 5px; word-break: break-all; }
-  .camp { grid-template-columns: 1fr 1fr; } .camp > :last-child { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
-  .palette div { aspect-ratio: .9; padding: 8px; } .palette span { font-size: 9.5px; }
-  .ar .card { max-width: 300px; margin: 0 auto; }
-  .logo-band { padding-top: 12%; }
+  .spread { display: contents; }
+  .page, .spread.full > .page { width: 100vw; height: 100vh; height: 100svh; flex: none; padding: 70px 24px 80px; }
+  .page::before, .page::after { display: none; }
+  .page > p.head, .page > p.folio { left: 24px; right: 24px; } .page > p.head { top: 66px; font-size: 9.5px; } .page > p.folio { display: none; }
+  .bar .who { display: none; }
+  .cover .page { padding: 0; }
+  .cover .meta { display: none; }
+  .cover .tag { top: auto; bottom: 25vh; font-size: 20px; }
+  .phone { --w: min(46vw, 27vh); } .stage { top: 37%; }
+  .cover h1 { bottom: 9vh; font-size: 34vw; }
+  .cover .tag { bottom: 30vh; }
+  .open-trama .goth { font-size: 17vw; }
+  .colofon dl { gap: 1.6vh; }
+  .chips b { font-size: 9vw; }
+  .page.chips { padding: 0; }
+  .p-iso img { width: 56vw; }
+  .type { padding: 0; } .type img { object-fit: contain; }
+  .nyx-l .goth { font-size: 40vw; }
+  .fan { height: 56vh; }
+  .carta-l .goth { font-size: 15vw; }
+  .card { height: 58vh; }
+  .camp-l .slot { height: auto; width: 82vw; }
+  .camp-r { grid-template-columns: .62fr 1fr; gap: 12px; } .camp-r .goth { font-size: 12vw; }
+  .camp-r small, .camp-l small { display: none; }
+  .ger-l .slot { height: auto; width: 78vw; }
+  .ger-r .goth { font-size: 13vw; }
+  .p-logo img { width: 92vw; }
+  .p-anim { padding: 0; }
+  .nav .pg { min-width: 0; font-size: 10px; letter-spacing: .1em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .cloud, .phone, .lock .note i, .tape div { animation: none; }
-  .rv { opacity: 1; transform: none; transition: none; }
+  .phone, .lock .note i, .stars svg { animation: none; }
   .card-in, .phone, .lock, .open { transition-duration: .01s; }
 }
 </style>
 </head>
 <body>
-
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="logo" viewBox="176 176 1575 1575"><g fill="currentColor"><path d="M901,1160.3 C758,1142.7 591.8,1061.2 520,877 C633.7,626.3 841.7,588 961,588 C1080.3,588 1288.3,626.3 1402,877 C1330.2,1061.2 1164,1142.7 1021,1160.3 L1021,1138.4 C1183.7,1118.6 1315.3,1018.8 1382,877 C1281.1,687.9 1108.4,621 961,621 C813.6,621 640.9,687.9 540,877 C606.7,1018.8 738.3,1118.6 901,1138.4 Z"/><path d="M961,250 L1026,602 L896,602 Z"/><path d="M213,877 L555,811 L530,877 L552,943 Z"/><path d="M1709,877 L1367,811 L1392,877 L1370,943 Z"/><path d="M453,456 L678,610 Q630,630 597,666 Z"/><path d="M1469,456 L1244,610 Q1292,630 1325,666 Z"/><path d="M453,1296 L600,1080 Q635,1100 685,1133 Z"/><path d="M1469,1296 L1322,1080 Q1287,1100 1237,1133 Z"/></g><g fill="#16BAD3"><path d="M961,652 L971,872 L981,895 L981,1428 C982,1468 1006,1478 1037,1478 C997,1540 972,1610 961,1682 C950,1610 925,1540 885,1478 C916,1478 940,1468 941,1428 L941,895 L951,872 Z"/><path d="M606,877 L1316,877 L1244,906 C1236,892 1222,886 1208,886 L961,889 L714,886 C700,886 686,892 678,906 Z"/><path d="M963.5,875.7 L758,763 L958.5,884.3 Z"/><path d="M963.5,884.3 L1164,763 L958.5,875.7 Z"/><path d="M958.4,875.7 L758,1001 L963.6,884.3 Z"/><path d="M958.4,884.3 L1164,1001 L963.6,875.7 Z"/></g></symbol>
   <symbol id="spark" viewBox="0 0 100 100"><path d="M50 0 C53 38 62 47 100 50 C62 53 53 62 50 100 C47 62 38 53 0 50 C38 47 47 38 50 0Z" fill="currentColor"/></symbol>
   <symbol id="img" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 17l5-5 4 4 3-3 6 6"/></g></symbol>
 </svg>
 
+<div class="grain" aria-hidden="true"></div>
+
 <header class="bar" id="bar">
   <a href="index.html" aria-label="rayt0o, inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span class="mono who">Nicolás Torres</span></a>
   <a class="back mono" href="index.html">← <span class="who">Volver a la </span>manta</a>
 </header>
 
-<!-- ======================= HÉROE: el celular de la manta ======================= -->
-<section class="hero" aria-labelledby="t">
-  <div class="cloud c3" aria-hidden="true"></div>
-  <h1 id="t" aria-label="TRAMA">Trama</h1>
-  <p class="script">El celular que dejé sobre la manta</p>
-  <p class="corner tr"><b>Fig.01</b> · Celular<br>Identidad · Campaña · 3D<br>1 año · equipo de 3</p>
-  <div class="stage">
-    <div class="phone" id="phone">
-      <button class="screen" id="screen" type="button" aria-label="Desbloquear el celular y ver el logo de TRAMA">
-        <span class="notch" aria-hidden="true"></span>
-        <span class="lock" aria-hidden="true">
-          <svg class="star" style="left:12%;top:58%;color:#fff" viewBox="0 0 100 100"><use href="#spark"/></svg>
-          <svg class="star" style="right:14%;top:46%;width:9%;color:var(--cel)" viewBox="0 0 100 100"><use href="#spark"/></svg>
-          <span class="day" id="day">sábado</span>
-          <span class="time" id="clock">20:29</span>
-          <span class="note"><span>Desliza para abrir</span><i></i></span>
-        </span>
-        <span class="open" aria-hidden="true">
-          <img src="trama/logo.svg" alt="">
-          <span class="glint"></span>
-        </span>
-      </button>
-    </div>
-  </div>
-  <div class="cloud c1" aria-hidden="true"></div>
-  <div class="cloud c2" aria-hidden="true"></div>
-  <p class="hint mono">✦ Baja para ver el caso</p>
-</section>
+<div id="track">
 
-<main>
-
-<!-- ======================= 01 EL PROYECTO ======================= -->
-<section class="block" aria-labelledby="b1">
-  <div class="head rv"><span class="n">01</span><h2 id="b1">El proyecto</h2><span class="k mono">Proyecto universitario</span></div>
-  <div class="intro">
-    <div class="rv">
-      <p class="lede">Una editorial con mascota propia que salta de la carta al 3D.</p>
-      <p class="lede" style="font-size:clamp(17px,1.5vw,19px);color:#2a3d63">Identidad para Editorial TRAMA, un proyecto de un año en equipo de tres. Diseñé la marca, modelé y animé en Blender a Nyx, su mascota, y armé una carta coleccionable: al apuntarle con el celular, Nyx aparece en 3D encima, desde el navegador y sin instalar nada.</p>
-      <p class="lede" style="font-size:clamp(17px,1.5vw,19px);margin-top:18px"><span class="sup" title="Supuesto por confirmar">[COMPLETAR: el reto del proyecto, de la bitácora]</span></p>
-    </div>
-    <div class="receipt rv" role="group" aria-label="Datos del proyecto en forma de recibo">
-      <h3>Trama</h3>
-      <div class="c">Recibo · Fig.01 · Celular</div>
-      <hr>
-      <dl>
-        <dt>Mi rol</dt><dd>Branding<br>Nyx en 3D<br>Carta AR<br>Documento de gerencia</dd>
-        <dt>Equipo</dt><dd>Juliana Vecino<small>Ilustración y diagramación</small>Cristian Restrepo<small>Gestión e investigación</small></dd>
-        <dt>Herramientas</dt><dd>Illustrator<br>Affinity<br>Blender</dd>
-        <dt>Año</dt><dd><span class="sup">[¿año?]</span></dd>
-      </dl>
-      <hr>
-      <div class="tot"><span>Proceso</span><span>1 año</span></div>
-      <div class="bars" aria-hidden="true"></div>
-      <div class="thanks">gracias por mirar ✦</div>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 02 IDENTIDAD ======================= -->
-<section class="block" aria-labelledby="b2">
-  <div class="head rv"><span class="n">02</span><h2 id="b2">Identidad</h2><span class="k mono">Logo · Isotipo · Color · Letra</span></div>
-  <div class="screen-card logo-band rv"><span class="lbl mono">Logotipo</span><img src="trama/logo.webp" alt="Logotipo de Editorial TRAMA: letras blancas puntiagudas, como espinas" loading="lazy"></div>
-  <div class="id-grid">
-    <div class="screen-card iso rv"><span class="lbl mono">Isotipo A</span><img src="trama/isotipo-a.webp" alt="Isotipo de TRAMA: una A puntiaguda en blanco" loading="lazy"></div>
-    <div class="id-side">
-      <div class="palette rv" role="img" aria-label="Paleta de TRAMA: violeta #590FBC, cian #00E1FF, casi negro #181B1C y blanco">
-        <div style="background:var(--t-violet)"><span>#590FBC</span></div>
-        <div style="background:var(--t-cyan);color:var(--t-dark)"><span>#00E1FF</span></div>
-        <div style="background:var(--t-dark)"><span>#181B1C</span></div>
-        <div style="background:#fff;color:var(--t-dark)"><span>#FFFFFF</span></div>
+<!-- portada: el celular de la manta, en la noche de TRAMA -->
+<section class="spread full cover" data-name="Portada" aria-labelledby="t">
+  <div class="page">
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <h1 id="t" class="goth" aria-label="TRAMA">Trama</h1>
+    <p class="tag">El celular que dejé sobre la manta. <b>Desbloquéalo.</b></p>
+    <p class="meta mono">Fig.01 · Celular<br>Identidad · Campaña · 3D<br>1 año · equipo de 3</p>
+    <div class="stage">
+      <div class="phone" id="phone">
+        <button class="screen" id="screen" type="button" aria-label="Desbloquear el celular y ver el logo de TRAMA">
+          <span class="notch" aria-hidden="true"></span>
+          <span class="lock" aria-hidden="true">
+            <span class="day" id="day">domingo</span>
+            <span class="time" id="clock">15:40</span>
+            <img class="iso" src="trama/isotipo-a.webp" alt="">
+            <span class="note"><span>Abre la trama</span><i></i></span>
+          </span>
+          <span class="open" aria-hidden="true"><img src="trama/logo.svg" alt=""></span>
+        </button>
       </div>
-      <div class="screen-card type rv"><img src="trama/tipo-cattedrale.webp" alt="Tipografía Cattedrale: la palabra Nyx en letra gótica" loading="lazy"></div>
-      <div class="screen-card type rv"><img src="trama/tipo-lt-cushion.webp" alt="Tipografía LT Cushion: Abre la trama" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<div class="tape" aria-hidden="true"><div>
-  <span>Nyx<em>✦</em>Modelado<em>✦</em>Blender<em>✦</em>Frente<em>✦</em>Perfil<em>✦</em>Tres cuartos<em>✦</em>Animación<em>✦</em></span>
-  <span>Nyx<em>✦</em>Modelado<em>✦</em>Blender<em>✦</em>Frente<em>✦</em>Perfil<em>✦</em>Tres cuartos<em>✦</em>Animación<em>✦</em></span>
-</div></div>
-
-<!-- ======================= 03 NYX EN 3D ======================= -->
-<div class="nyx-band">
-<section class="block" aria-labelledby="b3">
-  <div class="head rv"><span class="n">03</span><h2 id="b3">Nyx en 3D</h2><span class="k mono">La mascota</span></div>
-  <p class="lede rv" style="margin-bottom:clamp(40px,6vw,70px)">Nyx es <span class="sup" title="Supuesto por confirmar">una gatita murciélago</span>, la mascota de la editorial. La modelé y la animé en Blender para que pudiera salir de la carta.</p>
-  <div class="three">
-    <figure class="slot r-34 rv"><svg aria-hidden="true"><use href="#img"/></svg><b>Nyx de frente</b><code>trama-nyx-frente.webp</code><small>PNG transparente, 2400 px de alto · de nyxmirrr.blend</small></figure>
-    <figure class="slot r-34 rv"><svg aria-hidden="true"><use href="#img"/></svg><b>Nyx de perfil</b><code>trama-nyx-perfil.webp</code><small>PNG transparente · de nyxmirrr.blend</small></figure>
-    <figure class="slot r-34 rv"><svg aria-hidden="true"><use href="#img"/></svg><b>Nyx en tres cuartos</b><code>trama-nyx-34.webp</code><small>PNG transparente · de nyxmirrr.blend</small></figure>
+<!-- pliego 1: abre la trama + colofón -->
+<section class="spread" data-name="Abre la trama" aria-label="El proyecto">
+  <div class="page glow-s open-trama">
+    <p class="head"><span>Editorial Trama</span><span>I</span></p>
+    <h2 class="goth">Abre<br><span class="cy">la trama</span></h2>
+    <p class="lead drop">Una editorial con mascota propia que salta de la carta al 3D.</p>
+    <p>Identidad para Editorial TRAMA, un proyecto universitario de un año en equipo de tres. Diseñé la marca, modelé y animé en Blender a Nyx, su mascota, y armé una carta coleccionable: al apuntarle con el celular, Nyx aparece en 3D encima. <span class="sup" title="Supuesto por confirmar">[COMPLETAR: el reto, de la bitácora]</span></p>
+    <p class="folio"><span>— 2 —</span><span></span></p>
   </div>
-  <figure class="slot dark r-219 rv" style="margin-top:clamp(30px,5vw,60px)"><svg aria-hidden="true"><use href="#img"/></svg><b>Fotograma de la animación (o el loop en video)</b><code>trama-nyx-animacion.webp</code><small>3200 × 1370 px · de nyxmirrrANIMacion.blend</small></figure>
-  <p class="cap rv"><b>Proceso</b> <span class="sup">[¿un clip de las grabaciones de proceso?]</span></p>
+  <div class="page colofon">
+    <p class="head"><span>Colofón</span><span>Fig.01</span></p>
+    <img class="iso" src="trama/isotipo-a.webp" alt="">
+    <h3>Colofón</h3>
+    <dl>
+      <div><dt>Mi rol</dt><dd>Branding · Nyx en 3D · Carta AR<br>Documento de gerencia</dd></div>
+      <div><dt>Equipo</dt><dd>Juliana Vecino <small>ilustración y diagramación</small>Cristian Restrepo <small>gestión e investigación</small></dd></div>
+      <div><dt>Herramientas</dt><dd>Illustrator · Affinity · Blender</dd></div>
+      <div><dt>Proceso</dt><dd>Un año · <span class="sup">[¿año?]</span></dd></div>
+    </dl>
+    <span class="orn" aria-hidden="true">✦ ✦ ✦</span>
+    <p class="folio"><span>— 3 —</span><span></span></p>
+  </div>
 </section>
-</div>
 
-<!-- ======================= 04 CARTA AR ======================= -->
-<section class="block" aria-labelledby="b4">
-  <div class="head rv"><span class="n">04</span><h2 id="b4">Carta AR</h2><span class="k mono">63 × 88 mm · realidad aumentada</span></div>
-  <div class="ar">
-    <button class="card rv" id="card" type="button" aria-label="Voltear la carta 001" aria-pressed="false">
-      <span class="card-in" style="display:block">
-        <span class="face"><img src="trama/carta-001-frente.webp" alt="Carta 001 de TRAMA: Nyx sobre fondo violeta, con el texto Abre la trama" loading="lazy"></span>
-        <span class="face back"><span class="slot dark"><svg aria-hidden="true"><use href="#img"/></svg><b>Reverso de la carta</b><code>trama-carta-001-reverso.webp</code><small>1500 × 2100 px</small></span></span>
+<!-- pliego 2: logotipo de lado a lado -->
+<section class="spread full" data-name="Logotipo" aria-label="Logotipo">
+  <div class="page glow p-logo">
+    <p class="head"><span>Identidad</span><span>Logotipo</span></p>
+    <img src="trama/logo.webp" alt="Logotipo de Editorial TRAMA: letras blancas puntiagudas, como espinas">
+    <svg class="spark" style="width:4vmin;left:14%;top:24%" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark" style="width:2.6vmin;right:16%;bottom:26%;color:var(--cyan)" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+    <svg class="spark" style="width:1.8vmin;right:30%;top:20%" viewBox="0 0 100 100" aria-hidden="true"><use href="#spark"/></svg>
+    <p class="cap mono">Logotipo · trazado a mano</p>
+    <p class="folio"><span>— 4 —</span><span>— 5 —</span></p>
+  </div>
+</section>
+
+<!-- pliego 3: isotipo + color -->
+<section class="spread" data-name="Isotipo y color" aria-label="Isotipo y paleta">
+  <div class="page glow-s p-iso">
+    <p class="head"><span>Identidad</span><span>Isotipo</span></p>
+    <img src="trama/isotipo-a.webp" alt="Isotipo de TRAMA: una A puntiaguda en blanco">
+    <p class="cap">La A de Trama, sola.</p>
+    <p class="folio"><span>— 6 —</span><span></span></p>
+  </div>
+  <div class="page chips" role="img" aria-label="Paleta: violeta #590FBC, cian #00E1FF, tinta #181B1C y papel #FFFFFF">
+    <div style="background:var(--violet)"><b>Violeta</b><span>#590FBC</span></div>
+    <div style="background:var(--cyan);color:var(--ink)"><b>Cian</b><span>#00E1FF</span></div>
+    <div style="background:var(--ink);border-top:1px solid #2c3033"><b>Tinta</b><span>#181B1C</span></div>
+    <div style="background:#fff;color:var(--ink)"><b>Papel</b><span>#FFFFFF</span></div>
+  </div>
+</section>
+
+<!-- pliego 4: letras -->
+<section class="spread" data-name="Tipografías" aria-label="Tipografías">
+  <div class="page type"><p class="head"><span>Letra</span><span>Cattedrale</span></p><img src="trama/tipo-cattedrale.webp" alt="Tipografía Cattedrale: la palabra Nyx en letra gótica"></div>
+  <div class="page type"><p class="head"><span>Letra</span><span>LT Cushion</span></p><img src="trama/tipo-lt-cushion.webp" alt="Tipografía LT Cushion: Abre la trama"></div>
+</section>
+
+<!-- pliego 5: Nyx -->
+<section class="spread" data-name="Nyx en 3D" aria-label="Nyx en 3D">
+  <div class="page glow nyx-l">
+    <p class="head"><span>La mascota</span><span>Blender</span></p>
+    <h2 class="goth">Nyx</h2>
+    <p>Nyx es <span class="sup" title="Supuesto por confirmar">una gatita murciélago</span>, la mascota de la editorial. La modelé y la animé en Blender para que pudiera salir de la carta.</p>
+    <p class="folio"><span>— 10 —</span><span></span></p>
+  </div>
+  <div class="page glow-s nyx-r">
+    <p class="head"><span>Tres vistas</span><span>Frente · ¾ · Perfil</span></p>
+    <div class="fan">
+      <figure class="slot"><svg aria-hidden="true"><use href="#img"/></svg><b>De perfil</b><code>trama-nyx-perfil.webp</code><small>PNG transparente</small></figure>
+      <figure class="slot"><svg aria-hidden="true"><use href="#img"/></svg><b>De frente</b><code>trama-nyx-frente.webp</code><small>PNG transparente · 2400 px alto</small></figure>
+      <figure class="slot"><svg aria-hidden="true"><use href="#img"/></svg><b>Tres cuartos</b><code>trama-nyx-34.webp</code><small>PNG transparente</small></figure>
+    </div>
+    <p class="folio"><span>— 11 —</span><span></span></p>
+  </div>
+</section>
+
+<!-- pliego 6: animación a sangre -->
+<section class="spread full" data-name="Animación" aria-label="Animación de Nyx">
+  <div class="page p-anim">
+    <figure class="slot"><svg aria-hidden="true"><use href="#img"/></svg><b>La animación de Nyx, de lado a lado (loop en video o fotograma)</b><code>trama-nyx-animacion.webp</code><small>3200 × 1370 px · de nyxmirrrANIMacion.blend · <span class="sup">[¿clip del proceso?]</span></small></figure>
+    <p class="folio"><span>— 12 —</span><span>— 13 —</span></p>
+  </div>
+</section>
+
+<!-- pliego 7: carta AR -->
+<section class="spread" data-name="Carta AR" aria-label="Carta AR">
+  <div class="page glow-s carta-l">
+    <p class="head"><span>Realidad aumentada</span><span>63 × 88 mm</span></p>
+    <h2 class="goth"><small>Carta 001</small>La carta que se abre</h2>
+    <p>Al apuntarle con la cámara del celular, Nyx aparece en 3D encima de la carta impresa. Desde el navegador, sin instalar nada.</p>
+    <a class="btn" href="https://rayt0o.github.io/Nyx-ar" target="_blank" rel="noopener">Probar la carta AR <span aria-hidden="true">→</span></a>
+    <p class="folio"><span>— 14 —</span><span></span></p>
+  </div>
+  <div class="page glow carta-r">
+    <p class="head"><span>Toca para voltear</span><span>Frente · Reverso</span></p>
+    <button class="card" id="card" type="button" aria-label="Voltear la carta 001" aria-pressed="false">
+      <span class="card-in">
+        <span class="face"><img src="trama/carta-001-frente.webp" alt="Carta 001 de TRAMA: Nyx sobre fondo violeta, con el texto Abre la trama"></span>
+        <span class="face back"><span class="slot"><svg aria-hidden="true"><use href="#img"/></svg><b>Reverso</b><code>trama-carta-001-reverso.webp</code><small>1500 × 2100 px</small></span></span>
       </span>
     </button>
-    <div class="rv">
-      <p class="tip mono"><svg width="14" height="14" aria-hidden="true"><use href="#spark"/></svg> Toca la carta para voltearla</p>
-      <p class="lede">La carta 001 se imprime en tamaño de carta coleccionable. Al apuntarle con la cámara del celular, Nyx aparece en 3D encima de ella.</p>
-      <p class="cap" style="font-size:16px">Funciona desde el navegador, sin instalar nada.</p>
-      <a class="btn" href="https://rayt0o.github.io/Nyx-ar" target="_blank" rel="noopener">Probar la carta AR <span aria-hidden="true">→</span></a>
-    </div>
+    <p class="tip mono">✦ Toca la carta</p>
+    <p class="folio"><span>— 15 —</span><span></span></p>
   </div>
 </section>
 
-<!-- ======================= 05 CAMPAÑA ======================= -->
-<section class="block" aria-labelledby="b5">
-  <div class="head rv"><span class="n">05</span><h2 id="b5">Campaña</h2><span class="k mono">Post · Story · Historieta</span></div>
-  <div class="camp">
-    <figure class="slot r-45 rv"><svg aria-hidden="true"><use href="#img"/></svg><b>Post</b><code>trama-campana-post.webp</code><small>1600 × 2000 px · Estrategia Grupo 4</small></figure>
-    <figure class="slot r-916 rv"><svg aria-hidden="true"><use href="#img"/></svg><b>Story</b><code>trama-campana-story.webp</code><small>1080 × 1920 px</small></figure>
-    <figure class="slot r-1 rv"><svg aria-hidden="true"><use href="#img"/></svg><b>Historieta</b><code>trama-campana-historieta.webp</code><small>2000 × 2000 px</small></figure>
+<!-- pliego 8: campaña -->
+<section class="spread" data-name="Campaña" aria-label="Campaña">
+  <div class="page glow-s camp-l">
+    <p class="head"><span>Campaña</span><span>Post</span></p>
+    <figure class="slot"><svg aria-hidden="true"><use href="#img"/></svg><b>Post</b><code>trama-campana-post.webp</code><small>1600 × 2000 px</small></figure>
+    <p class="folio"><span>— 16 —</span><span></span></p>
   </div>
-  <p class="cap rv"><b>Historieta</b> ilustrada por Juliana Vecino.</p>
-</section>
-
-<!-- ======================= 06 GERENCIA ======================= -->
-<section class="block" aria-labelledby="b6">
-  <div class="head rv"><span class="n">06</span><h2 id="b6">Documento de gerencia</h2></div>
-  <div class="two">
-    <figure class="slot r-43 rv"><svg aria-hidden="true"><use href="#img"/></svg><b>Páginas del documento</b><code>trama-gerencia.webp</code><small>2400 × 1800 px</small></figure>
-    <div class="rv">
-      <p class="lede">El plan de la editorial, hecho con Juliana Vecino.</p>
-      <p class="cap" style="font-size:16px"><span class="sup">[COMPLETAR: qué contiene el documento]</span></p>
-    </div>
+  <div class="page camp-r">
+    <p class="head"><span>Campaña</span><span>Story · Historieta</span></p>
+    <h2 class="goth">La <span class="cy">campaña</span></h2>
+    <figure class="slot s916"><svg aria-hidden="true"><use href="#img"/></svg><b>Story</b><code>trama-campana-story.webp</code><small>1080 × 1920 px</small></figure>
+    <figure class="slot s1"><svg aria-hidden="true"><use href="#img"/></svg><b>Historieta</b><code>trama-campana-historieta.webp</code><small>2000 × 2000 px</small></figure>
+    <p class="note">Historieta ilustrada por Juliana Vecino.</p>
+    <p class="folio"><span>— 17 —</span><span></span></p>
   </div>
 </section>
 
-</main>
+<!-- pliego 9: gerencia, en papel blanco -->
+<section class="spread" data-name="Gerencia" aria-label="Documento de gerencia">
+  <div class="page white ger-l">
+    <p class="head"><span>Gerencia</span><span>Documento</span></p>
+    <figure class="slot"><svg aria-hidden="true"><use href="#img"/></svg><b>Páginas del documento</b><code>trama-gerencia.webp</code><small>2400 × 1800 px</small></figure>
+    <p class="folio"><span>— 18 —</span><span></span></p>
+  </div>
+  <div class="page white ger-r">
+    <p class="head"><span>Gerencia</span><span>Con Juliana Vecino</span></p>
+    <h2 class="goth">Documento de gerencia</h2>
+    <p>El plan de la editorial, hecho con Juliana Vecino. <span class="sup">[COMPLETAR: qué contiene]</span></p>
+    <p class="folio"><span>— 19 —</span><span></span></p>
+  </div>
+</section>
 
-<a class="next" href="index.html">
-  <span class="mono">Siguiente en la manta · la lata de aerosol</span>
-  <p>Cueva Pintada →</p>
+<!-- contraportada: se cierra el libro y se vuelve al cielo -->
+<a class="spread full back-cover" href="index.html" data-name="Siguiente">
+  <div class="page">
+    <span class="mono">Se cierra el libro · siguiente en la manta</span>
+    <p class="goth">Cueva Pintada →</p>
+    <span class="mono" style="color:#fff;margin-top:3vh">© 2026 Nicolás Torres · rayt0o</span>
+  </div>
 </a>
-<footer class="foot mono"><span>© 2026 Nicolás Torres · rayt0o</span><span>Bogotá ✦ Colombia</span></footer>
+
+</div>
+
+<nav class="nav" id="nav" aria-label="Pasar páginas">
+  <button type="button" id="prev" aria-label="Página anterior"><span aria-hidden="true">←</span></button>
+  <span class="pg" id="pg"><b>Portada</b></span>
+  <button type="button" id="next" aria-label="Página siguiente"><span aria-hidden="true">→</span></button>
+</nav>
 
 <script>
-// Hora real en la pantalla bloqueada
-(function () {
+{
+  const $ = id => document.getElementById(id);
+  // estrellas de la portada
+  const S = [[8,14,2.2],[18,38,1.2],[29,10,1.6],[71,12,1.4],[84,30,2.4],[92,62,1.1],[12,70,1.4],[63,30,1],[40,22,.9],[77,48,1.2]];
+  $('stars').innerHTML = S.map(([x, y, s], i) => `<svg viewBox="0 0 100 100" style="left:${x}%;top:${y}%;width:${s}vmin;animation-delay:${i * .37}s${i % 3 ? '' : ';color:var(--cyan)'}"><use href="#spark"/></svg>`).join('');
+  // hora real en la pantalla bloqueada
   const d = new Date();
-  document.getElementById('clock').textContent = d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: false });
-  document.getElementById('day').textContent = d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
-})();
+  $('clock').textContent = d.toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit', hour12: false });
+  $('day').textContent = d.toLocaleDateString('es-CO', { weekday: 'long', day: 'numeric', month: 'long' });
 
-// Desbloquear: clic, tecla, deslizar hacia arriba sobre la pantalla, o al bajar un poco la página
-const phone = document.getElementById('phone'), screen = document.getElementById('screen');
-const unlock = () => phone.classList.add('on');
-screen.addEventListener('click', unlock);
-let y0 = null;
-screen.addEventListener('pointerdown', e => { y0 = e.clientY; });
-screen.addEventListener('pointermove', e => { if (y0 !== null && y0 - e.clientY > 30) { unlock(); y0 = null; } });
-addEventListener('pointerup', () => { y0 = null; });
-setTimeout(unlock, 4500); // si nadie lo toca, se abre solo
+  const phone = $('phone'), screen = $('screen');
+  const unlock = () => phone.classList.add('on');
+  screen.addEventListener('click', unlock);
+  setTimeout(unlock, 4500);
 
-// Barra: clara sobre el cielo, sólida al bajar
-const bar = document.getElementById('bar');
-const onScroll = () => {
-  bar.classList.toggle('solid', scrollY > innerHeight * .8);
-  if (scrollY > innerHeight * .15) unlock();
-};
-addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // el libro se hojea de lado: en computador, por pliegos; en celular, página por página
+  const track = $('track'), mq = matchMedia('(max-width: 820px)');
+  let units = [], MAX = 0;
+  const medir = () => {
+    units = mq.matches ? [...track.querySelectorAll(':scope > .spread > .page, :scope > a.spread')] .map(u => u.closest('a.spread') || u) : [...track.children];
+    units = [...new Set(units)]; MAX = units.length - 1; cur = -1;
+  };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = v => Math.max(0, Math.min(MAX, v));
+  let P = 0, T = 0, idle = 0, sx = null, sy = null, sT = 0, moved = false, cur = -1;
+  medir(); mq.addEventListener('change', () => { const r = P / Math.max(1, MAX); medir(); T = P = Math.round(r * MAX); });
+  addEventListener('wheel', e => { e.preventDefault(); T = clamp(T + (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) / (innerHeight * 1.1)); idle = 0; }, { passive: false });
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { T = clamp(Math.round(T) + 1); e.preventDefault(); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { T = clamp(Math.round(T) - 1); e.preventDefault(); }
+    if (e.key === 'Home') T = 0; if (e.key === 'End') T = MAX;
+  });
+  addEventListener('pointerdown', e => { if (e.target.closest('button, a:not(.back-cover), .card')) return; sx = e.clientX; sy = e.clientY; sT = T; moved = false; });
+  addEventListener('pointermove', e => {
+    if (sx === null) return;
+    const dd = (sx - e.clientX) + (sy - e.clientY);
+    if (Math.abs(dd) > 6) moved = true;
+    T = clamp(sT + dd / (innerWidth * .9)); idle = 0;
+  });
+  addEventListener('pointerup', () => { if (sx !== null) T = clamp(Math.round(T + (T - sT) * .6)); sx = null; });
+  addEventListener('click', e => { if (moved && e.target.closest('.back-cover')) { e.preventDefault(); moved = false; } }, true);
+  $('prev').addEventListener('click', () => { T = clamp(Math.round(T) - 1); });
+  $('next').addEventListener('click', () => { T = clamp(Math.round(T) + 1); });
+  let py = null;
+  screen.addEventListener('pointerdown', e => { py = e.clientY; e.stopPropagation(); });
+  screen.addEventListener('pointermove', e => { if (py !== null && py - e.clientY > 30) { unlock(); py = null; } });
+  addEventListener('pointerup', () => { py = null; });
 
-// Carta: voltear
-const card = document.getElementById('card');
-card.addEventListener('click', () => { card.classList.toggle('flip'); card.setAttribute('aria-pressed', card.classList.contains('flip')); });
+  const card = $('card');
+  card.addEventListener('click', () => { card.classList.toggle('flip'); card.setAttribute('aria-pressed', card.classList.contains('flip')); });
 
-// Aparición suave
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  function frame() {
+    idle++;
+    if (idle > 24 && sx === null) T += (Math.round(T) - T) * .08;
+    P += (T - P) * (reduce ? 1 : .09);
+    track.style.transform = `translateX(${-P * innerWidth}px)`;
+    if (P > .3) unlock();
+    const i = Math.round(P);
+    if (i !== cur && units[i]) {
+      cur = i; const u = units[i], sp = u.closest('.spread') || u;
+      $('pg').innerHTML = `<b>${sp.dataset.name}</b> · ${i + 1}/${MAX + 1}`;
+      $('prev').disabled = i === 0; $('next').disabled = i === MAX;
+      units.forEach((q, k) => q.toggleAttribute('inert', k !== i));
+    }
+    requestAnimationFrame(frame);
+  }
+  frame();
+}
 </script>
 </body>
 </html>
