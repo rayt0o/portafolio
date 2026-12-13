@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TRAMA · Nicolás Torres</title>
-<meta name="claude:search" content="Caso de estudio de portafolio del proyecto TRAMA, una editorial digital de narrativa visual con su mascota Nyx en 3D y una carta con realidad aumentada. La página es un celular acostado en horizontal: se desbloquea, se abre la app de TRAMA y cada pantalla muestra una parte del proyecto (línea de tiempo, identidad, campaña, historieta, Nyx en 3D, animación, carta AR y gerencia del diseño) con la gráfica de su bitácora: grunge con alambre de púas, cajas violeta y cian con la esquina cortada y letra gótica.">
-<meta name="theme-color" content="#0d0e0f">
+<meta name="claude:search" content="Caso de estudio de portafolio del proyecto TRAMA, una editorial digital de narrativa visual con su mascota Nyx en 3D y una carta con realidad aumentada. La página es un celular acostado en horizontal: se desbloquea, se abre la app de TRAMA y cada pantalla muestra una parte del proyecto (línea de tiempo, identidad, campaña, historieta, Nyx en 3D, animación, y la carta coleccionable) con la gráfica de su bitácora: grunge con alambre de púas, cajas violeta y cian con la esquina cortada y letra gótica.">
+<meta name="theme-color" content="#1f4fa8">
 <script type="module" src="vendor/model-viewer.min.js"></script>
 <style>
 /* TRAMA: la rama del celular. La página ES el celular, acostado, con la app de la editorial abierta.
@@ -28,24 +28,34 @@ button { font: inherit; color: inherit; }
 .goth { font-family: var(--goth); font-weight: 400; line-height: .9; margin: 0; }
 .cy { color: var(--cyan); }
 
-/* ---------- el cuarto: noche violeta con textura ---------- */
-.room { position: fixed; inset: 0; background: radial-gradient(60% 60% at 50% 50%, rgba(89,15,188,.55), transparent 70%), url(trama/grunge.webp) center / cover, var(--night); }
-.room::after { content: ""; position: absolute; inset: 0; background: rgba(13,14,15,.55); }
-.ghost { position: fixed; left: 50%; top: 50%; translate: -50% -54%; font-family: var(--goth); font-size: min(34vw, 60vh); line-height: 1; color: rgba(255,255,255,.05); white-space: nowrap; pointer-events: none; }
+/* ---------- afuera del celular: el cielo del portafolio ---------- */
+.room { position: fixed; inset: 0; overflow: hidden; background: linear-gradient(180deg, #1f4fa8 0%, #3d78c9 40%, #4f8fd9 60%, #a9d6f5 100%); }
+.cloud { position: absolute; border-radius: 50%; background: #fff; filter: url(#fluff); }
+.cloud::before, .cloud::after { content: ""; position: absolute; border-radius: 50%; background: #fff; }
+.cl-a { width: 62vw; height: 22vw; left: -14vw; bottom: -9vw; animation: drift 60s linear infinite alternate; }
+.cl-a::before { width: 26vw; height: 26vw; left: 9vw; top: -12vw; } .cl-a::after { width: 21vw; height: 21vw; left: 31vw; top: -8vw; }
+.cl-b { width: 44vw; height: 16vw; right: -12vw; bottom: 1vw; animation: drift 75s linear infinite alternate-reverse; }
+.cl-b::before { width: 18vw; height: 18vw; left: 8vw; top: -9vw; } .cl-b::after { width: 14vw; height: 14vw; left: 22vw; top: -5vw; }
+.cl-c { width: 22vw; height: 7vw; left: 56vw; top: 9vh; opacity: .75; animation: drift 50s linear infinite alternate; }
+.cl-c::before { width: 9vw; height: 9vw; left: 4vw; top: -4.5vw; } .cl-c::after { width: 7vw; height: 7vw; left: 11vw; top: -3vw; }
+.cl-d { width: 17vw; height: 5vw; left: 4vw; top: 22vh; opacity: .55; animation: drift 90s linear infinite alternate-reverse; }
+.cl-d::before { width: 7vw; height: 7vw; left: 3vw; top: -3.5vw; } .cl-d::after { width: 6vw; height: 6vw; left: 9vw; top: -2.5vw; }
+@keyframes drift { to { transform: translateX(7vw); } }
+.ghost { display: none; }
 .bar { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: 14px max(22px, env(safe-area-inset-right)) 0 max(22px, env(safe-area-inset-left)); }
-.bar a { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font-size: 11px; }
+.bar a { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; font-size: 11px; color: #fff; }
 .bar svg { width: 28px; height: 28px; }
-.bar .back { padding: 9px 14px; border: 1px solid rgba(255,255,255,.4); border-radius: 3px; background: rgba(13,14,15,.5); }
-.bar .back:hover, .bar .back:focus-visible { background: var(--cyan); color: var(--ink); border-color: var(--cyan); outline: none; }
-.caption { position: fixed; left: 0; right: 0; bottom: 12px; z-index: 5; display: flex; justify-content: center; align-items: baseline; gap: 14px; pointer-events: none; }
-.caption b { font-family: var(--goth); font-weight: 400; font-size: 30px; line-height: 1; color: #fff; }
-.caption span { font-size: 10.5px; color: var(--lila); }
+.bar .back { padding: 9px 14px; border: 1px solid rgba(255,255,255,.7); border-radius: 3px; background: rgba(255,255,255,.16); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.bar .back:hover, .bar .back:focus-visible { background: #fff; color: #0f2a52; border-color: #fff; outline: none; }
+.caption { position: fixed; left: 0; right: 0; bottom: 12px; z-index: 5; display: flex; justify-content: center; align-items: baseline; gap: 14px; pointer-events: none; color: #0f2a52; }
+.caption b { font-family: var(--goth); font-weight: 400; font-size: 30px; line-height: 1; }
+.caption span { font-size: 10.5px; }
 
 /* ---------- el celular, acostado ---------- */
 .stage { position: fixed; left: 50%; top: 50%; translate: -50% -48%; z-index: 2; }
 .phone { --w: min(90vw, calc((100vh - 150px) * 2.17)); --h: calc(var(--w) / 2.17); width: var(--w); height: var(--h); position: relative;
   padding: calc(var(--h) * .035); border-radius: calc(var(--h) * .13);
-  background: linear-gradient(160deg, #3b3646, #121016 45%, #2a2535); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.2), 0 0 80px rgba(89,15,188,.55), 0 40px 80px rgba(0,0,0,.6); }
+  background: linear-gradient(160deg, #3b3646, #121016 45%, #2a2535); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.2), 0 30px 70px rgba(15,42,82,.45); }
 .phone::before { content: ""; position: absolute; left: 22%; top: -3px; width: 9%; height: 4px; border-radius: 3px 3px 0 0; background: #2a2535; }
 .phone::after { content: ""; position: absolute; left: 34%; top: -3px; width: 5%; height: 4px; border-radius: 3px 3px 0 0; background: #2a2535; }
 .screen { position: relative; width: 100%; height: 100%; border-radius: calc(var(--h) * .1); overflow: hidden; background: var(--ink); container-type: size; isolation: isolate; }
@@ -136,8 +146,8 @@ button { font: inherit; color: inherit; }
 .s-home { display: grid; grid-template-columns: 1.12fr .88fr; gap: 6cqh; align-items: start; }
 .s-home .h { font-size: 17cqh; }
 .s-home .box { margin-top: 3.4cqh; max-width: 86cqh; }
-.s-home .side { position: relative; padding-top: 3cqh; }
-.s-home .alas { position: absolute; right: -12cqh; top: -9cqh; width: 82cqh; z-index: -1; opacity: .9; filter: saturate(1.1); }
+.s-home .side { position: relative; padding-top: 12cqh; }
+.s-home .alas { position: absolute; right: -8cqh; top: 26cqh; width: 74cqh; z-index: -1; opacity: .55; rotate: -8deg; }
 .s-home .box.c { margin: 0 0 2.4cqh; }
 .s-home .wire { left: -8cqh; bottom: -14cqh; width: 70cqh; opacity: .4; }
 .s-home .peek { position: absolute; right: 2cqh; bottom: -6cqh; width: 40cqh; z-index: 0; filter: drop-shadow(0 0 4cqh rgba(89,15,188,.6)); }
@@ -241,21 +251,7 @@ button { font: inherit; color: inherit; }
 .btn:hover, .btn:focus-visible { background: #fff; outline: none; }
 .btn.w { background: #fff; } .btn.w:hover, .btn.w:focus-visible { background: var(--cyan); }
 
-/* 09 · gerencia */
-.s-ger { display: grid; grid-template-columns: 1fr 1.45fr; gap: 5cqh; align-items: start; }
-.s-ger .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqh; margin-top: 3cqh; }
-.s-ger .stats .box { padding: 2cqh 2.4cqh 2.4cqh; font-size: 2cqh; }
-.s-ger .stats .box .big { font-size: 5.4cqh; }
-.s-ger .stats .plain { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 2cqh; padding: 1.6cqh 0; border-top: 1px solid rgba(255,255,255,.25); border-bottom: 1px solid rgba(255,255,255,.25); font-size: 2.2cqh; }
-.s-ger .stats .plain b { font: 900 5cqh/1 var(--serif); }
-.s-ger .slide { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #000; box-shadow: 0 2cqh 5cqh rgba(0,0,0,.5); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3cqh), calc(100% - 3cqh) 100%, 0 100%); }
-.s-ger .slide img { width: 100%; height: 100%; object-fit: cover; }
-.s-ger .thumbs { display: grid; grid-template-columns: repeat(8, 1fr); gap: 1cqh; margin-top: 2cqh; }
-.s-ger .thumbs button { padding: 0; border: .4cqh solid transparent; overflow: hidden; cursor: pointer; background: none; opacity: .55; }
-.s-ger .thumbs button.act { border-color: var(--cyan); opacity: 1; }
-.s-ger .thumbs img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-
-/* 10 · cierre (contraportada) */
+/* 09 · cierre (contraportada) */
 .s-end { display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 4cqh; background: linear-gradient(rgba(45,10,100,.72), rgba(25,10,55,.86)), url(trama/patron.webp) center / cover, #1d0f3a; }
 .s-end .logo { width: 74cqh; margin: 0 0 3cqh -1cqh; filter: drop-shadow(0 0 3cqh rgba(0,225,255,.3)); }
 .s-end .h { font-size: 9cqh; }
@@ -274,7 +270,7 @@ button { font: inherit; color: inherit; }
   .stage { translate: -50% -50%; rotate: 90deg; }
   .phone { --w: min(calc(100svh - 120px), 175vw); --h: min(calc((100svh - 120px) / 2.17), 82vw); }
   .ghost, .caption { display: none; }
-  .turn { display: flex; position: fixed; left: 0; right: 0; bottom: 14px; z-index: 6; justify-content: center; gap: 10px; align-items: center; font-size: 10.5px; color: var(--lila); pointer-events: none; }
+  .turn { display: flex; position: fixed; left: 0; right: 0; bottom: 14px; z-index: 6; justify-content: center; gap: 10px; align-items: center; font-size: 10.5px; color: #0f2a52; pointer-events: none; }
   .turn svg { width: 22px; height: 22px; animation: turn 2.4s ease-in-out infinite; }
   @keyframes turn { 40%, 60% { rotate: 90deg; } }
 }
@@ -288,15 +284,16 @@ button { font: inherit; color: inherit; }
   .back-in { display: inline-flex !important; }
 }
 .back-in { display: none; position: absolute; left: 50%; translate: -50% 0; top: 1.2cqh; z-index: 60; font: 400 2.2cqh/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; padding: 1cqh 1.6cqh; border-radius: 99px; background: rgba(13,14,15,.7); }
-@media (prefers-reduced-motion: reduce) { .lock .nyx, .cam .pop, .lock .swipe i, .turn svg { animation: none; } .lock, .card-in, .splash { transition-duration: .01s; } }
+@media (prefers-reduced-motion: reduce) { .cloud, .lock .nyx, .cam .pop, .lock .swipe i, .turn svg { animation: none; } .lock, .card-in, .splash { transition-duration: .01s; } }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="fluff" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="3"/></filter>
   <symbol id="logo" viewBox="176 176 1575 1575"><g fill="currentColor"><path d="M901,1160.3 C758,1142.7 591.8,1061.2 520,877 C633.7,626.3 841.7,588 961,588 C1080.3,588 1288.3,626.3 1402,877 C1330.2,1061.2 1164,1142.7 1021,1160.3 L1021,1138.4 C1183.7,1118.6 1315.3,1018.8 1382,877 C1281.1,687.9 1108.4,621 961,621 C813.6,621 640.9,687.9 540,877 C606.7,1018.8 738.3,1118.6 901,1138.4 Z"/><path d="M961,250 L1026,602 L896,602 Z"/><path d="M213,877 L555,811 L530,877 L552,943 Z"/><path d="M1709,877 L1367,811 L1392,877 L1370,943 Z"/><path d="M453,456 L678,610 Q630,630 597,666 Z"/><path d="M1469,456 L1244,610 Q1292,630 1325,666 Z"/><path d="M453,1296 L600,1080 Q635,1100 685,1133 Z"/><path d="M1469,1296 L1322,1080 Q1287,1100 1237,1133 Z"/></g><g fill="#16BAD3"><path d="M961,652 L971,872 L981,895 L981,1428 C982,1468 1006,1478 1037,1478 C997,1540 972,1610 961,1682 C950,1610 925,1540 885,1478 C916,1478 940,1468 941,1428 L941,895 L951,872 Z"/><path d="M606,877 L1316,877 L1244,906 C1236,892 1222,886 1208,886 L961,889 L714,886 C700,886 686,892 678,906 Z"/><path d="M963.5,875.7 L758,763 L958.5,884.3 Z"/><path d="M963.5,884.3 L1164,763 L958.5,875.7 Z"/><path d="M958.4,875.7 L758,1001 L963.6,884.3 Z"/><path d="M958.4,884.3 L1164,1001 L963.6,875.7 Z"/></g></symbol>
 </svg>
 
-<div class="room" aria-hidden="true"></div>
+<div class="room" aria-hidden="true"><div class="cloud cl-c"></div><div class="cloud cl-d"></div><div class="cloud cl-a"></div><div class="cloud cl-b"></div></div>
 <div class="ghost" aria-hidden="true">Trama</div>
 <header class="bar">
   <a href="index.html" aria-label="rayt0o, inicio"><svg aria-hidden="true"><use href="#logo"/></svg><span class="mono">Nicolás Torres</span></a>
@@ -340,9 +337,8 @@ button { font: inherit; color: inherit; }
   </div>
   <div class="side">
     <img class="alas" src="trama/alas.webp" alt="">
-    <div class="box c"><span class="big">72 %</span>de los trabajadores creativos ya usa IA: un riesgo de que todo se vea igual. TRAMA apuesta por lo hecho por personas.</div>
     <dl class="tb">
-      <dt>Mi rol</dt><dd>Branding · Nyx en 3D · Carta AR · Gerencia del diseño</dd>
+      <dt>Mi parte</dt><dd>Marca · Nyx, el personaje en 3D · Carta coleccionable</dd>
       <dt>Equipo</dt><dd>Juliana Vecino · Cristian Restrepo</dd>
       <dt>Proceso</dt><dd>Proyecto Integrador · sep 2025 a nov 2026</dd>
       <dt>Hecho en</dt><dd>Illustrator · Affinity · Blender</dd>
@@ -368,9 +364,8 @@ button { font: inherit; color: inherit; }
     <ol>
       <li><time>4–6 may 2026</time><span><b>Nyx:</b> renders del personaje, alas y modelo base.</span></li>
       <li><time>7–8 may 2026</time><span><b>Animación 3D:</b> tomas, escenarios y animación final.</span></li>
-      <li><time>8 may 2026</time><span><b>Ensayo visual</b> sobre el diseño como mediación cultural.</span></li>
-      <li><time>26–30 oct 2026</time><span><b>Gerencia del diseño:</b> mapa de procesos, Kanban y Ruta TRAMA.</span></li>
-      <li><time>3–4 nov 2026</time><span><b>Carta 001 con realidad aumentada:</b> Nyx en la web, QR y carta impresa.</span></li>
+      <li><time>8 may 2026</time><span><b>Ensayo visual</b> ilustrado sobre el arte digital hecho por personas.</span></li>
+      <li><time>3–4 nov 2026</time><span><b>Carta 001:</b> la carta coleccionable de la que sale Nyx.</span></li>
     </ol>
   </div>
 </section>
@@ -430,18 +425,18 @@ button { font: inherit; color: inherit; }
 
 <section class="scr s-nyx vio" data-t="Nyx en 3D" data-l="Nyx">
   <div class="izq">
-    <div><p class="kick">06 · Nyx: personaje y 3D</p><h2 class="h">Nyx, la cara <span class="cy">de TRAMA</span></h2></div>
+    <div><p class="kick">06 · Personaje</p><h2 class="h">Nyx, la cara <span class="cy">de TRAMA</span></h2></div>
     <model-viewer data-nonav src="trama/nyx.glb" alt="Nyx en 3D: gírala arrastrando" camera-controls auto-rotate auto-rotate-delay="0" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="0" exposure="1.05" camera-orbit="20deg 80deg auto" loading="lazy"></model-viewer>
   </div>
   <div class="der">
-    <div><span class="lab tbl">Proceso en Blender · mayo de 2026</span><dl class="tb">
-      <dt>Modelado</dt><dd>Modelo base del personaje y renders de presentación.</dd>
-      <dt>Animación</dt><dd>Versiones animadas del modelo.</dd>
-      <dt>Escenarios</dt><dd>Puerta 3D y pared de madera para el universo de “Abre la TRAMA”.</dd>
-      <dt>Tomas</dt><dd>Nyx metida en las obras: el ermitaño, Sati, un museo, una biblioteca.</dd>
-      <dt>Prueba</dt><dd>Se probó un generador 3D con IA y se descartó: <b style="color:#fff">Nyx se modeló a mano.</b></dd>
+    <div><span class="lab tbl">Ficha del personaje</span><dl class="tb">
+      <dt>Nombre</dt><dd>Nyx, por la diosa griega de la noche.</dd>
+      <dt>Es</dt><dd>Un gato con alas de murciélago, la guardiana de la puerta sellada.</dd>
+      <dt>Rasgo</dt><dd>Collar de púas con la A de TRAMA.</dd>
+      <dt>Carácter</dt><dd>Curiosa, nocturna, independiente y algo desafiante.</dd>
+      <dt>Color</dt><dd>Cuerpo morado oscuro, alas morado intenso y ojos brillantes.</dd>
     </dl></div>
-    <div class="box quote">“¿Otra vez lo mismo? Hay una puerta que todavía no abres.”<small>Así habla Nyx, la guardiana de la puerta sellada: un gato con alas de murciélago y la A de TRAMA en el collar.</small></div>
+    <div class="box quote">“¿Otra vez lo mismo? Hay una puerta que todavía no abres.”<small>Así habla Nyx: tutea, usa frases cortas y nunca vende, invita.</small></div>
   </div>
   <span class="hint">↻ Arrástrala para girarla</span>
 </section>
@@ -449,9 +444,9 @@ button { font: inherit; color: inherit; }
 <section class="scr s-anim" data-t="Animación" data-l="Video">
   <div class="main"><video id="anim" src="trama/v/animacion.mp4" muted loop playsinline preload="none" data-auto aria-label="Animación 3D de TRAMA con Nyx"></video><button class="sound" id="sound" type="button">Activar sonido</button></div>
   <div>
-    <p class="kick">07 · Animación 3D · Blender</p>
+    <p class="kick">07 · Animación 3D</p>
     <h2 class="h">Nyx se <span class="cy">mueve</span></h2>
-    <p class="p">La animación que presenta el proyecto y tomas cortas de Nyx metida en otros mundos, hechas con el mismo modelo.</p>
+    <p class="p">La animación que presenta TRAMA y escenas cortas de Nyx metida en las obras de la editorial.</p>
     <div class="reels">
       <figure><video src="trama/v/hermitano.mp4" muted loop playsinline preload="none" data-auto></video><figcaption>El ermitaño</figcaption></figure>
       <figure><video src="trama/v/museo.mp4" muted loop playsinline preload="none" data-auto></video><figcaption>En el museo</figcaption></figure>
@@ -473,29 +468,12 @@ button { font: inherit; color: inherit; }
       </span>
     </button>
     <div class="side">
-      <p class="kick">08 · Carta 001 · 63 × 88 mm</p>
+      <p class="kick">08 · Carta coleccionable</p>
       <h2 class="h">Nyx sale <span class="cy">de la carta</span></h2>
-      <p class="p">Escaneas el QR del reverso, apuntas la cámara al frente y Nyx aparece en 3D encima de la carta. La tocas, la mueves y te tomas una foto con ella. Sin instalar nada.</p>
+      <p class="p">La carta 001 de la colección: apuntas el celular al frente y Nyx sale de ella para tomarte una foto con ella.</p>
       <p class="tip">Toca la carta para voltearla</p>
       <a class="btn" href="https://rayt0o.github.io/Nyx-ar" target="_blank" rel="noopener">Probar la carta AR →</a>
     </div>
-  </div>
-</section>
-
-<section class="scr s-ger" data-t="Gerencia del diseño" data-l="Plan">
-  <div>
-    <p class="kick">09 · Viabilidad y gerencia</p>
-    <h2 class="h">TRAMA <span class="cy">es viable</span></h2>
-    <p class="p">La estrategia para que la editorial viva: curaduría, una ruta de conversión y coleccionismo. Hecha con Juliana Vecino.</p>
-    <div class="stats">
-      <div class="box c"><span class="big">$133,8 M</span>valor presente neto</div>
-      <div class="box"><span class="big">49,3 %</span>tasa interna de retorno</div>
-      <div class="plain"><b>Mes 8</b><span>punto de equilibrio</span></div>
-    </div>
-  </div>
-  <div>
-    <div class="slide"><img class="zoom" id="slide" src="trama/gerencia-02.webp" alt="Diapositiva de la estrategia de gerencia del diseño de TRAMA"></div>
-    <div class="thumbs" id="thumbs" data-nonav></div>
   </div>
 </section>
 
@@ -503,7 +481,7 @@ button { font: inherit; color: inherit; }
   <img class="wire" src="trama/puas-b.webp" alt="">
   <div>
     <img class="logo" src="trama/logo.webp" alt="Editorial TRAMA">
-    <p class="kick">10 · Lo que nos dejó TRAMA</p>
+    <p class="kick">09 · Lo que nos dejó TRAMA</p>
     <h2 class="h">La IA acompaña,<br><span class="cy">la obra es humana</span></h2>
     <a class="btn w" href="index.html">Siguiente en la manta: Cueva Pintada →</a>
   </div>
@@ -591,15 +569,6 @@ button { font: inherit; color: inherit; }
   // carta
   const card = $('card');
   card.addEventListener('click', () => { card.classList.toggle('flip'); card.setAttribute('aria-pressed', card.classList.contains('flip')); });
-
-  // gerencia: diapositivas (sin portada ni cierre, que llevan nombres)
-  const G = ['02', '03', '04', '05', '07', '09', '11', '14'];
-  $('thumbs').innerHTML = G.map((g, i) => `<button type="button" class="${i ? '' : 'act'}" data-g="${g}" aria-label="Diapositiva ${i + 1}"><img src="trama/gerencia-${g}.webp" alt=""></button>`).join('');
-  $('thumbs').addEventListener('click', e => {
-    const b = e.target.closest('button'); if (!b) return;
-    $('slide').src = `trama/gerencia-${b.dataset.g}.webp`;
-    $('thumbs').querySelectorAll('button').forEach(x => x.classList.toggle('act', x === b));
-  });
 
   // sonido de la animación
   $('sound').addEventListener('click', () => { const v = $('anim'); v.muted = !v.muted; $('sound').textContent = v.muted ? 'Activar sonido' : 'Silenciar'; if (!v.muted) v.play(); });
